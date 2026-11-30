@@ -1,0 +1,13 @@
+{
+  "version": "strategy-v2-20261112",
+  "checkedAt": "2026-11-30T02:03:46.762Z",
+  "startedAt": "2026-11-30T01:59:56.846Z",
+  "mode": "research",
+  "tradeDate": "2026-11-30",
+  "dataDate": "2026-11-27",
+  "status": "research-only",
+  "formalReady": false,
+  "researchReady": true,
+  "message": "研究補算完成；不是盤前名單，不納入成交績效。",
+  "runId": null
+}

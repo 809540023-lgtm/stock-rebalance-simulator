@@ -6,6 +6,9 @@ test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-11-12T08:00:00+08:00"));
   await page.route("**/data/shared/strategy-v2-summary.json", (route) => route.fulfill({ json: { completeDays: 0, incompleteDays: 0, books: {} } }));
   await page.route("**/data/shared/strategy-v2-simulation-latest.json", (route) => route.fulfill({ status: 404, body: "" }));
+  for (const name of ["strategy-v2-reports/*", "strategy-v2-research-latest", "strategy-v2-health", "strategy-v2-next"]) {
+    await page.route(`**/data/shared/${name}.json`, (route) => route.fulfill({ status: 404, body: "" }));
+  }
 });
 
 test("V2 candidates are observation-only and do not manufacture performance", async ({ page }, testInfo) => {
@@ -54,4 +57,46 @@ test("standalone order page uses V2 caps and rejects stale legacy substitution",
   await page.reload();
   await expect(page.locator("#status")).toContainText("停止載入舊候選");
   await expect(page.locator("#bullishList .card")).toHaveCount(0);
+});
+
+test("research recovery shows actual dates and candidates but never becomes the pre-open report", async ({ page }, testInfo) => {
+  await page.clock.setFixedTime(new Date("2026-11-12T10:05:00+08:00"));
+  await page.route("**/data/shared/strategy-v2-latest.json", (route) => route.fulfill({ json: { ...report, status: "missed-cutoff", longCandidates: [] } }));
+  await page.route("**/data/shared/strategy-v2-research-latest.json", (route) => route.fulfill({ json: { ...report, status: "research-only", generatedAt: "2026-11-12T02:00:00Z" } }));
+  await page.route("**/data/shared/strategy-v2-health.json", (route) => route.fulfill({ json: { checkedAt: "2026-11-12T02:00:00Z", message: "研究補算完成；不是盤前名單。" } }));
+  await page.goto("/market-risk-scanner/index.html");
+  await expect(page.locator("#strategyV2")).toContainText("研究補算已更新");
+  await expect(page.locator("#strategyV2")).toContainText("研究補算，不模擬成交");
+  await expect(page.locator("#strategyV2")).toContainText("2026-11-11");
+  await expect(page.locator("#bullishCount")).toHaveText("1");
+  await expect(page.locator("#tradeCount")).toHaveText("0");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath("research-recovery.png") });
+  await page.getByRole("button", { name: "開盤前報告" }).click();
+  await expect(page.locator("#poLongCards")).not.toContainText("驗證候選");
+  await page.goto("/market-risk-scanner/today-orders.html");
+  await expect(page.locator("#bullishList .card")).toHaveCount(0);
+});
+
+test("today's immutable archive loads even if the morning publication was delayed", async ({ page }) => {
+  await page.route("**/data/shared/strategy-v2-latest.json", (route) => route.fulfill({ json: { ...report, tradeDate: "2026-11-11", longCandidates: [] } }));
+  await page.route("**/data/shared/strategy-v2-reports/2026-11-12.json", (route) => route.fulfill({ json: { ...report, generatedAt: "2026-11-11T08:17:00Z" } }));
+  await page.route("**/data/shared/strategy-v2-next.json", (route) => route.fulfill({ json: { ...report, tradeDate: "2026-11-13", cutoff: "2026-11-13T07:00:00+08:00" } }));
+  await page.goto("/market-risk-scanner/index.html");
+  await expect(page.locator("#strategyV2")).toContainText("研究名單已固定");
+  await expect(page.locator(".v2-next")).toContainText("下一交易日 2026-11-13");
+  await expect(page.locator("#bullishCount")).toHaveText("1");
+  await page.goto("/market-risk-scanner/today-orders.html");
+  await expect(page.locator("#bullishList .card")).toHaveCount(1);
+});
+
+test("stale research is hidden and an old heartbeat is visibly stale", async ({ page }) => {
+  await page.route("**/data/shared/strategy-v2-latest.json", (route) => route.fulfill({ status: 404, body: "" }));
+  await page.route("**/data/shared/strategy-v2-research-latest.json", (route) => route.fulfill({ json: { ...report, status: "research-only", tradeDate: "2026-11-11" } }));
+  await page.route("**/data/shared/strategy-v2-health.json", (route) => route.fulfill({ json: { checkedAt: "2026-11-10T02:00:00Z", message: "資料驗證失敗" } }));
+  await page.goto("/market-risk-scanner/index.html");
+  await expect(page.locator(".v2-health")).toContainText("超過 24 小時未更新");
+  await expect(page.locator(".v2-health")).toContainText("資料驗證失敗");
+  await expect(page.locator("#strategyV2")).not.toContainText("驗證候選");
+  await expect(page.locator("#bullishCount")).toHaveText("0");
 });

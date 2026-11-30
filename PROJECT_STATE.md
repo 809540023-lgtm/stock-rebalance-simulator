@@ -1,6 +1,22 @@
 # Project State
 
-Last updated: 2026-11-11
+Last updated: 2026-11-30
+
+## Recovery Checkpoint: 2026-11-30
+
+This checkpoint supersedes the November 11 scheduling/deployment expectations below. The canonical copy remains `/Volumes/ag/練習學一支股票放空/stock-rebalance-simulator`.
+
+- **Observed outage:** all 12 V2 trading-day records from 11/12 through 11/27 are blocked, with zero complete days. The 24 prepare/publish schedule runs were hours late but reported success. For example, 11/27 preparation started at 12:13 Taipei and publication at 12:48. The cutoff branch ran before refreshing OHLCV, leaving the cache at 11/11. These are missing observations, not zero-return successful trades; no historical reports or profits have been backfilled.
+- **Additional live failure:** the latest-only TWSE OpenAPI holiday feed now returns ROC 116 (2027). Replaced it with year-specific official `rwd/zh/holidaySchedule/holidaySchedule?date=YYYY0101&response=json` queries, strict schema/year checks, and cross-year previous/next-session handling.
+- **Repair:** prepare next-session reports after close at 16:17 and 20:17 Taipei, with 06:10 fallback and a 07:00 publication target. Late execution after midnight selects the current trading day. A separate concurrency group prevents a pending daily report from being replaced by intraday sampling. GitHub cron remains best-effort, not an exact-time guarantee.
+- **Immutable publication:** date-keyed `strategy-v2-reports/YYYY-MM-DD.json` remains create-once and pre-cutoff only. The website and order page read today's dated archive first, so morning publication delay does not hide an already-prepared report. `strategy-v2-next.json` carries the future pointer without replacing today's list. Archived report integrity is verified before reuse.
+- **Recovery output:** `strategy-v2-research-latest.json` and immutable `strategy-v2-research/YYYY-MM-DD/<hash>.json` record explicitly labeled research recalculations at the actual generation time. Every row is execution-ineligible; neither simulation nor the pre-open order page accepts them as a formal list. Late formal jobs refresh research but still fail their final health assertion after publishing the status.
+- **Current local data:** recovered 11/30 research using the official 11/27 close. Price-filtered TWSE pool: 626 stocks; 380 excluded; 0 long / 10 short research candidates. The bearish regime gate prevents padding the long list. Missing broker/corporate-action verification still blocks all execution. Original holdings and 12 blocked simulation records are unchanged.
+- **Operational visibility:** `strategy-v2-health.json` records actual check time, mode, target date, data date, formal/research readiness, failure reason and GitHub run ID. UI separates recovery, unavailable, stale and next-session states. Workflow `--assert-status` makes degraded formal jobs red instead of silently green. LINE messages retain late frozen candidates with an explicit delayed-notice label, or research-only candidates with no performance claim; notice timestamps and phase-specific retry keys are included.
+- **Local verification:** 116 Node tests passed; 39 Playwright tests passed, 1 existing skip, covering desktop/mobile recovery, stale suppression and archive-first loading. Workflow YAML and `git diff --check` passed. Cloud deployment and actual recovery LINE API acceptance are pending verification in this checkpoint.
+- **Still not solved:** precise 07:00 delivery and reliable intraday sampling cannot be claimed on the observed GitHub schedule. Render requires connector reauthentication. Full TPEx coverage, broker/adjustment verification and a valid prospective performance sample remain separate unfinished work.
+
+Operational commands (run from the canonical directory): `node scripts/run-strategy-v2.js --research` for a current research-only recovery; `--prepare-next` after close for the next trading session; `--publish` for current formal publication; `--assert-status` for job health. Production recovery uses `gh workflow run preopen-research-report.yml -f mode=research`; credentials stay in GitHub secrets, never command arguments or source files.
 
 ## Active Cutover: 2026-11-12 (Taipei)
 

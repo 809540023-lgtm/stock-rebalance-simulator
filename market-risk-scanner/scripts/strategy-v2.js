@@ -8,6 +8,17 @@ export const taipeiTime = (now = new Date()) => new Intl.DateTimeFormat("en-GB",
 export const activeV2 = (now = new Date()) => taipeiDate(now) >= V2_EFFECTIVE_DATE;
 const mean = (xs) => xs.reduce((s, x) => s + x, 0) / xs.length;
 
+export function parseOfficialCalendar(payload, year) {
+  const fields = ["日期", "名稱", "說明"];
+  if (String(payload?.stat).toLowerCase() !== "ok" || payload.date !== `${year}0101` || !payload.data?.length || fields.some((f) => !payload.fields?.includes(f))) throw new Error("Official calendar year/schema mismatch");
+  return payload.data.map((row) => {
+    const [raw, Name, Description] = fields.map((f) => row[payload.fields.indexOf(f)]);
+    const date = assertIsoDate(raw);
+    if (!date.startsWith(`${year}-`)) throw new Error("Unexpected calendar year");
+    return { Date: `${year - 1911}${date.slice(5).replace("-", "")}`, Name, Description };
+  });
+}
+
 export function calendarSessions(rows, year) {
   if (!Array.isArray(rows) || !rows.length) throw new Error("Official calendar unavailable");
   const days = new Map();
@@ -90,15 +101,15 @@ function publicVerification(value) {
   return Object.fromEntries(keys.filter((key) => Object.hasOwn(value, key)).map((key) => [key, value[key]]));
 }
 
-export function buildV2Report({ ohlcv, calendar, config, tradeDate, now = new Date(), verification = {}, preview = false }) {
+export function buildV2Report({ ohlcv, calendar, config, tradeDate, now = new Date(), verification = {}, preview = false, researchOnly = false }) {
   assertIsoDate(tradeDate);
   const sessions = calendarSessions(calendar, Number(tradeDate.slice(0, 4)));
-  const asOfDate = sessions.filter((d) => d < tradeDate).at(-1);
+  const asOfDate = previousSession(calendar, tradeDate);
   const cutoff = `${tradeDate}T${config.cutoff}+08:00`;
   const report = { version: V2_VERSION, effectiveDate: V2_EFFECTIVE_DATE, tradeDate, dataDate: asOfDate, generatedAt: now.toISOString(), cutoff, timezone: "Asia/Taipei", preview, modelStatus: "strategy-v2", status: "ready", config, warnings: [], longCandidates: [], shortCandidates: [], contrarianWatchlist: [], rejected: [], sourceFiles: ["data/shared/ohlcv-history.json"], executionMode: "research-only", universeSize: Object.keys(ohlcv?.stocks || {}).length };
   if (tradeDate < V2_EFFECTIVE_DATE) report.status = "not-effective";
   else if (!sessions.includes(tradeDate)) report.status = "market-closed";
-  else if (now.getTime() >= Date.parse(cutoff)) report.status = "missed-cutoff";
+  else if (!researchOnly && now.getTime() >= Date.parse(cutoff)) report.status = "missed-cutoff";
   else if (now.getTime() < Date.parse(`${asOfDate}T14:00:00+08:00`)) report.status = "previous-close-not-final";
   if (report.status !== "ready") { report.warnings.push(report.status); return seal(report); }
   // Official observed index sessions account for emergency closures absent
@@ -130,6 +141,7 @@ export function buildV2Report({ ohlcv, calendar, config, tradeDate, now = new Da
     for (const side of ["long", "short"]) {
       const score = scores[side];
       const gate = executionGate(v, side, tradeDate, now);
+      if (researchOnly) { gate.allowed = false; gate.reasons.unshift("研究補算，非盤前名單，不模擬成交"); }
       const row = { code, market, name, side, close: f.close, score: score.score, reasons: score.reasons, strategy: side === "long" ? "long-reversal" : "short-continuation", atr14: atr, stopPct, targetPct: stopPct * config.targetRiskMultiple, triggerPrice: roundToTaiwanTick(side === "long" ? bars.at(-1).high + 0.01 : bars.at(-1).low - 0.01, side === "long" ? "up" : "down"), relative5Pct: f.relative5Pct, dailyReturnPct: f.dailyReturnPct, executionEligible: gate.allowed, verification: v || null, shortTradable: false, action: gate.allowed ? "等待觸發，僅模擬" : "觀察：資格未確認", caution: gate.reasons.join("；"), predictedChangePct: null };
       if (side === "long" && score.score >= 60) report.contrarianWatchlist.push({ ...row, strategy: "contrarian-experiment", executionEligible: false, action: "跌深買進實驗觀察", caution: "僅在大盤普跌時觀察事前固定名單；不可假設跌停能成交。" });
       if (score.confirmed && score.score >= config.minScore) (side === "long" ? report.longCandidates : report.shortCandidates).push(row);
@@ -140,6 +152,12 @@ export function buildV2Report({ ohlcv, calendar, config, tradeDate, now = new Da
   report.longCandidates = ranked(report.longCandidates, config.maxLongCandidates);
   report.shortCandidates = ranked(report.shortCandidates, config.maxShortCandidates);
   report.contrarianWatchlist = ranked(report.contrarianWatchlist, 50);
+  if (researchOnly) {
+    report.status = "research-only";
+    report.modelStatus = "strategy-v2-research-only";
+    report.warnings.push("研究補算：保留實際產生時間，不冒充盤前名單、不納入成交績效。");
+    for (const row of [...report.longCandidates, ...report.shortCandidates]) row.action = "研究補算，不模擬成交";
+  }
   if (regime === "bear") report.warnings.push("大盤為空頭排列，做多反轉組暫停；跌深實驗池僅觀察，不補入做多清單。");
   if (regime === "bull") report.warnings.push("大盤為多頭排列，放空延續組暫停，不為湊數逆勢放空。");
   report.dataHealth = { universe: ohlcv.meta?.universeKeys?.length || report.universeSize, rejected: report.rejected.length, historyFetchErrors: ohlcv.skipped?.length || 0, indexDate: asOfDate };
@@ -151,4 +169,9 @@ export function buildV2Report({ ohlcv, calendar, config, tradeDate, now = new Da
 
 function seal(report) {
   return { ...report, reportId: createHash("sha256").update(JSON.stringify(report)).digest("hex") };
+}
+
+export function previousSession(calendar, tradeDate) {
+  const year = Number(tradeDate.slice(0, 4));
+  return calendarSessions(calendar, year).filter((d) => d < tradeDate).at(-1) || calendarSessions(calendar, year - 1).at(-1);
 }

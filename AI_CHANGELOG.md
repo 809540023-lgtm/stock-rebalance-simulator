@@ -1,5 +1,14 @@
 # AI Changelog
 
+## 2026-11-30 Codex (stalled pipeline recovery)
+
+- Synced the clean external-drive working copy to `e5087a6`. Verified 12 blocked V2 days and 24 late but green pre-open jobs; the old cutoff branch skipped all price refreshes. Also reproduced the TWSE latest-calendar rollover to 2027 while processing 2026.
+- Updated `strategy-v2.js` and `run-strategy-v2.js`: year-specific official calendars, prior-evening preparation, immutable formal archive reuse with integrity checks, actual-time research-only recovery, health output and a post-persistence failure assertion. Added separate recovery archives, never backdating a formal report or manufacturing fills.
+- Updated the pre-open workflow with 16:17/20:17 Taipei preparation plus morning fallback, dedicated report concurrency, explicit research dispatch, status publication before failure and phase-aware LINE notifications. Updated scanner UI and standalone order-page archive loading; health/recovery/stale/future states are distinct, research cannot enter the formal report/simulation path.
+- Recovered official OHLCV through 11/27 and 11/30 research: 626-stock price-filtered pool, 380 exclusions, 0 long / 10 short, all observation-only. Preserved holdings, old strategy data and all 12 blocked V2 daily records.
+- Verification: 116 Node tests; 39 Playwright tests passed, 1 existing skip; desktop/mobile recovery screenshots inspected; YAML parse and diff whitespace checks passed. Restricted Playwright discovery to `*.spec.js` so it no longer re-runs the Node test suite while discovering browser cases.
+- Pending at this checkpoint: production deployment and manual recovery LINE acceptance, then actual next evening/morning schedule observation. Precise-time/intraday infrastructure, verified broker/corporate-action data and full OTC coverage remain incomplete; no claim of proven returns.
+
 ## 2026-11-11 Codex (11/12 versioned strategy cutover)
 
 - Deployment follow-up: pushed `0300d83`; GitHub Pages deployment `43041892450` succeeded, V2 config/preview/module respond HTTP 200. Added explicit Pages workflow dispatch after scheduled V2 data commits, following https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow . Render's old URL returns 503 and its connector requires reauthentication; not repaired or claimed live. The Pages URL is the verified fallback.

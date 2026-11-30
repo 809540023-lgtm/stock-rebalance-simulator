@@ -1,5 +1,17 @@
 # Task Queue
 
+## Current Priority: Restore Operation (2026-11-30)
+
+- [x] Audit real scheduled runs and data: 12 blocked days, no formal V2 archive, late cron runs falsely green; preserve those records.
+- [x] Replace latest-only holiday calendar with year-specific queries and cross-year tests.
+- [x] Add after-close preparation, archive-first readers, a separate report concurrency group, research-only recovery and visible pipeline health.
+- [x] Distinguish delayed/recovery LINE messages; never turn a late list into a pre-open report or a simulated fill.
+- [x] Recover 11/30 research with official 11/27 closes: 0 long / 10 short, no padding and no trade eligibility assumed.
+- [x] Verify locally: 116 Node tests and 39 Playwright tests pass, 1 existing browser skip.
+- [ ] Verify production deployment and a manually dispatched recovery job including LINE API acceptance.
+- [ ] Observe a real after-close scheduled freeze and the following morning publication; configured times are not delivery guarantees.
+- [ ] Replace unreliable intraday cron sampling with a monitored service; Render connector currently needs reauthentication. Keep simulation fail-closed until timing and broker verification are available.
+
 ## Current Priority: V2 Cutover on 2026-11-12
 
 The dated checklists below document legacy implementation, not validation of live trading performance. V2 supersedes their execution behavior.
@@ -12,7 +24,7 @@ The dated checklists below document legacy implementation, not validation of liv
 - [x] V2 scanner desktop/mobile views and pre-open/daily/weekly LINE integration; credentials remain outside the repository.
 - [x] Local verification: 108 Node tests; 33 Playwright tests passed, 1 skipped (existing suite), including the standalone order page. Official-data 11/12 preview: 0 long / 10 short, all unverified/observation-only.
 - [x] Diagnose cloud CI's Ubuntu-mirror DNS stall; remove redundant system-package installation and bound installation/job time without bypassing tests.
-- [ ] Confirm first 11/12 scheduled prepare, report publication and LINE acceptance; do not call a configured future schedule an observed successful run.
+- [x] Audit first 11/12 and subsequent scheduled runs: they missed cutoff; the expected successful cutover did not occur. See 11/30 recovery checklist, not a claim of production readiness.
 - [ ] Connect verifiable corporate-action, eligibility and broker inventory/price-rule/cost evidence. Current candidates remain watch-only; do not fill these fields with assumed true/false values.
 - [ ] Add complete TPEx historical coverage and point-in-time delisted/changed-security coverage; the initial pool is TWSE ordinary shares, not all Taiwan stocks.
 - [ ] Collect a clean prospective sample, then validate on longer adjusted history using chronological walk-forward splits; report uncertainty, turnover, costs, regime performance and incomplete-day coverage. No automatic model promotion from a short profitable period.

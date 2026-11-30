@@ -2,7 +2,9 @@ name: Pre-open Taiwan stock research report
 
 on:
   schedule:
-    # Prepare 06:10 Taipei; publish 07:00 Taipei, Monday-Friday.
+    # Prepare after close at 16:17 and 20:17 Taipei. Wide margin for cron delays.
+    - cron: "17 8,12 * * 1-5"
+    # Morning fallback 06:10; target publication 07:00 Taipei, Monday-Friday.
     # UTC Sunday-Thursday is the preceding calendar day.
     - cron: "10 22 * * 0-4"
     - cron: "0 23 * * 0-4"
@@ -10,14 +12,15 @@ on:
     inputs:
       mode:
         type: choice
-        options: [prepare, publish]
+        options: [prepare-next, prepare, publish, research]
         default: prepare
 
 permissions:
   contents: write
   actions: write
 concurrency:
-  group: strategy-v2-data-writer
+  # Intraday sampling must not replace a pending daily report job.
+  group: strategy-v2-report-writer
   cancel-in-progress: false
 
 jobs:
@@ -39,9 +42,15 @@ jobs:
       - name: Prepare and freeze candidates before cutoff
         if: github.event.schedule == '10 22 * * 0-4' || inputs.mode == 'prepare'
         run: node scripts/run-strategy-v2.js
+      - name: Prepare next trading session after close
+        if: github.event.schedule == '17 8,12 * * 1-5' || inputs.mode == 'prepare-next'
+        run: node scripts/run-strategy-v2.js --prepare-next
       - name: Publish frozen report or explicit unavailable status
         if: github.event.schedule == '0 23 * * 0-4' || inputs.mode == 'publish'
         run: node scripts/run-strategy-v2.js --publish
+      - name: Recover research without backdating a formal report
+        if: inputs.mode == 'research'
+        run: node scripts/run-strategy-v2.js --research
       - name: Commit versioned research data
         run: |
           git config user.name "github-actions[bot]"
@@ -60,5 +69,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" --ref main
       - name: Send report status to LINE
-        if: (github.event.schedule == '0 23 * * 0-4' || inputs.mode == 'publish') && env.LINE_USER_ID != '' && (env.LINE_CHANNEL_ACCESS_TOKEN != '' || (env.LINE_CHANNEL_ID != '' && env.LINE_CHANNEL_SECRET != ''))
-        run: node market-risk-scanner/scripts/send-preopen-line.js
+        if: env.LINE_USER_ID != '' && (env.LINE_CHANNEL_ACCESS_TOKEN != '' || (env.LINE_CHANNEL_ID != '' && env.LINE_CHANNEL_SECRET != ''))
+        env:
+          REPORT_MODE: ${{ inputs.mode }}
+          REPORT_SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$REPORT_MODE" = "research" ]; then
+            node market-risk-scanner/scripts/send-preopen-line.js --research
+          elif [ "$REPORT_MODE" = "prepare-next" ] || [ "$REPORT_SCHEDULE" = "17 8,12 * * 1-5" ]; then
+            node market-risk-scanner/scripts/send-preopen-line.js --prepare-next
+          elif [ "$REPORT_MODE" = "publish" ] || [ "$REPORT_SCHEDULE" = "0 23 * * 0-4" ]; then
+            node market-risk-scanner/scripts/send-preopen-line.js
+          fi
+      - name: Fail visibly if formal generation was degraded
+        run: node scripts/run-strategy-v2.js --assert-status

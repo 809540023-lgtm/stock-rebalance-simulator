@@ -52,7 +52,7 @@ h1{font-size:22px;margin:0 0 4px;background:linear-gradient(90deg,#fff,#7fb0ff);
     <p class="sub">小提醒：這裡的損益是幫你快速估算的（還沒扣手續費和稅），僅供參考，不構成投資建議喔。</p>
   </main>
   <script type="module">
-    import { currentV2Report } from "./strategy-v2-ui.js";
+    import { currentV2Report, loadCurrentV2Report } from "./strategy-v2-ui.js";
     const marketDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei" }).format(new Date());
     const v2Active = marketDate >= "2026-11-12";
     const $ = (id) => document.getElementById(id);
@@ -129,9 +129,7 @@ h1{font-size:22px;margin:0 0 4px;background:linear-gradient(90deg,#fff,#7fb0ff);
         document.querySelector("h2").textContent = "多頭（買進）最多 5 檔";
         document.querySelector(".sub").textContent = "11/12 起新版候選：最多 5 多、10 空，不足不湊數。僅記錄券商已確認的實際成交。";
         try {
-          const resp = await fetch("../data/shared/strategy-v2-latest.json", { cache: "no-cache" });
-          if (!resp.ok) throw new Error("HTTP " + resp.status);
-          const report = await resp.json();
+          const report = await loadCurrentV2Report(marketDate);
           if (!currentV2Report(report, marketDate)) throw new Error("當日固定名單未通過，停止載入舊候選");
           const rows = (list) => list.map((r) => ({ ...r, endPrice: r.close }));
           marketData = { candidates: { bullish: rows(report.longCandidates), bearish: rows(report.shortCandidates) } };

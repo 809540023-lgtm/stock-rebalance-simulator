@@ -4,13 +4,13 @@ import { readFile, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
-import { buildV2Report, calendarSessions, validateSeries, activeV2, executionGate, V2_VERSION } from "../market-risk-scanner/scripts/strategy-v2.js";
+import { buildV2Report, calendarSessions, parseOfficialCalendar, previousSession, validateSeries, activeV2, executionGate, V2_VERSION } from "../market-risk-scanner/scripts/strategy-v2.js";
 import { monthsToRefresh } from "../market-risk-scanner/scripts/persist-ohlcv-history.js";
-import { freezeReport, readJson } from "../scripts/run-strategy-v2.js";
+import { freezeReport, readJson, atomicJson, runV2, preparationTradeDate, pipelineSuccessful } from "../scripts/run-strategy-v2.js";
 import { advanceSimulation, observedQuote, reportUsable, closePosition } from "../scripts/strategy-v2-simulation.js";
 import { summarizeV2 } from "../scripts/strategy-v2-summary.js";
 import { parseListedDay, refreshV2History } from "../scripts/strategy-v2-data.js";
-import { lineRetryKey, v2DailyMessage, notifyV2Daily } from "../scripts/strategy-v2-line.js";
+import { lineRetryKey, v2DailyMessage, notifyV2Daily, v2PreopenMessage } from "../scripts/strategy-v2-line.js";
 
 const config = JSON.parse(await readFile(new URL("../data/shared/strategy-v2-config.json", import.meta.url)));
 const calendar = [{ Date: "1150101", Name: "開國紀念日", Description: "放假" }, { Date: "1150102", Name: "開始交易日", Description: "開始交易" }];
@@ -232,4 +232,118 @@ test("LINE daily notice is current, finalized, once-only and contains no fabrica
   await notifyV2Daily({ snapshot, send, now: new Date("2026-11-13T13:05:00+08:00") });
   assert.equal(calls, 1);
   assert.deepEqual(await notifyV2Daily({ snapshot, send: async () => false, now: at("13:05:00") }), {});
+});
+
+const calendarPayload = (year) => ({ stat: "ok", date: `${year}0101`, fields: ["日期", "名稱", "說明"], data: [[`${year}-01-01`, "元旦", "放假"], [`${year}-01-02`, "開始交易日", "開始交易"]] });
+async function pipelineFixture(t, time, overrides = {}) {
+  const dir = await mkdtemp(tmpdir() + "/stock-pipeline-");
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const root = pathToFileURL(dir + "/");
+  const path = (name) => new URL(`data/shared/${name}.json`, root);
+  await atomicJson(path("strategy-v2-config"), config);
+  await atomicJson(path("ohlcv-history"), history);
+  const calls = [];
+  const deps = { root, clock: () => new Date(time), fetcher: async (url) => {
+    calls.push(url);
+    return url.includes("holidaySchedule") ? calendarPayload(Number(new URL(url).searchParams.get("date").slice(0, 4))) : [];
+  }, refreshHistory: async (old, asOfDate) => {
+    calls.push(`refresh:${asOfDate}`);
+    return { ...old, meta: { asOfDate } };
+  }, ...overrides };
+  return { deps, path, calls };
+}
+
+test("year-specific calendar rejects a provider rolling ahead and maps reordered fields", () => {
+  assert.throws(() => parseOfficialCalendar(calendarPayload(2027), 2026), /year/);
+  const payload = { ...calendarPayload(2026), fields: ["說明", "日期", "名稱"], data: [["放假", "2026-01-01", "元旦"]] };
+  assert.deepEqual(parseOfficialCalendar(payload, 2026), [{ Date: "1150101", Name: "元旦", Description: "放假" }]);
+  const joined = [...parseOfficialCalendar(calendarPayload(2026), 2026), ...parseOfficialCalendar(calendarPayload(2027), 2027)];
+  assert.equal(previousSession(joined, "2027-01-02"), "2026-12-31");
+  assert.equal(preparationTradeDate(joined, new Date("2026-12-31T16:17:00+08:00")), "2027-01-02");
+});
+
+test("evening preparation chooses the next session, including delayed overnight and weekends", () => {
+  assert.equal(preparationTradeDate(calendar, new Date("2026-11-13T16:17:00+08:00")), "2026-11-16");
+  assert.equal(preparationTradeDate(calendar, new Date("2026-11-16T02:00:00+08:00")), "2026-11-16");
+  assert.equal(preparationTradeDate(calendar, new Date("2026-11-14T02:00:00+08:00")), "2026-11-16");
+});
+
+test("late formal job refreshes research but remains failed and never creates a formal archive", async (t) => {
+  const { deps, path, calls } = await pipelineFixture(t, "2026-11-12T10:00:00+08:00");
+  const r = await runV2({ publish: true }, deps);
+  assert.equal(r.status, "missed-cutoff");
+  assert.ok(calls.includes("refresh:2026-11-11"));
+  assert.ok(calls.some((u) => u.includes("date=20260101")));
+  const supplemental = await readJson(path("strategy-v2-research-latest"));
+  assert.equal(supplemental.status, "research-only");
+  assert.equal(supplemental.generatedAt, "2026-11-12T02:00:00.000Z");
+  assert.equal(supplemental.longCandidates.length, 1);
+  assert.equal(supplemental.shortCandidates.length, 1);
+  assert.ok([...supplemental.longCandidates, ...supplemental.shortCandidates].every((r) => !r.executionEligible));
+  assert.equal(await readJson(path("strategy-v2-reports/2026-11-12")), null);
+  assert.equal(reportUsable(supplemental, "2026-11-12"), false);
+  const health = await readJson(path("strategy-v2-health"));
+  assert.equal(health.researchReady, true);
+  assert.equal(pipelineSuccessful(health), false);
+});
+
+test("research mode is explicit, non-executable even with verified inputs, and archived separately", async (t) => {
+  const r = build({ researchOnly: true, now: at("10:00:00"), verification: { "1111|上市": verified } });
+  assert.equal(r.longCandidates[0].executionEligible, false);
+  assert.match(r.longCandidates[0].action, /補算/);
+  assert.equal(reportUsable(r, r.tradeDate), false);
+  const { deps, path } = await pipelineFixture(t, "2026-11-12T10:00:00+08:00");
+  const report = await runV2({ research: true }, deps);
+  assert.equal(pipelineSuccessful(await readJson(path("strategy-v2-health"))), true);
+  assert.deepEqual(await readJson(path(`strategy-v2-research/2026-11-12/${report.reportId}`)), report);
+  await assert.rejects(() => freezeReport(path("should-not-freeze"), report));
+});
+
+test("overnight frozen archive survives a late publish without changing timestamps or today's pointer", async (t) => {
+  const { deps, path } = await pipelineFixture(t, "2026-11-11T16:17:00+08:00");
+  await atomicJson(path("strategy-v2-latest"), { marker: "today preserved" });
+  const r = await runV2({ nextSession: true }, deps);
+  assert.equal(r.tradeDate, "2026-11-12");
+  assert.equal(r.status, "ready");
+  assert.equal(reportUsable(r, "2026-11-12"), true);
+  assert.deepEqual(await readJson(path("strategy-v2-next")), r);
+  assert.deepEqual(await readJson(path("strategy-v2-latest")), { marker: "today preserved" });
+  const published = await runV2({ publish: true }, { ...deps, clock: () => at("10:00:00"), fetcher: () => { throw new Error("must use frozen archive"); } });
+  assert.deepEqual(published, r);
+  assert.deepEqual(await readJson(path("strategy-v2-latest")), r);
+});
+
+test("provider failures and tampered archives fail closed with visible health", async (t) => {
+  const { deps, path } = await pipelineFixture(t, "2026-11-12T06:00:00+08:00");
+  let r = await runV2({}, { ...deps, fetcher: async () => { throw new Error("provider down"); } });
+  assert.equal(r.status, "data-blocked");
+  assert.equal(pipelineSuccessful(await readJson(path("strategy-v2-health"))), false);
+  await atomicJson(path("strategy-v2-reports/2026-11-12"), { ...build(), longCandidates: [] });
+  r = await runV2({}, deps);
+  assert.equal(r.status, "data-blocked");
+  assert.match(r.warnings[0], /integrity/);
+});
+
+test("weekends remain market-closed rather than a misleading missed deadline", async (t) => {
+  const { deps, path, calls } = await pipelineFixture(t, "2026-11-14T10:00:00+08:00");
+  assert.equal((await runV2({}, deps)).status, "market-closed");
+  assert.equal(calls.some((u) => u.startsWith("refresh:")), false);
+  assert.equal(pipelineSuccessful(await readJson(path("strategy-v2-health"))), true);
+});
+
+test("LINE labels delayed frozen lists, future preparation, and late research without losing candidates", () => {
+  const r = build();
+  const late = v2PreopenMessage(r, { now: at("10:00:00") });
+  assert.match(late, /通知延遲/);
+  assert.match(late, /1111/);
+  assert.match(late, /名單產生/);
+  const prepared = seal({ ...r, generatedAt: "2026-11-11T08:00:00Z" });
+  assert.match(v2PreopenMessage(prepared, { now: new Date("2026-11-11T20:00:00+08:00"), phase: "prepare-next" }), /下一交易日名單已預先固定/);
+  const supplemental = build({ researchOnly: true, now: at("10:00:00") });
+  const message = v2PreopenMessage(supplemental, { now: at("10:01:00"), phase: "research" });
+  assert.match(message, /非盤前名單/);
+  assert.match(message, /1111/);
+  assert.doesNotMatch(v2PreopenMessage(r, { now: new Date("2026-11-13T10:00:00+08:00") }), /1111/);
+  assert.doesNotMatch(v2PreopenMessage(r, { now: at("05:00:00") }), /1111/);
+  assert.notEqual(lineRetryKey(r.tradeDate, "research"), lineRetryKey(r.tradeDate, "preopen"));
 });
