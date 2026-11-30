@@ -1,0 +1,12 @@
+{
+  "version": "strategy-v2-20261112",
+  "selectionRevision": "v2-original",
+  "marketDate": "2026-11-30",
+  "status": "blocked",
+  "finalized": true,
+  "simulatedAt": "2026-11-30T09:34:44.257Z",
+  "positions": [],
+  "warnings": [
+    "缺少當日有效盤前固定名單；不模擬、不使用舊報告。"
+  ]
+}

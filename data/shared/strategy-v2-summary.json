@@ -3,9 +3,9 @@
   "selectionRevision": "v2-original",
   "excludedRevisionDays": 0,
   "effectiveDate": "2026-11-12",
-  "generatedAt": "2026-11-30T03:58:35.843Z",
+  "generatedAt": "2026-11-30T09:34:44.968Z",
   "completeDays": 0,
-  "incompleteDays": 12,
+  "incompleteDays": 13,
   "books": {
     "atr": {
       "initialCapital": 300000,
