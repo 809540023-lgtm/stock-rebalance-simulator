@@ -31,5 +31,15 @@
   "saleTaxRate": 0.003,
   "slippageBps": 10,
   "baselineTargetPct": 6,
-  "baselineStopPct": 4
+  "baselineStopPct": 4,
+  "reboundRules": {
+    "revision": "rebound-confirmation-20261201",
+    "effectiveDate": "2026-12-01",
+    "minScore": 75,
+    "maxExtensionAtr": 1.5,
+    "minSignalVolumeRatio": 0.8,
+    "maxShortFiveDayDropPct": 10,
+    "maxTriggerSlippagePct": 0.5,
+    "maxFromPreviousClosePct": 5
+  }
 }

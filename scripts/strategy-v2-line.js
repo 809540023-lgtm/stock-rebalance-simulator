@@ -22,6 +22,7 @@ export function v2PreopenMessage(report, { now = new Date(), phase = "preopen" }
   return [
     `台股新版策略｜${formal || research ? report.tradeDate : today}`,
     status,
+    `選股版本：${report?.selectionRevision || "v2-original"}${report?.revisionPreview ? "（提前研究預覽）" : ""}`,
     `行情資料日：${report?.dataDate || "未確認"}`,
     `名單產生：${time(report?.generatedAt)}（台北）`,
     `本次通知：${time(now)}（台北）`,
@@ -39,6 +40,7 @@ export function v2DailyMessage(snapshot) {
   return [
     `新版策略每日觀測｜${snapshot.marketDate}`,
     states[snapshot.status] || snapshot.status,
+    `選股版本：${snapshot.selectionRevision || "v2-original"}`,
     `已平倉 ${b?.closedCount || 0} 筆｜待核對 ${b?.unresolvedCount || 0} 筆｜只觀察 ${positions.filter((p) => p.status === "watch").length} 檔`,
     b?.closedCount > 0 && Number.isFinite(b.netPnl) ? `費稅後模擬淨損益 ${b.netPnl.toFixed(2)} 元` : "尚無完整成交績效，不列虛擬獲利。",
     ...positions.map((p) => `${p.side === "long" ? "多" : "空"} ${p.code} ${p.name}｜${p.status === "closed" ? `模擬已平倉，淨損益 ${p.netPnl.toFixed(2)} 元` : p.note || "未成交"}`),

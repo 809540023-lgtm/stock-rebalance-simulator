@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { buildPreopenFeatures, DEFAULT_PREOPEN_CONFIG, roundToTaiwanTick, assertIsoDate } from "./preopen-research.js";
+import { classifyRegime, scoreReboundRules, revisionFor, ORIGINAL_REVISION } from "./rebound-rules.js";
 
 export const V2_EFFECTIVE_DATE = "2026-11-12";
 export const V2_VERSION = "strategy-v2-20261112";
@@ -107,6 +108,11 @@ export function buildV2Report({ ohlcv, calendar, config, tradeDate, now = new Da
   const asOfDate = previousSession(calendar, tradeDate);
   const cutoff = `${tradeDate}T${config.cutoff}+08:00`;
   const report = { version: V2_VERSION, effectiveDate: V2_EFFECTIVE_DATE, tradeDate, dataDate: asOfDate, generatedAt: now.toISOString(), cutoff, timezone: "Asia/Taipei", preview, modelStatus: "strategy-v2", status: "ready", config, warnings: [], longCandidates: [], shortCandidates: [], contrarianWatchlist: [], rejected: [], sourceFiles: ["data/shared/ohlcv-history.json"], executionMode: "research-only", universeSize: Object.keys(ohlcv?.stocks || {}).length };
+  report.selectionRevision = revisionFor(config, tradeDate, researchOnly);
+  const revised = report.selectionRevision !== ORIGINAL_REVISION;
+  report.revisionPreview = revised && tradeDate < config.reboundRules.effectiveDate;
+  report.selectionEffectiveDate = revised ? config.reboundRules.effectiveDate : V2_EFFECTIVE_DATE;
+  report.ruleExclusions = { long: {}, short: {} };
   if (tradeDate < V2_EFFECTIVE_DATE) report.status = "not-effective";
   else if (!sessions.includes(tradeDate)) report.status = "market-closed";
   else if (!researchOnly && now.getTime() >= Date.parse(cutoff)) report.status = "missed-cutoff";
@@ -120,7 +126,8 @@ export function buildV2Report({ ohlcv, calendar, config, tradeDate, now = new Da
   catch (e) { report.status = "data-blocked"; report.warnings.push(`指數資料未齊：${e.message}`); return seal(report); }
   const closes = index.map((b) => b.close);
   const ma20 = mean(closes.slice(-20)), ma60 = mean(closes.slice(-60));
-  const regime = closes.at(-1) > ma20 && ma20 > ma60 ? "bull" : closes.at(-1) < ma20 && ma20 < ma60 ? "bear" : "neutral";
+  const baseRegime = closes.at(-1) > ma20 && ma20 > ma60 ? "bull" : closes.at(-1) < ma20 && ma20 < ma60 ? "bear" : "neutral";
+  const regime = revised ? classifyRegime(index, baseRegime) : baseRegime;
   report.regime = regime;
   for (const [key, raw] of Object.entries(ohlcv.stocks || {})) {
     if (ohlcv.meta?.universeKeys && !ohlcv.meta.universeKeys.includes(key)) continue;
@@ -137,14 +144,21 @@ export function buildV2Report({ ohlcv, calendar, config, tradeDate, now = new Da
     if (v?.disposition === true || v?.suspended === true || v?.alteredTrading === true) { report.rejected.push({ code, reason: "交易限制" }); continue; }
     const atr = mean(bars.slice(-14).map((b, i) => Math.max(b.high - b.low, Math.abs(b.high - bars[bars.length - 15 + i].close), Math.abs(b.low - bars[bars.length - 15 + i].close))));
     const stopPct = Math.max(config.minStopPct, Math.min(config.maxStopPct, atr / f.close * 100 * config.stopAtrMultiple));
-    const scores = scoreV2(f, bars, regime);
+    const scores = revised ? scoreReboundRules(f, bars, regime, atr, config.reboundRules) : scoreV2(f, bars, regime);
     for (const side of ["long", "short"]) {
       const score = scores[side];
       const gate = executionGate(v, side, tradeDate, now);
       if (researchOnly) { gate.allowed = false; gate.reasons.unshift("研究補算，非盤前名單，不模擬成交"); }
       const row = { code, market, name, side, close: f.close, score: score.score, reasons: score.reasons, strategy: side === "long" ? "long-reversal" : "short-continuation", atr14: atr, stopPct, targetPct: stopPct * config.targetRiskMultiple, triggerPrice: roundToTaiwanTick(side === "long" ? bars.at(-1).high + 0.01 : bars.at(-1).low - 0.01, side === "long" ? "up" : "down"), relative5Pct: f.relative5Pct, dailyReturnPct: f.dailyReturnPct, executionEligible: gate.allowed, verification: v || null, shortTradable: false, action: gate.allowed ? "等待觸發，僅模擬" : "觀察：資格未確認", caution: gate.reasons.join("；"), predictedChangePct: null };
+      if (revised) {
+        row.selectionRevision = report.selectionRevision;
+        row.strategy = side === "long" ? "confirmed-rebound" : "failed-bounce-short";
+        row.return5Pct = f.return5Pct;
+        row.extensionAtr = Math.abs(f.close - f.ma5) / atr;
+        for (const reason of score.blockers) report.ruleExclusions[side][reason] = (report.ruleExclusions[side][reason] || 0) + 1;
+      }
       if (side === "long" && score.score >= 60) report.contrarianWatchlist.push({ ...row, strategy: "contrarian-experiment", executionEligible: false, action: "跌深買進實驗觀察", caution: "僅在大盤普跌時觀察事前固定名單；不可假設跌停能成交。" });
-      if (score.confirmed && score.score >= config.minScore) (side === "long" ? report.longCandidates : report.shortCandidates).push(row);
+      if (score.confirmed && score.score >= (revised ? config.reboundRules.minScore : config.minScore)) (side === "long" ? report.longCandidates : report.shortCandidates).push(row);
     }
   }
   const order = (a, b) => b.score - a.score || (a.side === "long" ? b.relative5Pct - a.relative5Pct : a.relative5Pct - b.relative5Pct) || a.code.localeCompare(b.code);
@@ -160,6 +174,8 @@ export function buildV2Report({ ohlcv, calendar, config, tradeDate, now = new Da
   }
   if (regime === "bear") report.warnings.push("大盤為空頭排列，做多反轉組暫停；跌深實驗池僅觀察，不補入做多清單。");
   if (regime === "bull") report.warnings.push("大盤為多頭排列，放空延續組暫停，不為湊數逆勢放空。");
+  if (regime === "bear-rebound") report.warnings.push("中期走弱但短線反彈：做多只選確認轉強，空方只等反彈失敗，不追跌深股。");
+  if (revised) report.warnings.push(`規則修訂 ${report.selectionRevision}，${report.selectionEffectiveDate} 起盤前採用；未證明勝率提升，與舊規則分開統計。`);
   report.dataHealth = { universe: ohlcv.meta?.universeKeys?.length || report.universeSize, rejected: report.rejected.length, historyFetchErrors: ohlcv.skipped?.length || 0, indexDate: asOfDate };
   if (report.rejected.length) report.warnings.push(`${report.rejected.length} 檔未通過資料或流動性驗證，已排除。`);
   if (ohlcv.skipped?.length) report.warnings.push(`行情抓取 ${ohlcv.skipped.length} 項失敗，覆蓋不完整。`);

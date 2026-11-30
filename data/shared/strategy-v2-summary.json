@@ -1,7 +1,9 @@
 {
   "version": "strategy-v2-20261112",
+  "selectionRevision": "v2-original",
+  "excludedRevisionDays": 0,
   "effectiveDate": "2026-11-12",
-  "generatedAt": "2026-11-27T09:30:05.859Z",
+  "generatedAt": "2026-11-30T03:29:52.024Z",
   "completeDays": 0,
   "incompleteDays": 12,
   "books": {
@@ -36,6 +38,7 @@
   },
   "promotionApproved": false,
   "warnings": [
+    "僅統計相同選股修訂版本的完整模擬日；其他版本保留但不合併。",
     "僅統計完整模擬日；無成交不等於策略成功，缺漏日不得當作零損益。",
     "比較的是同一新版訊號的兩種出場方式，並非舊選股模型已重跑完成。",
     "至少先持續觀察 20-30 個交易日，再配合更長歷史及時間順序驗證；不以單段獲利自動升級。"

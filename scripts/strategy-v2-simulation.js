@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 import { taipeiDate, taipeiTime, V2_VERSION, V2_EFFECTIVE_DATE, executionGate } from "../market-risk-scanner/scripts/strategy-v2.js";
 import { roundToTaiwanTick } from "../market-risk-scanner/scripts/preopen-research.js";
 import { readJson, atomicJson } from "./run-strategy-v2.js";
+import { ORIGINAL_REVISION, revisionFor } from "../market-risk-scanner/scripts/rebound-rules.js";
 import { mkdir, writeFile } from "node:fs/promises";
 
 const ROOT = new URL("../", import.meta.url);
@@ -51,7 +52,7 @@ export function reportUsable(report, tradeDate) {
 
 export function advanceSimulation({ report, previous = null, quotes = [], now = new Date(), config }) {
   const tradeDate = taipeiDate(now), time = taipeiTime(now);
-  if (!reportUsable(report, tradeDate)) return { version: V2_VERSION, marketDate: tradeDate, status: report?.tradeDate === tradeDate && report?.status === "market-closed" ? "market-closed" : "blocked", finalized: seconds(time) > seconds(config.forceClose) + config.forceCloseGraceSeconds, simulatedAt: now.toISOString(), positions: [], warnings: ["缺少當日有效盤前固定名單；不模擬、不使用舊報告。"] };
+  if (!reportUsable(report, tradeDate)) return { version: V2_VERSION, selectionRevision: revisionFor(config, tradeDate), marketDate: tradeDate, status: report?.tradeDate === tradeDate && report?.status === "market-closed" ? "market-closed" : "blocked", finalized: seconds(time) > seconds(config.forceClose) + config.forceCloseGraceSeconds, simulatedAt: now.toISOString(), positions: [], warnings: ["缺少當日有效盤前固定名單；不模擬、不使用舊報告。"] };
   if (previous && (previous.reportId !== report.reportId || previous.marketDate !== tradeDate)) throw new Error("Simulation/report identity mismatch");
   if (previous?.finalized) return previous;
   if (previous && Date.parse(previous.simulatedAt) > now.getTime()) return previous;
@@ -86,7 +87,10 @@ export function advanceSimulation({ report, previous = null, quotes = [], now = 
       else if (quote && quote.time >= config.entryStart && quote.time <= config.entryDeadline) {
         const entry = fillPrice(quote, row.side, true, config);
         const crossed = row.side === "long" ? quote.price >= row.triggerPrice : quote.price <= row.triggerPrice;
-        const gapOk = entry && Math.abs(entry / row.close - 1) * 100 <= config.maxEntryGapPct;
+        const revised = report.selectionRevision && report.selectionRevision !== ORIGINAL_REVISION && config.reboundRules;
+        const gapOk = entry && (revised
+          ? Math.abs(entry / row.triggerPrice - 1) * 100 <= config.reboundRules.maxTriggerSlippagePct && Math.abs(entry / row.close - 1) * 100 <= config.reboundRules.maxFromPreviousClosePct
+          : Math.abs(entry / row.close - 1) * 100 <= config.maxEntryGapPct);
         const priceRule = row.side !== "short" || entry >= row.verification.minimumShortPrice;
         if (entry && crossed && gapOk && priceRule) {
           const stopPct = book === "atr" ? row.stopPct : config.baselineStopPct;
@@ -120,15 +124,16 @@ export function advanceSimulation({ report, previous = null, quotes = [], now = 
     const netPnl = finalized && !unresolved.length ? money(closed.reduce((s, p) => s + p.netPnl, 0)) : null;
     books[book] = { closedCount: closed.length, unresolvedCount: unresolved.length, netPnl, netPct: netPnl == null ? null : netPnl / config.initialCapital * 100, initialCapital: config.initialCapital, fees: money(closed.reduce((s, p) => s + p.commission + p.tax + p.borrowCost, 0)), bySide: Object.fromEntries(["long", "short"].map((side) => [side, { count: closed.filter((p) => p.side === side).length, closedNetPnl: money(closed.filter((p) => p.side === side).reduce((s, p) => s + p.netPnl, 0)) }])) };
   }
-  return { version: V2_VERSION, reportId: report.reportId, reportDataDate: report.dataDate, marketDate: tradeDate, simulatedAt: now.toISOString(), localDate: tradeDate, localTime: time, status: positions.some((p) => p.status === "unresolved") ? "incomplete" : finalized ? "final" : "observing", finalized, books, netPnl: books.atr.netPnl, netPct: books.atr.netPct, positions, warnings: ["觀測價模擬，非實際成交；盤中取樣無法還原所有價格路徑，未接券商不代表可下單。"], contrarianWatchlist: report.contrarianWatchlist };
+  return { version: V2_VERSION, selectionRevision: report.selectionRevision || ORIGINAL_REVISION, reportId: report.reportId, reportDataDate: report.dataDate, marketDate: tradeDate, simulatedAt: now.toISOString(), localDate: tradeDate, localTime: time, status: positions.some((p) => p.status === "unresolved") ? "incomplete" : finalized ? "final" : "observing", finalized, books, netPnl: books.atr.netPnl, netPct: books.atr.netPct, positions, warnings: ["觀測價模擬，非實際成交；盤中取樣無法還原所有價格路徑，未接券商不代表可下單。"], contrarianWatchlist: report.contrarianWatchlist };
 }
 
 export async function runV2Simulation(now = new Date()) {
   const date = taipeiDate(now);
   if (date < V2_EFFECTIVE_DATE) throw new Error("V2 simulation is not effective yet");
-  const config = await readJson(new URL("data/shared/strategy-v2-config.json", ROOT));
+  let config = await readJson(new URL("data/shared/strategy-v2-config.json", ROOT));
   const report = await readJson(new URL(`data/shared/strategy-v2-reports/${date}.json`, ROOT))
     || await readJson(new URL("data/shared/strategy-v2-latest.json", ROOT));
+  if (reportUsable(report, date)) config = report.config;
   const latest = new URL("data/shared/strategy-v2-simulation-latest.json", ROOT);
   const dayPath = new URL(`data/shared/strategy-v2-simulations/${date}.json`, ROOT);
   const final = await readJson(dayPath);

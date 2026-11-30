@@ -1,5 +1,19 @@
 # Task Queue
 
+## Current Priority: Rebound Screening and Feasibility (2026-11-30)
+
+- [x] Clarify user intent: revise candidate selection, not the manual fill form; preserve holdings and all historical records.
+- [x] Add independently confirmed rebound longs and failed-rebound shorts, with extension/volume/relative-strength gates; preserve 5-long/10-short maxima and no padding.
+- [x] Version the 12/01 prospective cutover; 11/30 preview remains research-only. Separate performance by selection revision and use frozen execution configuration.
+- [x] Reconcile entry trigger and chase limits for the new rules; preserve qualification, price, fee and sampling controls.
+- [x] Add date-checked official day-trade/margin/lending diagnostics, one-lot risk budget analysis, classified database inventory and local sensitivity inputs.
+- [x] Repair live quote candidate source, exchange channels, relative path, actual tick timestamps, browser freshness and Pages publication.
+- [x] Run 126 Node and 43 Playwright tests, with 1 existing skip; verify official data and 5-long/5-short research output.
+- [ ] Verify production CI, Pages and one revision-labeled LINE API submission after publication.
+- [ ] Confirm actual user capital and maximum per-trade loss; original 750 TWD model risk is unchanged and currently fits none of the 10 candidates at one lot.
+- [ ] Obtain verifiable broker/channel-specific permissions, inventory, borrowing fees and adjusted history; research qualification alone does not enable execution.
+- [ ] Accumulate prospective observations by regime/revision, including missed/blocked days; validate before claiming superior returns. Do not optimize thresholds merely to fill requested counts.
+
 ## Current Priority: Restore Operation (2026-11-30)
 
 - [x] Audit real scheduled runs and data: 12 blocked days, no formal V2 archive, late cron runs falsely green; preserve those records.

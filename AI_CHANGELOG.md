@@ -1,5 +1,13 @@
 # AI Changelog
 
+## 2026-11-30 Codex (rebound rules and trade feasibility)
+
+- User clarified that the blocking issue is candidate selection, not the order-record UI. Added `rebound-rules.js` and a prospective 12/01 selection revision; 11/30 research preview yields 5 long / 5 short, with no relaxed liquidity/eligibility gates or forced padding. Longs require confirmed recovery; shorts require a failed bounce and avoid excessive extension. New trigger-relative chase limits replace the conflicting close-gap threshold only for the new revision.
+- Added `scripts/trading-desk.js`, `risk-budget.js`, `trading-desk-ui.js` and report-bound output: official date/schema-checked day-trade and margin/lending restrictions, separate short channels, one-lot model budget constraints, market context and a non-destructive classified database inventory. Current minimum known one-lot risk exceeds the unchanged 750 TWD model cap; local UI sensitivity inputs do not change formal settings. No broker connection, order or purchased position was created.
+- Repaired `fetch-live-prices.js` to select current V2 candidates, correct exchange channels and actual trade timestamps; browser consumers discard aged/future/prior-day data and no longer treat prior closes as live quotes. Corrected scanner path and quote workflow's Pages dispatch/rebase. Official diagnostic failures stay unknown instead of inferred permission.
+- Separated summaries and LINE labels/retry keys by selection revision; frozen reports supply simulation configuration. Incomplete comparison days cannot contribute a seemingly complete book's profit. Existing 31 legacy simulation days and 12 blocked V2 records were not rewritten.
+- Tests: 126 Node tests passed; 43 Playwright passed, 1 existing skip. Added revision/regime/extension/trigger, official schema/date, quote-source/freshness, budget and desktop/mobile interaction coverage. Fixed an input step/min mismatch found by browser tests. YAML parse and `git diff --check` passed; live official APIs verified. Production verification follows after push.
+
 ## 2026-11-30 Codex (stalled pipeline recovery)
 
 - Synced the clean external-drive working copy to `e5087a6`. Verified 12 blocked V2 days and 24 late but green pre-open jobs; the old cutoff branch skipped all price refreshes. Also reproduced the TWSE latest-calendar rollover to 2027 while processing 2026.

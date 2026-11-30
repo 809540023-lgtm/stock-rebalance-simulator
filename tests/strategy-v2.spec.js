@@ -6,9 +6,41 @@ test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-11-12T08:00:00+08:00"));
   await page.route("**/data/shared/strategy-v2-summary.json", (route) => route.fulfill({ json: { completeDays: 0, incompleteDays: 0, books: {} } }));
   await page.route("**/data/shared/strategy-v2-simulation-latest.json", (route) => route.fulfill({ status: 404, body: "" }));
-  for (const name of ["strategy-v2-reports/*", "strategy-v2-research-latest", "strategy-v2-health", "strategy-v2-next"]) {
+  for (const name of ["strategy-v2-reports/*", "strategy-v2-research-latest", "strategy-v2-health", "strategy-v2-next", "trading-desk"]) {
     await page.route(`**/data/shared/${name}.json`, (route) => route.fulfill({ status: 404, body: "" }));
   }
+});
+
+test("rebound diagnostics distinguish research, borrowing limits and budget without changing risk settings", async ({ page }, testInfo) => {
+  const config = { initialCapital: 300000, riskPerTradePct: 0.25, maxPositionPct: 10, lotSize: 1000, commissionRate: 0.001425, minCommission: 20, saleTaxRate: 0.003, slippageBps: 10 };
+  const revised = { ...report, reportId: "new-research", selectionRevision: "rebound-confirmation-20261201", revisionPreview: true, status: "research-only", config };
+  const desk = { tradeDate: report.tradeDate, reportId: revised.reportId, config, market: { label: "中期走弱、短線反彈", date: report.dataDate, fivePct: 9, twentyPct: -13, drawdown60Pct: -21 }, funnel: { universe: 626, excluded: 380, long: 0, short: 1, knownBudgetFits: 0 }, inventory: [], evidence: { legacyDays: 31, legacyNet: -34356 }, warnings: [], candidates: [{ ...row, side: "short", stopPct: 4, stage: "price-conflict", publicChecks: { dayTrade: { listed: true, sellFirstSuspended: false }, short: { belowCloseBanned: true } }, budget: { knownStopRisk: 1000, fitsKnownBudget: false } }] };
+  await page.route("**/data/shared/strategy-v2-latest.json", (route) => route.fulfill({ status: 404, body: "" }));
+  await page.route("**/data/shared/strategy-v2-research-latest.json", (route) => route.fulfill({ json: revised }));
+  await page.route("**/data/shared/trading-desk.json", (route) => route.fulfill({ json: desk }));
+  await page.goto("/market-risk-scanner/index.html");
+  await expect(page.locator("#strategyV2")).toContainText("反彈確認策略 V2.1");
+  await expect(page.locator(".desk-review")).toContainText("公開名單內；仍需券商核對");
+  await expect(page.locator(".desk-review")).toContainText("原跌破觸發不適用融借券");
+  await page.getByText("模型資金敏感度試算（不變更正式風控）", { exact: true }).click();
+  await expect(page.locator("#deskBudgetResult")).toContainText("750 元");
+  const storage = await page.evaluate(() => JSON.stringify(localStorage));
+  await page.locator("#deskCapital").fill("1000000");
+  await expect(page.locator("#deskBudgetResult")).toContainText("可容納一張 1 檔");
+  await expect(page.locator("#deskBudgetResult")).toContainText("這不是可下單名單");
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).toBe(storage);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath("rebound-budget.png"), fullPage: true });
+  await page.reload();
+  await expect(page.locator("#deskCapital")).toHaveValue("300000");
+});
+
+test("diagnostics for a different candidate report cannot be attached to today's list", async ({ page }) => {
+  await page.route("**/data/shared/strategy-v2-latest.json", (route) => route.fulfill({ json: { ...report, reportId: "current" } }));
+  await page.route("**/data/shared/trading-desk.json", (route) => route.fulfill({ json: { tradeDate: report.tradeDate, reportId: "old" } }));
+  await page.goto("/market-risk-scanner/index.html");
+  await expect(page.locator("#strategyV2")).toContainText("交易限制核對表尚未更新");
+  await expect(page.locator(".desk-review")).toHaveCount(0);
 });
 
 test("V2 candidates are observation-only and do not manufacture performance", async ({ page }, testInfo) => {

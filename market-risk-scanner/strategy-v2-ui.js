@@ -1,3 +1,4 @@
+import { loadDesk, deskMarkup, bindDesk } from "./trading-desk-ui.js";
 const escape = (x) => String(x ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const money = (x) => typeof x === "number" && Number.isFinite(x) ? x.toLocaleString("zh-TW", { maximumFractionDigits: 2 }) : "尚無完整成交";
 export const currentV2Report = (report, date) => report?.version === "strategy-v2-20261112" && report.tradeDate === date && !report.preview && report.status === "ready" && Date.parse(report.generatedAt) < Date.parse(report.cutoff);
@@ -30,9 +31,10 @@ export async function initializeV2() {
     const recovery = !valid && currentV2Research(research, date);
     const visible = valid ? report : recovery ? research : null;
     const metadata = visible || report;
+    const desk = active && visible ? await loadDesk(visible, date) : null;
     const futureReady = next?.tradeDate > date && currentV2Report(next, next.tradeDate);
     root.dataset.state = active && !valid ? recovery ? "warning" : "error" : "ready";
-    const title = active ? "新版策略 V2" : "新版策略 V2 · 11/12 生效預覽";
+    const title = metadata?.selectionRevision?.startsWith("rebound-confirmation") ? "反彈確認策略 V2.1" : active ? "新版策略 V2" : "新版策略 V2 · 11/12 生效預覽";
     const cards = (rows) => rows.map((r) => '<article class="v2-stock"><strong>' + escape(r.code + " " + r.name) + '</strong><span>條件分 ' + escape(r.score) + '</span><p>觸發參考 ' + escape(r.triggerPrice) + ' 元</p><p>' + escape(r.reasons.join("、")) + '</p><small>' + (recovery ? "研究補算，不模擬成交" : r.executionEligible ? "資格已提供，待觸發模擬" : "資格未確認，只觀察") + '</small></article>').join("") || '<p>' + (visible ? "沒有合格候選" : "名單未就緒") + '</p>';
     const atr = summary?.books?.atr, baseline = summary?.books?.baseline;
     const simCurrent = simulation?.marketDate === date;
@@ -45,10 +47,12 @@ export async function initializeV2() {
       '<p>' + escape((metadata?.warnings || []).join("；")) + '</p><h3>做多反轉 · 最多 5 檔</h3><div class="v2-stocks">' + cards(visible?.longCandidates || []) + '</div>' +
       '<h3>放空延續 · 最多 10 檔</h3><div class="v2-stocks">' + cards(visible?.shortCandidates || []) + '</div>' +
       '<details><summary>跌深買進實驗觀察池（' + (visible?.contrarianWatchlist?.length || 0) + '）</summary><p>' + escape(visible ? (visible.contrarianWatchlist || []).map((r) => r.code + " " + r.name).join("、") : "尚無名單") + '</p></details>' +
-      '<h3>11/12 起獨立績效</h3><div class="v2-table"><table><thead><tr><th>出場方式</th><th>完整成交筆數</th><th>累計淨損益（元）</th></tr></thead><tbody><tr><td>波動度停損停利</td><td>' + (atr?.closedCount || 0) + '</td><td>' + money(atr?.netPnl) + '</td></tr><tr><td>同訊號原 6% / 4% 出場</td><td>' + (baseline?.closedCount || 0) + '</td><td>' + money(baseline?.netPnl) + '</td></tr></tbody></table></div>' +
+      (active && visible ? deskMarkup(desk) : '') +
+      '<h3>依選股版本分開統計</h3><p>績效版本：' + escape(summary?.selectionRevision || "v2-original") + '。' + (metadata?.selectionRevision && metadata.selectionRevision !== (summary?.selectionRevision || "v2-original") ? '上方新規則尚無完整績效，以下數字不代表新規則表現。' : '') + '其他版本保留日數：' + (summary?.excludedRevisionDays || 0) + '</p><div class="v2-table"><table><thead><tr><th>出場方式</th><th>完整成交筆數</th><th>累計淨損益（元）</th></tr></thead><tbody><tr><td>波動度停損停利</td><td>' + (atr?.closedCount || 0) + '</td><td>' + money(atr?.netPnl) + '</td></tr><tr><td>同訊號原 6% / 4% 出場</td><td>' + (baseline?.closedCount || 0) + '</td><td>' + money(baseline?.netPnl) + '</td></tr></tbody></table></div>' +
       '<p>完整日 ' + (summary?.completeDays || 0) + '；待核對日 ' + (summary?.incompleteDays || 0) + '。研究模擬，非券商成交。</p>' +
       '<h3>今日觀測狀態</h3><div class="v2-table"><table><thead><tr><th>股票 / 組別</th><th>狀態</th><th>模擬進場</th><th>模擬出場</th><th>淨損益</th></tr></thead><tbody>' +
       (observed.filter((p) => p.book === "atr").map((p) => '<tr><td>' + escape(p.code + " " + p.name + (p.side === "long" ? " / 多" : " / 空")) + '</td><td>' + escape(stateNames[p.status] || p.status) + '</td><td>' + escape(p.entryPrice ?? "未成交") + '</td><td>' + escape(p.exitPrice ?? "未成交") + '</td><td>' + (p.netPnl == null ? "未結算" : money(p.netPnl)) + '</td></tr>').join("") || '<tr><td colspan="5">尚無今日觀測紀錄</td></tr>') + '</tbody></table></div>';
+    bindDesk(desk, root);
     return { active, report: valid && active && !report.preview ? report : null, research: recovery ? research : null };
   } catch (e) {
     root.dataset.state = "error";

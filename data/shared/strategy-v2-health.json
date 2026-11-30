@@ -1,13 +1,13 @@
 {
   "version": "strategy-v2-20261112",
-  "checkedAt": "2026-11-30T03:25:21.956Z",
-  "startedAt": "2026-11-30T03:24:42.178Z",
-  "mode": "prepare",
+  "checkedAt": "2026-11-30T03:29:33.403Z",
+  "startedAt": "2026-11-30T03:29:30.183Z",
+  "mode": "research",
   "tradeDate": "2026-11-30",
-  "dataDate": null,
-  "status": "data-blocked",
+  "dataDate": "2026-11-27",
+  "status": "research-only",
   "formalReady": false,
-  "researchReady": false,
-  "message": "資料驗證失敗：The operation was aborted due to timeout；不回退舊策略。",
-  "runId": "46346885419"
+  "researchReady": true,
+  "message": "研究補算完成；不是盤前名單，不納入成交績效。",
+  "runId": null
 }

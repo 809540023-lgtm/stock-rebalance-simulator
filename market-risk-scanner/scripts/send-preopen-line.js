@@ -82,7 +82,7 @@ const response = await fetch(MESSAGING_API, {
   headers: {
     "Content-Type": "application/json",
     Authorization: `Bearer ${token}`,
-    ...(activeV2() ? { "X-Line-Retry-Key": lineRetryKey(taipeiDate(), `${phase}:${report.tradeDate || "missing"}:${report.status || "missing"}`) } : {})
+    ...(activeV2() ? { "X-Line-Retry-Key": lineRetryKey(taipeiDate(), `${phase}:${report.tradeDate || "missing"}:${report.status || "missing"}:${report.selectionRevision || "v2-original"}`) } : {})
   },
   signal: AbortSignal.timeout(15000),
   body: JSON.stringify({

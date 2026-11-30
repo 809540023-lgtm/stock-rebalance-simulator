@@ -347,3 +347,15 @@ test("LINE labels delayed frozen lists, future preparation, and late research wi
   assert.doesNotMatch(v2PreopenMessage(r, { now: at("05:00:00") }), /1111/);
   assert.notEqual(lineRetryKey(r.tradeDate, "research"), lineRetryKey(r.tradeDate, "preopen"));
 });
+
+test("revised entries follow the frozen trigger with bounded chase, not a conflicting old close-gap limit", () => {
+  const original = executable();
+  original.longCandidates[0].triggerPrice = 20.5;
+  assert.equal(advance({ report: seal(original), quotes: [quote("09:05:00", "20.5")] }).positions[0].status, "watch");
+  const revised = seal({ ...original, selectionRevision: config.reboundRules.revision });
+  const filled = advance({ report: revised, quotes: [quote("09:05:00", "20.5")] }).positions[0];
+  assert.equal(filled.status, "open");
+  assert.equal(advance({ report: revised, quotes: [quote("09:05:00", "20.8")] }).positions[0].status, "watch");
+  const far = { ...original, selectionRevision: config.reboundRules.revision, longCandidates: [{ ...original.longCandidates[0], triggerPrice: 21.2 }] };
+  assert.equal(advance({ report: seal(far), quotes: [quote("09:05:00", "21.2")] }).positions[0].status, "watch");
+});
