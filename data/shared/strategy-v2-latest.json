@@ -1,12 +1,12 @@
 {
   "version": "strategy-v2-20261112",
   "effectiveDate": "2026-11-12",
-  "tradeDate": "2026-11-27",
+  "tradeDate": "2026-11-30",
   "dataDate": null,
-  "generatedAt": "2026-11-27T04:48:40.911Z",
-  "cutoff": "2026-11-27T07:00:00+08:00",
+  "generatedAt": "2026-11-30T03:25:21.952Z",
+  "cutoff": "2026-11-30T07:00:00+08:00",
   "modelStatus": "strategy-v2",
-  "status": "missed-cutoff",
+  "status": "data-blocked",
   "config": {
     "version": "strategy-v2-20261112",
     "effectiveDate": "2026-11-12",
@@ -43,7 +43,7 @@
     "baselineStopPct": 4
   },
   "warnings": [
-    "07:00 前沒有完成固定名單；今天不補做盤前選股、不使用舊名單。"
+    "資料驗證失敗：The operation was aborted due to timeout；不回退舊策略。"
   ],
   "longCandidates": [],
   "shortCandidates": [],
