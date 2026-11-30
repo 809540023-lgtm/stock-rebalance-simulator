@@ -4,6 +4,8 @@ Last updated: 2026-11-30
 
 ## Screening Revision: 2026-12-01
 
+**Verified production checkpoint:** final code `ae71f66`, CI `46348922513` succeeded (129 Node tests, 43 Playwright passed / 1 existing skip). Research recovery `46348945003` succeeded in the cloud using validated 11/27 closes; data commit `fe8aedc` and Pages `46348971341` are published. Live health carries that run ID, the 5-long/5-short report matches the diagnostic report hash, and both official diagnostic sources succeeded. LINE API accepted the revised research notice at 2026-11-30 11:44:49 Taipei (12:44:49 Tokyo); delivery/read is not confirmed. Quote workflow `46348366394` succeeded but returned zero fresh quotes, correctly shown as unavailable, not a real-time-service claim. Shared working copy is synced with cloud output. Formal 12/01 preparation, broker evidence, actual user budget and prospective performance remain to be observed/confirmed.
+
 This checkpoint supersedes the original V2 screening rules prospectively. The user clarified that the problem is finding actionable candidates, not the manual fill-entry form. No brokerage orders or new purchases were created.
 
 - Revision `rebound-confirmation-20261201` is stored in `strategy-v2-config.json.reboundRules`. Formal lists adopt it starting 12/01 Taipei; 11/30 uses an explicitly labeled research-only preview. Immutable reports, all old simulations and original holdings are preserved. New selection revisions are never pooled into old performance; execution reads each frozen report's own configuration.

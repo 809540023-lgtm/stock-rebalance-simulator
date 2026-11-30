@@ -2,6 +2,8 @@
 
 ## 2026-11-30 Codex (rebound rules and trade feasibility)
 
+- Final verification: `ae71f66` passed cloud CI `46348922513` (129 Node, 43 Playwright, 1 existing skip). Recovery `46348945003` succeeded, wrote `fe8aedc` and published Pages `46348971341`; public health/report/diagnostic identities match with 5/5 and zero original-budget fits. LINE API accepted the revised notice at 11:44:49 Taipei; recipient delivery/read not confirmed. Quote workflow `46348366394` used the correct 10 candidates but had zero fresh ticks, correctly unavailable. Pulled all cloud output into the shared external-drive copy. Original holdings, legacy history and the 12 prior blocked V2 records are unchanged.
+
 - Follow-up cloud run `46348364448` reproduced a bounded `MI_INDEX` timeout while successfully preserving the same-day last good result and labeling it in LINE. Added strictly validated same-data-date close-cache reuse, unchanged original source timestamps, changed-universe/new-day rejection and `--force-refresh`; the normal local research refresh now succeeds without unnecessary redownloads. Added regression coverage (129 Node tests). Recovery LINE notices have a distinct retry state from retained-failure notices.
 
 - Production follow-up: `a2fafe8` passed CI `46347917567` / Pages `46347917684`; desktop/mobile live checks showed 5/5, no script errors/overflow and honest zero-budget-fit status. Recovery `46347932663` failed on an official-feed timeout and submitted only an unavailable LINE status. Fixed its discovered last-good-pointer loss, bounded transient-request retries and endpoint diagnostics; same-day retained research remains visibly older and never becomes a formal report. Two added regressions bring Node tests to 128 passed.

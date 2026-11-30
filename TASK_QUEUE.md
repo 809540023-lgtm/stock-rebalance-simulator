@@ -9,7 +9,7 @@
 - [x] Add date-checked official day-trade/margin/lending diagnostics, one-lot risk budget analysis, classified database inventory and local sensitivity inputs.
 - [x] Repair live quote candidate source, exchange channels, relative path, actual tick timestamps, browser freshness and Pages publication.
 - [x] Run 126 Node and 43 Playwright tests, with 1 existing skip; verify official data and 5-long/5-short research output.
-- [ ] Verify production CI, Pages and one revision-labeled LINE API submission after publication.
+- [x] Production verified: final code `ae71f66`, CI `46348922513` (129 Node / 43 Playwright passed, 1 skip), research `46348945003`, Pages `46348971341`. LINE API accepted the revision-labeled research notice at 11:44:49 Taipei; delivery/read not confirmed. Quote job succeeded but returned zero fresh quotes, honestly marked unavailable.
 - [ ] Confirm actual user capital and maximum per-trade loss; original 750 TWD model risk is unchanged and currently fits none of the 10 candidates at one lot.
 - [ ] Obtain verifiable broker/channel-specific permissions, inventory, borrowing fees and adjusted history; research qualification alone does not enable execution.
 - [ ] Accumulate prospective observations by regime/revision, including missed/blocked days; validate before claiming superior returns. Do not optimize thresholds merely to fill requested counts.
