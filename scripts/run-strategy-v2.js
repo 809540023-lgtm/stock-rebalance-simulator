@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { buildV2Report, calendarSessions, parseOfficialCalendar, previousSession, taipeiDate, taipeiTime, V2_VERSION, V2_EFFECTIVE_DATE } from "../market-risk-scanner/scripts/strategy-v2.js";
 import { rocDateToIso } from "../market-risk-scanner/scripts/persist-ohlcv-history.js";
 import { refreshV2History } from "./strategy-v2-data.js";
+import { fetchOfficialJson } from "./official-json.js";
 
 const ROOT = new URL("../", import.meta.url);
 export async function readJson(path, fallback = null) {
@@ -22,11 +23,6 @@ export async function freezeReport(path, report) {
   try { await writeFile(path, JSON.stringify(report, null, 2) + "\n", { flag: "wx" }); return report; }
   catch (e) { if (e.code !== "EEXIST") throw e; return readJson(path); }
 }
-async function fetchJson(url) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { Accept: "application/json" } });
-  if (!r.ok) throw new Error(`${new URL(url).pathname}: HTTP ${r.status}`);
-  return r.json();
-}
 export function unavailableReport(config, tradeDate, now, status, detail) {
   return { version: V2_VERSION, effectiveDate: V2_EFFECTIVE_DATE, tradeDate, dataDate: null, generatedAt: now.toISOString(), cutoff: `${tradeDate}T${config.cutoff}+08:00`, modelStatus: "strategy-v2", status, config, warnings: [detail], longCandidates: [], shortCandidates: [], contrarianWatchlist: [], executionMode: "research-only" };
 }
@@ -43,7 +39,7 @@ export function pipelineSuccessful(health) {
 
 export async function runV2(options = {}, dependencies = {}) {
   const { preview = false, refresh = true, publish = false, research = false, nextSession = false } = options;
-  const { root = ROOT, clock = () => new Date(), fetcher = fetchJson, refreshHistory = refreshV2History } = dependencies;
+  const { root = ROOT, clock = () => new Date(), fetcher = fetchOfficialJson, refreshHistory = refreshV2History } = dependencies;
   const startedAt = options.now || clock();
   const now = () => new Date(Math.max(startedAt.getTime(), clock().getTime()));
   let tradeDate = options.tradeDate || taipeiDate(startedAt);
@@ -53,7 +49,15 @@ export async function runV2(options = {}, dependencies = {}) {
   let report, supplemental;
   const finish = async () => {
     const pointer = preview ? "preview" : research ? "research-latest" : tradeDate > taipeiDate(now()) ? "next" : "latest";
-    await atomicJson(path(`strategy-v2-${pointer}`), report);
+    let retained = null;
+    if (research && report.status !== "research-only") {
+      const prior = await readJson(path("strategy-v2-research-latest"));
+      if (prior?.version === V2_VERSION && prior.tradeDate === tradeDate && prior.status === "research-only" && !prior.preview && prior.dataDate < tradeDate && Date.parse(prior.generatedAt) <= now().getTime()) {
+        const { reportId, ...content } = prior;
+        if (reportId === createHash("sha256").update(JSON.stringify(content)).digest("hex")) retained = prior;
+      }
+    }
+    if (!retained) await atomicJson(path(`strategy-v2-${pointer}`), report);
     if (research && report.status === "research-only") supplemental = report;
     if (supplemental) {
       await atomicJson(path("strategy-v2-research-latest"), supplemental);
@@ -66,7 +70,8 @@ export async function runV2(options = {}, dependencies = {}) {
       version: V2_VERSION, checkedAt: now().toISOString(), startedAt: startedAt.toISOString(), mode, tradeDate,
       dataDate: supplemental?.dataDate || report.dataDate, status: report.status,
       formalReady: report.status === "ready", researchReady: Boolean(supplemental),
-      message: report.status === "ready" ? "盤前名單已固定；通知排程仍可能延遲。" : report.status === "research-only" ? "研究補算完成；不是盤前名單，不納入成交績效。" : (report.warnings || []).join("；"),
+      retainedResearchAt: retained?.generatedAt || null,
+      message: (report.status === "ready" ? "盤前名單已固定；通知排程仍可能延遲。" : report.status === "research-only" ? "研究補算完成；不是盤前名單，不納入成交績效。" : (report.warnings || []).join("；")) + (retained ? "；保留當日上次成功研究，並非本次更新成功。" : ""),
       runId: process.env.GITHUB_RUN_ID || null
     });
     return report;

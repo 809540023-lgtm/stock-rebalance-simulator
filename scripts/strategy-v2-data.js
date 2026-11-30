@@ -1,12 +1,8 @@
 import { parseTaiexMonth, mergeBars, listMonthsEndingAt } from "../market-risk-scanner/scripts/persist-ohlcv-history.js";
+import { fetchOfficialJson } from "./official-json.js";
 
 const TWSE = "https://www.twse.com.tw/rwd/zh";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function fetchOfficial(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { Accept: "application/json" } });
-  if (!response.ok) throw new Error(`Official feed HTTP ${response.status}`);
-  return response.json();
-}
 const number = (v) => {
   const text = String(v ?? "").replaceAll(",", "").trim();
   if (!text || text === "--" || text === "-") return null;
@@ -34,7 +30,7 @@ export function parseListedDay(payload, expectedDate) {
 
 // One whole-market request per missing trading date replaces hundreds of
 // per-symbol requests and never backdates an undated/latest-only response.
-export async function refreshV2History(existing, asOfDate, config, request = fetchOfficial, delayMs = 1000) {
+export async function refreshV2History(existing, asOfDate, config, request = fetchOfficialJson, delayMs = 1000) {
   let index = [];
   const sources = { index: {}, daily: { ...existing.sources?.daily } };
   for (const month of listMonthsEndingAt(asOfDate, 6)) {

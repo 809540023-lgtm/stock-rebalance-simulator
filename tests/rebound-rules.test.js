@@ -11,11 +11,25 @@ import { quoteSnapshot, fetchLivePrices } from "../market-risk-scanner/scripts/f
 import { freshPrices } from "../market-risk-scanner/quote-freshness.js";
 import { summarizeV2 } from "../scripts/strategy-v2-summary.js";
 import { V2_VERSION } from "../market-risk-scanner/scripts/strategy-v2.js";
+import { fetchOfficialJson } from "../scripts/official-json.js";
 
 const config = JSON.parse(await readFile(new URL("../data/shared/strategy-v2-config.json", import.meta.url)));
 const rules = config.reboundRules;
 const rising = Array.from({ length: 61 }, (_, i) => ({ open: 14 + i * 0.1, close: 14.1 + i * 0.1, low: 13.9 + i * 0.1, high: 14.15 + i * 0.1, volume: 2000000 }));
 const f = { close: 20.1, ma5: 19.9, ma20: 22, relative5Pct: 1, relative20Pct: -2, avgVolume20: 1500000, slope10: 0.1, return5Pct: 2 };
+
+test("official requests retry transient failures within a bound and identify the failed endpoint", async () => {
+  let calls = 0;
+  const result = await fetchOfficialJson("https://www.twse.com.tw/test", { delayMs: 0, request: async () => { if (++calls === 1) throw new Error("timeout"); return { ok: true, json: async () => ({ stat: "OK" }) }; } });
+  assert.equal(result.stat, "OK");
+  assert.equal(calls, 2);
+  calls = 0;
+  await assert.rejects(() => fetchOfficialJson("https://www.twse.com.tw/test", { delayMs: 0, request: async () => { calls++; throw new Error("timeout"); } }), /\/test: timeout/);
+  assert.equal(calls, 2);
+  calls = 0;
+  await assert.rejects(() => fetchOfficialJson("https://www.twse.com.tw/test", { delayMs: 0, request: async () => { calls++; return { ok: false, status: 404 }; } }), /HTTP 404/);
+  assert.equal(calls, 1);
+});
 
 test("new selection revision starts prospectively, with research-only early preview", () => {
   assert.equal(revisionFor(config, "2026-11-30"), ORIGINAL_REVISION);

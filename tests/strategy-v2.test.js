@@ -324,6 +324,21 @@ test("provider failures and tampered archives fail closed with visible health", 
   assert.match(r.warnings[0], /integrity/);
 });
 
+test("a failed refresh preserves the same-day last good research without hiding the failure", async (t) => {
+  const { deps, path } = await pipelineFixture(t, "2026-11-12T10:00:00+08:00");
+  const good = await runV2({ research: true }, deps);
+  const failed = await runV2({ research: true }, { ...deps, fetcher: async () => { throw new Error("timeout"); } });
+  assert.equal(failed.status, "data-blocked");
+  assert.deepEqual(await readJson(path("strategy-v2-research-latest")), good);
+  const health = await readJson(path("strategy-v2-health"));
+  assert.equal(health.retainedResearchAt, good.generatedAt);
+  assert.equal(pipelineSuccessful(health), false);
+  assert.match(health.message, /並非本次更新成功/);
+  await atomicJson(path("strategy-v2-research-latest"), { ...good, tradeDate: "2026-11-11" });
+  await runV2({ research: true }, { ...deps, fetcher: async () => { throw new Error("timeout"); } });
+  assert.equal((await readJson(path("strategy-v2-research-latest"))).status, "data-blocked");
+});
+
 test("weekends remain market-closed rather than a misleading missed deadline", async (t) => {
   const { deps, path, calls } = await pipelineFixture(t, "2026-11-14T10:00:00+08:00");
   assert.equal((await runV2({}, deps)).status, "market-closed");

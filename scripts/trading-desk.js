@@ -5,6 +5,7 @@ import { readJson, atomicJson } from "./run-strategy-v2.js";
 import { reportUsable } from "./strategy-v2-simulation.js";
 import { V2_VERSION, taipeiDate } from "../market-risk-scanner/scripts/strategy-v2.js";
 import { oneLotBudget } from "../market-risk-scanner/risk-budget.js";
+import { fetchOfficialJson } from "./official-json.js";
 
 const ROOT = new URL("../", import.meta.url);
 export const SHORT_RULE_SOURCE = "https://law.fsc.gov.tw/LawContent.aspx?id=GL004361";
@@ -97,16 +98,7 @@ export async function inventory(root = ROOT) {
   return rows.sort((a, b) => a.path.localeCompare(b.path));
 }
 
-async function requestOfficial(url) {
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return await r.json();
-    } catch (e) { if (attempt === 1) throw e; }
-  }
-}
-export async function buildDesk({ root = ROOT, now = new Date(), request = requestOfficial } = {}) {
+export async function buildDesk({ root = ROOT, now = new Date(), request = fetchOfficialJson } = {}) {
   const date = taipeiDate(now), path = (name) => new URL(`data/shared/${name}.json`, root);
   const frozen = await readJson(path(`strategy-v2-reports/${date}`)) || await readJson(path("strategy-v2-latest"));
   const research = await readJson(path("strategy-v2-research-latest"));

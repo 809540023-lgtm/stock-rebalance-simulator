@@ -74,6 +74,8 @@ lines.push("⚠️ 研究候選清單，非保證獲利、非自動下單。放�
 let message = lines.join("\n");
 if (activeV2()) {
   message = v2PreopenMessage(report, { phase });
+  const health = await readJson(new URL("strategy-v2-health.json", SHARED_DIR));
+  if (health?.retainedResearchAt && health.tradeDate === taipeiDate()) message = "本次資料更新失敗；以下是當日上次成功的研究結果。\n" + message;
 }
 const token = await getLineAccessToken();
 

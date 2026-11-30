@@ -17,6 +17,8 @@ This checkpoint supersedes the original V2 screening rules prospectively. The us
 - LINE pre-open/daily/weekly summaries identify selection revision; pre-open retry deduplication includes revision. Website shows separate research/eligibility/budget states and labels old performance separately.
 - Local verification: 126 Node tests; 43 Playwright tests passed, 1 existing skip. Tested revision cutover, failed-rebound/extension gates, immutable quote source selection, exchange channels, official data failure, stale quotes, separate performance, budget interactions and mobile overflow. YAML parsing and whitespace checks passed. Deployment verification is recorded below after publication.
 
+Production follow-up: code `a2fafe8` passed CI `46347917567` and Pages `46347917684`; live desktop/mobile showed 5/5 and zero original-budget fits, no script errors or overflow. Cloud research `46347932663` encountered an official-feed timeout and correctly failed its health assertion, but exposed a bug that cleared a successful research pointer. Added bounded official-request retries with endpoint-specific errors and same-day, hash-checked last-good research retention; health still reports failure and LINE explicitly labels retained results. No stale prior-day result can pass this fallback. Node tests now total 128 passed; fresh cloud recovery is being verified.
+
 Operational diagnostic refresh: `node scripts/trading-desk.js`. The candidate CLI remains `node scripts/run-strategy-v2.js --research` for actual-time research and `--prepare-next` after close for the next formal session. Do not change archived dates or claim the new rules have a proven edge.
 
 ## Recovery Checkpoint: 2026-11-30
