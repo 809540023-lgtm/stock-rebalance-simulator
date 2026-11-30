@@ -1,11 +1,11 @@
 {
   "version": "strategy-v2-20261112",
-  "selectionRevision": "v2-original",
-  "excludedRevisionDays": 0,
+  "selectionRevision": "rebound-confirmation-20261201",
+  "excludedRevisionDays": 13,
   "effectiveDate": "2026-11-12",
-  "generatedAt": "2026-11-30T09:35:58.073Z",
+  "generatedAt": "2026-11-30T21:33:04.924Z",
   "completeDays": 0,
-  "incompleteDays": 13,
+  "incompleteDays": 0,
   "books": {
     "atr": {
       "initialCapital": 300000,
@@ -19,7 +19,7 @@
       "winRate": null,
       "noTradeDays": 0,
       "perDay": [],
-      "incompleteCoverage": true
+      "incompleteCoverage": false
     },
     "baseline": {
       "initialCapital": 300000,
@@ -33,7 +33,7 @@
       "winRate": null,
       "noTradeDays": 0,
       "perDay": [],
-      "incompleteCoverage": true
+      "incompleteCoverage": false
     }
   },
   "promotionApproved": false,
