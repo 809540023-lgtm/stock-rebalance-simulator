@@ -2,6 +2,8 @@
 
 ## 2026-11-30 Codex (rebound rules and trade feasibility)
 
+- Follow-up cloud run `46348364448` reproduced a bounded `MI_INDEX` timeout while successfully preserving the same-day last good result and labeling it in LINE. Added strictly validated same-data-date close-cache reuse, unchanged original source timestamps, changed-universe/new-day rejection and `--force-refresh`; the normal local research refresh now succeeds without unnecessary redownloads. Added regression coverage (129 Node tests). Recovery LINE notices have a distinct retry state from retained-failure notices.
+
 - Production follow-up: `a2fafe8` passed CI `46347917567` / Pages `46347917684`; desktop/mobile live checks showed 5/5, no script errors/overflow and honest zero-budget-fit status. Recovery `46347932663` failed on an official-feed timeout and submitted only an unavailable LINE status. Fixed its discovered last-good-pointer loss, bounded transient-request retries and endpoint diagnostics; same-day retained research remains visibly older and never becomes a formal report. Two added regressions bring Node tests to 128 passed.
 
 - User clarified that the blocking issue is candidate selection, not the order-record UI. Added `rebound-rules.js` and a prospective 12/01 selection revision; 11/30 research preview yields 5 long / 5 short, with no relaxed liquidity/eligibility gates or forced padding. Longs require confirmed recovery; shorts require a failed bounce and avoid excessive extension. New trigger-relative chase limits replace the conflicting close-gap threshold only for the new revision.

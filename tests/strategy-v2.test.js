@@ -62,8 +62,12 @@ test("whole-market refresh repairs missing dates and reuses verified history", a
   assert.deepEqual(first.meta.universeKeys, ["1111|上市"]);
   calls.length = 0;
   const again = await refreshV2History(first, "2026-11-11", config, request, 0);
-  assert.equal(calls.filter((u) => u.includes("afterTrading")).length, 1);
+  assert.equal(calls.length, 0);
   assert.deepEqual(again.stocks, first.stocks);
+  assert.equal(again.sources.daily["2026-11-11"].fetchedAt, first.sources.daily["2026-11-11"].fetchedAt);
+  const forced = await refreshV2History(first, "2026-11-11", config, request, 0, { force: true });
+  assert.equal(calls.filter((u) => u.includes("afterTrading")).length, 1);
+  assert.deepEqual(forced.stocks, first.stocks);
   await assert.rejects(() => refreshV2History(first, "2026-11-12", config, request, 0), /expected index close/);
 });
 test("calendar distinguishes holidays from special opening rows", () => {

@@ -38,7 +38,7 @@ export function pipelineSuccessful(health) {
 }
 
 export async function runV2(options = {}, dependencies = {}) {
-  const { preview = false, refresh = true, publish = false, research = false, nextSession = false } = options;
+  const { preview = false, refresh = true, forceRefresh = false, publish = false, research = false, nextSession = false } = options;
   const { root = ROOT, clock = () => new Date(), fetcher = fetchOfficialJson, refreshHistory = refreshV2History } = dependencies;
   const startedAt = options.now || clock();
   const now = () => new Date(Math.max(startedAt.getTime(), clock().getTime()));
@@ -107,12 +107,13 @@ export async function runV2(options = {}, dependencies = {}) {
     if (!asOfDate) throw new Error("Previous trading session unavailable");
     let ohlcv = await readJson(path("ohlcv-history"), { stocks: {}, index: [], names: {} });
     if (refresh) {
-      ohlcv = await refreshHistory(ohlcv, asOfDate, config);
+      ohlcv = await refreshHistory(ohlcv, asOfDate, config, undefined, undefined, { force: forceRefresh });
       const previous = await readJson(path("ohlcv-history"));
       if (!previous?.meta?.asOfDate || previous.meta.asOfDate <= asOfDate) await atomicJson(path("ohlcv-history"), ohlcv);
     }
     const verification = process.env.STRATEGY_VERIFICATION_FILE ? await readJson(pathToFileURL(process.env.STRATEGY_VERIFICATION_FILE), {}) : {};
     const providerWarnings = [];
+    if (ohlcv.meta?.cacheValidatedAt) providerWarnings.push(`使用已驗證的 ${asOfDate} 完整收盤快取；保留原抓取時間，未將快取冒充本次新行情。`);
     try {
       const punish = await fetcher("https://openapi.twse.com.tw/v1/announcement/punish");
       if (!Array.isArray(punish)) throw new Error("Invalid disposition response");
@@ -153,7 +154,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (!pipelineSuccessful(health)) { console.error(`V2 pipeline degraded: ${health?.status || "missing health"}`); process.exitCode = 1; }
   } else {
     const date = args.find((a) => a.startsWith("--trade-date="))?.split("=")[1];
-    const r = await runV2({ ...(date ? { tradeDate: date } : {}), preview: args.includes("--preview"), refresh: !args.includes("--no-refresh"), publish: args.includes("--publish"), research: args.includes("--research"), nextSession: args.includes("--prepare-next") });
+    const r = await runV2({ ...(date ? { tradeDate: date } : {}), preview: args.includes("--preview"), refresh: !args.includes("--no-refresh"), forceRefresh: args.includes("--force-refresh"), publish: args.includes("--publish"), research: args.includes("--research"), nextSession: args.includes("--prepare-next") });
     console.log(JSON.stringify({ version: r.version, tradeDate: r.tradeDate, dataDate: r.dataDate, status: r.status, long: r.longCandidates.length, short: r.shortCandidates.length, excluded: r.rejected?.length, warnings: r.warnings }));
   }
 }

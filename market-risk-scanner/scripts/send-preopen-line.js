@@ -72,10 +72,14 @@ lines.push("");
 lines.push("⚠️ 研究候選清單，非保證獲利、非自動下單。放空需確認庫存/融券限制，做多待開盤確認價位。");
 
 let message = lines.join("\n");
+let noticeState = report.status || "missing";
 if (activeV2()) {
   message = v2PreopenMessage(report, { phase });
   const health = await readJson(new URL("strategy-v2-health.json", SHARED_DIR));
-  if (health?.retainedResearchAt && health.tradeDate === taipeiDate()) message = "本次資料更新失敗；以下是當日上次成功的研究結果。\n" + message;
+  if (health?.retainedResearchAt && health.tradeDate === taipeiDate()) {
+    noticeState = "retained-after-failure";
+    message = "本次資料更新失敗；以下是當日上次成功的研究結果。\n" + message;
+  }
 }
 const token = await getLineAccessToken();
 
@@ -84,7 +88,7 @@ const response = await fetch(MESSAGING_API, {
   headers: {
     "Content-Type": "application/json",
     Authorization: `Bearer ${token}`,
-    ...(activeV2() ? { "X-Line-Retry-Key": lineRetryKey(taipeiDate(), `${phase}:${report.tradeDate || "missing"}:${report.status || "missing"}:${report.selectionRevision || "v2-original"}`) } : {})
+    ...(activeV2() ? { "X-Line-Retry-Key": lineRetryKey(taipeiDate(), `${phase}:${report.tradeDate || "missing"}:${report.status || "missing"}:${report.selectionRevision || "v2-original"}:${noticeState}`) } : {})
   },
   signal: AbortSignal.timeout(15000),
   body: JSON.stringify({

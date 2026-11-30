@@ -1,5 +1,6 @@
 import { parseTaiexMonth, mergeBars, listMonthsEndingAt } from "../market-risk-scanner/scripts/persist-ohlcv-history.js";
 import { fetchOfficialJson } from "./official-json.js";
+import { validateSeries } from "../market-risk-scanner/scripts/strategy-v2.js";
 
 const TWSE = "https://www.twse.com.tw/rwd/zh";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -30,7 +31,21 @@ export function parseListedDay(payload, expectedDate) {
 
 // One whole-market request per missing trading date replaces hundreds of
 // per-symbol requests and never backdates an undated/latest-only response.
-export async function refreshV2History(existing, asOfDate, config, request = fetchOfficialJson, delayMs = 1000) {
+export function reusableCloseCache(existing, asOfDate, config, now = new Date()) {
+  if (existing?.meta?.version !== "ohlcv-history-v2" || existing.meta.asOfDate !== asOfDate || !existing.meta.universeKeys?.length || !existing.sources?.daily?.[asOfDate]?.rowCount) return false;
+  // Earlier V2 snapshots used the fixed 5-50 universe; new ones record it.
+  const filter = existing.meta.universeFilter || { minPrice: 5, maxPrice: 50 };
+  if (filter.minPrice !== config.minPrice || filter.maxPrice !== config.maxPrice) return false;
+  const fetchedAt = Date.parse(existing.sources.daily[asOfDate].fetchedAt);
+  if (!(fetchedAt >= Date.parse(`${asOfDate}T14:00:00+08:00`) && fetchedAt <= now.getTime())) return false;
+  try {
+    const sessions = [...new Set(existing.index.map((b) => b.date))].sort();
+    validateSeries(existing.index, sessions, asOfDate, config.minBars);
+    return existing.meta.universeKeys.every((key) => Array.isArray(existing.stocks?.[key]) && existing.stocks[key].some((b) => b.date === asOfDate));
+  } catch { return false; }
+}
+export async function refreshV2History(existing, asOfDate, config, request = fetchOfficialJson, delayMs = 1000, { force = false } = {}) {
+  if (!force && reusableCloseCache(existing, asOfDate, config)) return { ...existing, meta: { ...existing.meta, cacheValidatedAt: new Date().toISOString() } };
   let index = [];
   const sources = { index: {}, daily: { ...existing.sources?.daily } };
   for (const month of listMonthsEndingAt(asOfDate, 6)) {
@@ -68,5 +83,5 @@ export async function refreshV2History(existing, asOfDate, config, request = fet
     requests++;
     if (requests % 10 === 0) console.log(`V2 daily repair: ${requests}/${targetDates.length} dates fetched`);
   }
-  return { meta: { version: "ohlcv-history-v2", updatedAt: new Date().toISOString(), asOfDate, universeSource: "TWSE MI_INDEX price-filtered ordinary share research pool", universeKeys: [...universe].sort() }, index, stocks, names, sources, skipped: [] };
+  return { meta: { version: "ohlcv-history-v2", updatedAt: new Date().toISOString(), asOfDate, universeSource: "TWSE MI_INDEX price-filtered ordinary share research pool", universeFilter: { minPrice: config.minPrice, maxPrice: config.maxPrice }, universeKeys: [...universe].sort() }, index, stocks, names, sources, skipped: [] };
 }

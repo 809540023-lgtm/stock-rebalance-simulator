@@ -19,6 +19,8 @@ This checkpoint supersedes the original V2 screening rules prospectively. The us
 
 Production follow-up: code `a2fafe8` passed CI `46347917567` and Pages `46347917684`; live desktop/mobile showed 5/5 and zero original-budget fits, no script errors or overflow. Cloud research `46347932663` encountered an official-feed timeout and correctly failed its health assertion, but exposed a bug that cleared a successful research pointer. Added bounded official-request retries with endpoint-specific errors and same-day, hash-checked last-good research retention; health still reports failure and LINE explicitly labels retained results. No stale prior-day result can pass this fallback. Node tests now total 128 passed; fresh cloud recovery is being verified.
 
+Further cloud diagnosis isolated timeouts to `afterTrading/MI_INDEX` while redundantly downloading the already-complete same-date cache. Same-date official close-cache reuse now requires matching universe price filters, verified latest-day source time, aligned valid index and a latest bar for every universe member. It preserves original fetch times and explicitly labels cache use. A new data date, missing provenance, invalid bars or changed price filters still requires new downloads; `--force-refresh` forces a correction check. Node tests now total 129 passed. LINE deduplication also distinguishes retained-failure notices from recovery notices.
+
 Operational diagnostic refresh: `node scripts/trading-desk.js`. The candidate CLI remains `node scripts/run-strategy-v2.js --research` for actual-time research and `--prepare-next` after close for the next formal session. Do not change archived dates or claim the new rules have a proven edge.
 
 ## Recovery Checkpoint: 2026-11-30

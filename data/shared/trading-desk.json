@@ -1,9 +1,9 @@
 {
   "version": "trading-desk-v1",
-  "generatedAt": "2026-11-30T03:40:14.013Z",
+  "generatedAt": "2026-11-30T03:43:12.943Z",
   "tradeDate": "2026-11-30",
   "dataDate": "2026-11-27",
-  "reportId": "47bdcabc92761edb3ad7047a0008ef2ad93a35eaac7700950886ae05498524bc",
+  "reportId": "12b6a9a77e0fad8d84ac1f4b8ad2d555b42ecd76f92f1167e882731ee37a45e5",
   "reportKind": "research-only",
   "brokerConnected": false,
   "selectionRevision": "rebound-confirmation-20261201",
@@ -920,14 +920,14 @@
     {
       "path": "data/shared/live-prices.json",
       "category": "行情原始資料",
-      "bytes": 675,
+      "bytes": 511,
       "dataDate": "2026-11-30",
-      "updatedAt": "2026-11-30T03:29:55.565Z"
+      "updatedAt": "2026-11-30T03:38:57.191Z"
     },
     {
       "path": "data/shared/ohlcv-history.json",
       "category": "行情原始資料",
-      "bytes": 10737350,
+      "bytes": 10737402,
       "dataDate": "2026-11-27",
       "updatedAt": "2026-11-30T02:09:08.207Z"
     },
@@ -955,8 +955,8 @@
     {
       "path": "data/shared/strategy-v2-health.json",
       "category": "設定與作業狀態",
-      "bytes": 549,
-      "dataDate": null,
+      "bytes": 413,
+      "dataDate": "2026-11-27",
       "updatedAt": null
     },
     {
@@ -983,9 +983,9 @@
     {
       "path": "data/shared/strategy-v2-research-latest.json",
       "category": "研究補算",
-      "bytes": 97301,
+      "bytes": 97420,
       "dataDate": "2026-11-27",
-      "updatedAt": "2026-11-30T03:37:47.290Z"
+      "updatedAt": "2026-11-30T03:42:45.464Z"
     },
     {
       "path": "data/shared/strategy-v2-research/2026-11-30/089326fdbc8a9d32dfd8d25dc756eaf8e40c167051b8d908b2d95d3b2c901b19.json",
@@ -993,6 +993,13 @@
       "bytes": 48806,
       "dataDate": "2026-11-27",
       "updatedAt": "2026-11-30T02:03:46.673Z"
+    },
+    {
+      "path": "data/shared/strategy-v2-research/2026-11-30/12b6a9a77e0fad8d84ac1f4b8ad2d555b42ecd76f92f1167e882731ee37a45e5.json",
+      "category": "研究補算",
+      "bytes": 97420,
+      "dataDate": "2026-11-27",
+      "updatedAt": "2026-11-30T03:42:45.464Z"
     },
     {
       "path": "data/shared/strategy-v2-research/2026-11-30/47bdcabc92761edb3ad7047a0008ef2ad93a35eaac7700950886ae05498524bc.json",

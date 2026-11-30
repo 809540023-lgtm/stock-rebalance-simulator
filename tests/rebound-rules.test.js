@@ -12,11 +12,23 @@ import { freshPrices } from "../market-risk-scanner/quote-freshness.js";
 import { summarizeV2 } from "../scripts/strategy-v2-summary.js";
 import { V2_VERSION } from "../market-risk-scanner/scripts/strategy-v2.js";
 import { fetchOfficialJson } from "../scripts/official-json.js";
+import { reusableCloseCache } from "../scripts/strategy-v2-data.js";
 
 const config = JSON.parse(await readFile(new URL("../data/shared/strategy-v2-config.json", import.meta.url)));
 const rules = config.reboundRules;
 const rising = Array.from({ length: 61 }, (_, i) => ({ open: 14 + i * 0.1, close: 14.1 + i * 0.1, low: 13.9 + i * 0.1, high: 14.15 + i * 0.1, volume: 2000000 }));
 const f = { close: 20.1, ma5: 19.9, ma20: 22, relative5Pct: 1, relative20Pct: -2, avgVolume20: 1500000, slope10: 0.1, return5Pct: 2 };
+
+test("close-cache reuse rejects a new session, invalid bars, missing provenance and future fetch times", async () => {
+  const history = JSON.parse(await readFile(new URL("../data/shared/ohlcv-history.json", import.meta.url)));
+  const date = history.meta.asOfDate, now = new Date(history.meta.updatedAt);
+  assert.equal(reusableCloseCache(history, date, config, now), true);
+  assert.equal(reusableCloseCache(history, "2099-01-01", config, now), false);
+  assert.equal(reusableCloseCache(history, date, { ...config, maxPrice: 100 }, now), false);
+  assert.equal(reusableCloseCache({ ...history, index: history.index.slice(0, -1) }, date, config, now), false);
+  assert.equal(reusableCloseCache({ ...history, sources: {} }, date, config, now), false);
+  assert.equal(reusableCloseCache(history, date, config, new Date("2000-01-01")), false);
+});
 
 test("official requests retry transient failures within a bound and identify the failed endpoint", async () => {
   let calls = 0;
