@@ -1,6 +1,6 @@
 {
   "version": "trading-desk-v1",
-  "generatedAt": "2026-11-30T03:38:26.147Z",
+  "generatedAt": "2026-11-30T03:40:14.013Z",
   "tradeDate": "2026-11-30",
   "dataDate": "2026-11-27",
   "reportId": "47bdcabc92761edb3ad7047a0008ef2ad93a35eaac7700950886ae05498524bc",
@@ -955,8 +955,8 @@
     {
       "path": "data/shared/strategy-v2-health.json",
       "category": "設定與作業狀態",
-      "bytes": 413,
-      "dataDate": "2026-11-27",
+      "bytes": 549,
+      "dataDate": null,
       "updatedAt": null
     },
     {
@@ -1118,7 +1118,7 @@
       "category": "新版模擬績效",
       "bytes": 1352,
       "dataDate": null,
-      "updatedAt": "2026-11-30T03:35:29.358Z"
+      "updatedAt": "2026-11-30T03:40:13.961Z"
     },
     {
       "path": "data/shared/strategy-weekly-history.json",

@@ -1,14 +1,14 @@
 {
   "version": "strategy-v2-20261112",
-  "checkedAt": "2026-11-30T03:37:47.389Z",
-  "startedAt": "2026-11-30T03:37:45.668Z",
+  "checkedAt": "2026-11-30T03:40:12.609Z",
+  "startedAt": "2026-11-30T03:38:56.104Z",
   "mode": "research",
   "tradeDate": "2026-11-30",
-  "dataDate": "2026-11-27",
-  "status": "research-only",
+  "dataDate": null,
+  "status": "data-blocked",
   "formalReady": false,
-  "researchReady": true,
-  "retainedResearchAt": null,
-  "message": "研究補算完成；不是盤前名單，不納入成交績效。",
-  "runId": null
+  "researchReady": false,
+  "retainedResearchAt": "2026-11-30T03:37:47.290Z",
+  "message": "資料驗證失敗：/rwd/zh/afterTrading/MI_INDEX: The operation was aborted due to timeout；不回退舊策略。；保留當日上次成功研究，並非本次更新成功。",
+  "runId": "46348364448"
 }
