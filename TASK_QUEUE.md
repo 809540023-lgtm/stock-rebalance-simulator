@@ -8,7 +8,7 @@
 - [x] Distinguish delayed/recovery LINE messages; never turn a late list into a pre-open report or a simulated fill.
 - [x] Recover 11/30 research with official 11/27 closes: 0 long / 10 short, no padding and no trade eligibility assumed.
 - [x] Verify locally: 116 Node tests and 39 Playwright tests pass, 1 existing browser skip.
-- [ ] Verify production deployment and a manually dispatched recovery job including LINE API acceptance.
+- [x] Production verified: CI `46338893408`, Pages `46339092616`, recovery `46338910728` succeeded. LINE API accepted the research notice at 11/30 10:09 Taipei; delivery/read not confirmed. Live desktop/mobile show current research without layout/script errors.
 - [ ] Observe a real after-close scheduled freeze and the following morning publication; configured times are not delivery guarantees.
 - [ ] Replace unreliable intraday cron sampling with a monitored service; Render connector currently needs reauthentication. Keep simulation fail-closed until timing and broker verification are available.
 
