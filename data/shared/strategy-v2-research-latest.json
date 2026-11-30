@@ -3,7 +3,7 @@
   "effectiveDate": "2026-11-12",
   "tradeDate": "2026-11-30",
   "dataDate": "2026-11-27",
-  "generatedAt": "2026-11-30T03:44:42.365Z",
+  "generatedAt": "2026-11-30T03:58:35.645Z",
   "cutoff": "2026-11-30T07:00:00+08:00",
   "timezone": "Asia/Taipei",
   "preview": false,
@@ -3470,5 +3470,5 @@
     "historyFetchErrors": 0,
     "indexDate": "2026-11-27"
   },
-  "reportId": "e966858786b0ab736b048f6742d05cb9221b5cdb62aa3172bddc48a61dfbf1ce"
+  "reportId": "32862390d0bc0dc0d6d2e320d711c019293604b60b943f39c374a2e71d599e34"
 }
