@@ -1,14 +1,14 @@
 {
   "version": "strategy-v2-20261112",
-  "checkedAt": "2026-11-30T21:33:04.650Z",
-  "startedAt": "2026-11-30T21:30:52.711Z",
-  "mode": "prepare-next",
+  "checkedAt": "2026-12-01T10:52:57.633Z",
+  "startedAt": "2026-12-01T10:50:45.364Z",
+  "mode": "prepare",
   "tradeDate": "2026-12-01",
-  "dataDate": null,
-  "status": "data-blocked",
+  "dataDate": "2026-11-30",
+  "status": "missed-cutoff",
   "formalReady": false,
-  "researchReady": false,
+  "researchReady": true,
   "retainedResearchAt": null,
-  "message": "資料驗證失敗：/rwd/zh/afterTrading/MI_INDEX: The operation was aborted due to timeout；不回退舊策略。",
-  "runId": "46517476666"
+  "message": "missed-cutoff",
+  "runId": "46630600261"
 }

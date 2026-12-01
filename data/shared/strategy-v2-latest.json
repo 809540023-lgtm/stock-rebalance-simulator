@@ -2,11 +2,13 @@
   "version": "strategy-v2-20261112",
   "effectiveDate": "2026-11-12",
   "tradeDate": "2026-12-01",
-  "dataDate": null,
-  "generatedAt": "2026-11-30T21:33:04.647Z",
+  "dataDate": "2026-11-30",
+  "generatedAt": "2026-12-01T10:52:57.547Z",
   "cutoff": "2026-12-01T07:00:00+08:00",
+  "timezone": "Asia/Taipei",
+  "preview": false,
   "modelStatus": "strategy-v2",
-  "status": "data-blocked",
+  "status": "missed-cutoff",
   "config": {
     "version": "strategy-v2-20261112",
     "effectiveDate": "2026-11-12",
@@ -53,10 +55,23 @@
     }
   },
   "warnings": [
-    "資料驗證失敗：/rwd/zh/afterTrading/MI_INDEX: The operation was aborted due to timeout；不回退舊策略。"
+    "missed-cutoff"
   ],
   "longCandidates": [],
   "shortCandidates": [],
   "contrarianWatchlist": [],
-  "executionMode": "research-only"
+  "rejected": [],
+  "sourceFiles": [
+    "data/shared/ohlcv-history.json"
+  ],
+  "executionMode": "research-only",
+  "universeSize": 646,
+  "selectionRevision": "rebound-confirmation-20261201",
+  "revisionPreview": false,
+  "selectionEffectiveDate": "2026-12-01",
+  "ruleExclusions": {
+    "long": {},
+    "short": {}
+  },
+  "reportId": "316fe902f6fac0a344a6533fc6262e9bdfdb29fb49f09f48630cf9427f20bb24"
 }
