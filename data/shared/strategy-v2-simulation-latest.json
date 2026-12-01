@@ -1,10 +1,10 @@
 {
   "version": "strategy-v2-20261112",
-  "selectionRevision": "v2-original",
-  "marketDate": "2026-11-30",
+  "selectionRevision": "rebound-confirmation-20261201",
+  "marketDate": "2026-12-02",
   "status": "blocked",
-  "finalized": true,
-  "simulatedAt": "2026-11-30T09:34:44.257Z",
+  "finalized": false,
+  "simulatedAt": "2026-12-01T17:07:56.647Z",
   "positions": [],
   "warnings": [
     "缺少當日有效盤前固定名單；不模擬、不使用舊報告。"
