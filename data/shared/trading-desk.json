@@ -1,9 +1,9 @@
 {
   "version": "trading-desk-v1",
-  "generatedAt": "2026-12-01T11:32:41.795Z",
-  "tradeDate": "2026-12-01",
-  "dataDate": "2026-11-30",
-  "reportId": "41aa6dc4899c5a6d58180667d57f857ce9c130548d2b6c656b46f3e7b1116629",
+  "generatedAt": "2026-12-02T05:55:36.107Z",
+  "tradeDate": "2026-12-02",
+  "dataDate": "2026-12-01",
+  "reportId": "9b00f1c9ca44b9de1c206dd64691c54c208b83312c6c47a3315a5c34e474c876",
   "reportKind": "research-only",
   "brokerConnected": false,
   "selectionRevision": "rebound-confirmation-20261201",
@@ -55,20 +55,16 @@
   },
   "market": {
     "status": "ready",
-    "date": "2026-11-30",
-    "close": 41119.55,
-    "dayPct": 4.608390946594199,
-    "fivePct": 11.701816994454784,
-    "twentyPct": -8.460770603119217,
-    "drawdown60Pct": -17.467993910387968,
+    "date": "2026-12-01",
+    "close": 41540.04,
+    "dayPct": 1.0226036033954555,
+    "fivePct": 3.5334171602610542,
+    "twentyPct": -4.081275454574418,
+    "drawdown60Pct": -16.624018642161033,
     "state": "bear-rebound",
     "label": "中期走弱、短線反彈",
     "note": "跌深不等於可以追空；反彈與軋空風險仍在。",
     "recentCloses": [
-      {
-        "date": "2026-11-03",
-        "close": 43307.54
-      },
       {
         "date": "2026-11-04",
         "close": 42948.91
@@ -144,6 +140,10 @@
       {
         "date": "2026-11-30",
         "close": 41119.55
+      },
+      {
+        "date": "2026-12-01",
+        "close": 41540.04
       }
     ]
   },
@@ -153,7 +153,7 @@
       "market": "上市",
       "name": "百一",
       "side": "long",
-      "close": 17.4,
+      "close": 18.1,
       "score": 100,
       "reasons": [
         "站回五日線且均線轉升",
@@ -164,12 +164,12 @@
         "二十日相對抗跌"
       ],
       "strategy": "confirmed-rebound",
-      "atr14": 1.5392857142857146,
+      "atr14": 1.55,
       "stopPct": 4,
       "targetPct": 6,
-      "triggerPrice": 17.95,
-      "relative5Pct": 12.583897291259483,
-      "dailyReturnPct": 4.504504504504503,
+      "triggerPrice": 19,
+      "relative5Pct": 14.76723643451019,
+      "dailyReturnPct": 4.022988505747138,
       "executionEligible": false,
       "verification": null,
       "shortTradable": false,
@@ -177,12 +177,12 @@
       "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
       "predictedChangePct": null,
       "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 24.285714285714267,
-      "extensionAtr": 1.1303944315545231,
+      "return5Pct": 18.300653594771244,
+      "extensionAtr": 1.2129032258064532,
       "rank": 1,
       "orderEnabled": false,
       "publicChecks": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "short": {
           "marginSuspended": false,
           "lendingSuspended": false,
@@ -201,8 +201,8 @@
       ],
       "budget": {
         "quantity": 1000,
-        "notional": 17950,
-        "knownStopRisk": 855.73035,
+        "notional": 19000,
+        "knownStopRisk": 905.787,
         "riskBudget": 750,
         "positionBudget": 30000,
         "fitsKnownBudget": false,
@@ -211,11 +211,11 @@
       }
     },
     {
-      "code": "6443",
+      "code": "8213",
       "market": "上市",
-      "name": "元晶",
+      "name": "志超",
       "side": "long",
-      "close": 27.45,
+      "close": 41.1,
       "score": 100,
       "reasons": [
         "站回五日線且均線轉升",
@@ -226,12 +226,12 @@
         "二十日相對抗跌"
       ],
       "strategy": "confirmed-rebound",
-      "atr14": 2.517857142857143,
+      "atr14": 3.332142857142856,
       "stopPct": 4,
       "targetPct": 6,
-      "triggerPrice": 28.05,
-      "relative5Pct": 10.298183005545212,
-      "dailyReturnPct": 6.809338521400776,
+      "triggerPrice": 42.05,
+      "relative5Pct": 7.547663920820025,
+      "dailyReturnPct": 3.396226415094339,
       "executionEligible": false,
       "verification": null,
       "shortTradable": false,
@@ -239,13 +239,17 @@
       "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
       "predictedChangePct": null,
       "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 21.999999999999996,
-      "extensionAtr": 1.0207092198581547,
+      "return5Pct": 11.081081081081079,
+      "extensionAtr": 0.9813504823151138,
       "rank": 2,
       "orderEnabled": false,
       "publicChecks": {
-        "date": "2026-12-01",
-        "short": null,
+        "date": "2026-12-02",
+        "short": {
+          "marginSuspended": false,
+          "lendingSuspended": false,
+          "belowCloseBanned": true
+        },
         "dayTrade": {
           "listed": true,
           "sellFirstSuspended": false
@@ -259,8 +263,8 @@
       ],
       "budget": {
         "quantity": 1000,
-        "notional": 28050,
-        "knownStopRisk": 1337.22765,
+        "notional": 42050,
+        "knownStopRisk": 2004.64965,
         "riskBudget": 750,
         "positionBudget": 30000,
         "fitsKnownBudget": false,
@@ -273,7 +277,7 @@
       "market": "上市",
       "name": "國碩",
       "side": "long",
-      "close": 26.55,
+      "close": 26.75,
       "score": 100,
       "reasons": [
         "站回五日線且均線轉升",
@@ -284,12 +288,12 @@
         "二十日相對抗跌"
       ],
       "strategy": "confirmed-rebound",
-      "atr14": 2.082142857142857,
+      "atr14": 2.0571428571428574,
       "stopPct": 4,
       "targetPct": 6,
-      "triggerPrice": 26.75,
-      "relative5Pct": 8.433929611880053,
-      "dailyReturnPct": 6.412825651302612,
+      "triggerPrice": 27.9,
+      "relative5Pct": 6.548887366487909,
+      "dailyReturnPct": 0.7532956685499137,
       "executionEligible": false,
       "verification": null,
       "shortTradable": false,
@@ -297,12 +301,12 @@
       "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
       "predictedChangePct": null,
       "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 20.135746606334838,
-      "extensionAtr": 0.9749571183533454,
+      "return5Pct": 10.082304526748963,
+      "extensionAtr": 0.8458333333333342,
       "rank": 3,
       "orderEnabled": false,
       "publicChecks": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "short": {
           "marginSuspended": false,
           "lendingSuspended": false,
@@ -321,8 +325,8 @@
       ],
       "budget": {
         "quantity": 1000,
-        "notional": 26750,
-        "knownStopRisk": 1275.2527499999999,
+        "notional": 27900,
+        "knownStopRisk": 1330.0767,
         "riskBudget": 750,
         "positionBudget": 30000,
         "fitsKnownBudget": false,
@@ -331,11 +335,11 @@
       }
     },
     {
-      "code": "1708",
+      "code": "1710",
       "market": "上市",
-      "name": "東鹼",
+      "name": "東聯",
       "side": "long",
-      "close": 46.8,
+      "close": 15.65,
       "score": 100,
       "reasons": [
         "站回五日線且均線轉升",
@@ -346,12 +350,12 @@
         "二十日相對抗跌"
       ],
       "strategy": "confirmed-rebound",
-      "atr14": 2.689285714285714,
+      "atr14": 0.8321428571428571,
       "stopPct": 4,
       "targetPct": 6,
-      "triggerPrice": 47.5,
-      "relative5Pct": 2.583897291259495,
-      "dailyReturnPct": 4.0000000000000036,
+      "triggerPrice": 15.8,
+      "relative5Pct": 1.500139886718821,
+      "dailyReturnPct": 4.333333333333345,
       "executionEligible": false,
       "verification": null,
       "shortTradable": false,
@@ -359,12 +363,12 @@
       "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
       "predictedChangePct": null,
       "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 14.28571428571428,
-      "extensionAtr": 0.6135458167330673,
+      "return5Pct": 5.033557046979875,
+      "extensionAtr": 0.8772532188841187,
       "rank": 4,
       "orderEnabled": false,
       "publicChecks": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "short": {
           "marginSuspended": false,
           "lendingSuspended": false,
@@ -383,8 +387,8 @@
       ],
       "budget": {
         "quantity": 1000,
-        "notional": 47500,
-        "knownStopRisk": 2264.4675,
+        "notional": 15800,
+        "knownStopRisk": 753.2334000000001,
         "riskBudget": 750,
         "positionBudget": 30000,
         "fitsKnownBudget": false,
@@ -393,26 +397,27 @@
       }
     },
     {
-      "code": "2332",
+      "code": "3704",
       "market": "上市",
-      "name": "友訊",
+      "name": "合勤控",
       "side": "long",
-      "close": 16.9,
-      "score": 90,
+      "close": 35.75,
+      "score": 100,
       "reasons": [
         "站回五日線且均線轉升",
         "近兩日未再破前段低點",
         "五日強於大盤",
         "收紅且量能達門檻",
-        "收盤突破前三日高點"
+        "收盤突破前三日高點",
+        "二十日相對抗跌"
       ],
       "strategy": "confirmed-rebound",
-      "atr14": 1.2714285714285716,
+      "atr14": 2.6214285714285723,
       "stopPct": 4,
       "targetPct": 6,
-      "triggerPrice": 17,
-      "relative5Pct": 4.051607663079459,
-      "dailyReturnPct": 5.295950155763229,
+      "triggerPrice": 38,
+      "relative5Pct": 0.24016774539932229,
+      "dailyReturnPct": 2.4355300859598916,
       "executionEligible": false,
       "verification": null,
       "shortTradable": false,
@@ -420,12 +425,12 @@
       "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
       "predictedChangePct": null,
       "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 15.753424657534243,
-      "extensionAtr": 0.7786516853932557,
+      "return5Pct": 3.7735849056603765,
+      "extensionAtr": 0.7362397820163484,
       "rank": 5,
       "orderEnabled": false,
       "publicChecks": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "short": {
           "marginSuspended": false,
           "lendingSuspended": false,
@@ -444,8 +449,8 @@
       ],
       "budget": {
         "quantity": 1000,
-        "notional": 17000,
-        "knownStopRisk": 810.441,
+        "notional": 38000,
+        "knownStopRisk": 1811.574,
         "riskBudget": 750,
         "positionBudget": 30000,
         "fitsKnownBudget": false,
@@ -454,11 +459,11 @@
       }
     },
     {
-      "code": "2023",
+      "code": "2887",
       "market": "上市",
-      "name": "燁輝",
+      "name": "台新新光金",
       "side": "short",
-      "close": 13.2,
+      "close": 34.3,
       "score": 100,
       "reasons": [
         "中短期仍在空頭排列",
@@ -469,12 +474,12 @@
         "反彈高點下降"
       ],
       "strategy": "failed-bounce-short",
-      "atr14": 0.4642857142857144,
+      "atr14": 2.0678571428571417,
       "stopPct": 4,
       "targetPct": 6,
-      "triggerPrice": 13.15,
-      "relative5Pct": -14.99852029115809,
-      "dailyReturnPct": -5.714285714285716,
+      "triggerPrice": 33.7,
+      "relative5Pct": -9.043059033539292,
+      "dailyReturnPct": -1.4367816091954033,
       "executionEligible": false,
       "verification": null,
       "shortTradable": false,
@@ -482,12 +487,12 @@
       "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
       "predictedChangePct": null,
       "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": -3.296703296703307,
-      "extensionAtr": 1.2276923076923079,
+      "return5Pct": -5.5096418732782375,
+      "extensionAtr": 0.15474956822107447,
       "rank": 1,
       "orderEnabled": false,
       "publicChecks": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "short": {
           "marginSuspended": false,
           "lendingSuspended": false,
@@ -502,26 +507,27 @@
       "blockers": [
         "研究補算，不能作為盤前模擬成交依據",
         "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 13.2 元；券商須再確認有效參考價",
-        "原跌破觸發價低於融借券價格下限，不適用該委託方式"
+        "融借券不得低於前收 34.3 元；券商須再確認有效參考價",
+        "原跌破觸發價低於融借券價格下限，不適用該委託方式",
+        "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
       ],
       "budget": {
         "quantity": 1000,
-        "notional": 13150,
-        "knownStopRisk": 631.75,
+        "notional": 33700,
+        "knownStopRisk": 1614.4659,
         "riskBudget": 750,
         "positionBudget": 30000,
-        "fitsKnownBudget": true,
+        "fitsKnownBudget": false,
         "borrowCostUnknown": true,
         "note": "模型預算試算，非帳戶額度；未含未知借券費與跳空超額損失。"
       }
     },
     {
-      "code": "2905",
+      "code": "5876",
       "market": "上市",
-      "name": "三商",
+      "name": "上海商銀",
       "side": "short",
-      "close": 13,
+      "close": 49.95,
       "score": 100,
       "reasons": [
         "中短期仍在空頭排列",
@@ -532,12 +538,12 @@
         "反彈高點下降"
       ],
       "strategy": "failed-bounce-short",
-      "atr14": 0.6928571428571425,
+      "atr14": 2.542857142857145,
       "stopPct": 4,
       "targetPct": 6,
-      "triggerPrice": 12.85,
-      "relative5Pct": -10.534501819357512,
-      "dailyReturnPct": -1.1406844106463865,
+      "triggerPrice": 49.5,
+      "relative5Pct": -8.751633479046628,
+      "dailyReturnPct": -5.932203389830503,
       "executionEligible": false,
       "verification": null,
       "shortTradable": false,
@@ -545,12 +551,12 @@
       "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
       "predictedChangePct": null,
       "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 1.1673151750972721,
-      "extensionAtr": 0.2453608247422655,
+      "return5Pct": -5.218216318785574,
+      "extensionAtr": 0.2556179775280891,
       "rank": 2,
       "orderEnabled": false,
       "publicChecks": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "short": {
           "marginSuspended": false,
           "lendingSuspended": false,
@@ -565,26 +571,27 @@
       "blockers": [
         "研究補算，不能作為盤前模擬成交依據",
         "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 13 元；券商須再確認有效參考價",
-        "原跌破觸發價低於融借券價格下限，不適用該委託方式"
+        "融借券不得低於前收 49.95 元；券商須再確認有效參考價",
+        "原跌破觸發價低於融借券價格下限，不適用該委託方式",
+        "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
       ],
       "budget": {
         "quantity": 1000,
-        "notional": 12850,
-        "knownStopRisk": 618.25,
+        "notional": 49500,
+        "knownStopRisk": 2371.3965,
         "riskBudget": 750,
         "positionBudget": 30000,
-        "fitsKnownBudget": true,
+        "fitsKnownBudget": false,
         "borrowCostUnknown": true,
         "note": "模型預算試算，非帳戶額度；未含未知借券費與跳空超額損失。"
       }
     },
     {
-      "code": "1434",
+      "code": "1722",
       "market": "上市",
-      "name": "福懋",
+      "name": "台肥",
       "side": "short",
-      "close": 15.95,
+      "close": 36.25,
       "score": 100,
       "reasons": [
         "中短期仍在空頭排列",
@@ -595,12 +602,12 @@
         "反彈高點下降"
       ],
       "strategy": "failed-bounce-short",
-      "atr14": 0.5500000000000002,
+      "atr14": 1.0642857142857147,
       "stopPct": 4,
       "targetPct": 6,
-      "triggerPrice": 15.9,
-      "relative5Pct": -10.431975724613519,
-      "dailyReturnPct": -1.238390092879249,
+      "triggerPrice": 36,
+      "relative5Pct": -7.506927094035887,
+      "dailyReturnPct": -1.7615176151761447,
       "executionEligible": false,
       "verification": null,
       "shortTradable": false,
@@ -608,12 +615,12 @@
       "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
       "predictedChangePct": null,
       "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 1.2698412698412653,
-      "extensionAtr": 0.45454545454546086,
+      "return5Pct": -3.9735099337748325,
+      "extensionAtr": 0.8738255033557041,
       "rank": 3,
       "orderEnabled": false,
       "publicChecks": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "short": {
           "marginSuspended": false,
           "lendingSuspended": false,
@@ -628,14 +635,14 @@
       "blockers": [
         "研究補算，不能作為盤前模擬成交依據",
         "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 15.95 元；券商須再確認有效參考價",
+        "融借券不得低於前收 36.25 元；券商須再確認有效參考價",
         "原跌破觸發價低於融借券價格下限，不適用該委託方式",
         "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
       ],
       "budget": {
         "quantity": 1000,
-        "notional": 15900,
-        "knownStopRisk": 761.7213,
+        "notional": 36000,
+        "knownStopRisk": 1724.652,
         "riskBudget": 750,
         "positionBudget": 30000,
         "fitsKnownBudget": false,
@@ -644,11 +651,11 @@
       }
     },
     {
-      "code": "1102",
+      "code": "2913",
       "market": "上市",
-      "name": "亞泥",
+      "name": "農林",
       "side": "short",
-      "close": 32.8,
+      "close": 8.92,
       "score": 100,
       "reasons": [
         "中短期仍在空頭排列",
@@ -659,12 +666,12 @@
         "反彈高點下降"
       ],
       "strategy": "failed-bounce-short",
-      "atr14": 1.0357142857142851,
+      "atr14": 0.2649999999999994,
       "stopPct": 4,
       "targetPct": 6,
-      "triggerPrice": 32.6,
-      "relative5Pct": -9.838462957187712,
-      "dailyReturnPct": -1.2048192771084487,
+      "triggerPrice": 8.87,
+      "relative5Pct": -7.3090374407356995,
+      "dailyReturnPct": -1.2181616832779518,
       "executionEligible": false,
       "verification": null,
       "shortTradable": false,
@@ -672,12 +679,12 @@
       "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
       "predictedChangePct": null,
       "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 1.8633540372670732,
-      "extensionAtr": 0.32827586206896897,
+      "return5Pct": -3.7756202804746453,
+      "extensionAtr": 0.29433962264151453,
       "rank": 4,
       "orderEnabled": false,
       "publicChecks": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "short": {
           "marginSuspended": false,
           "lendingSuspended": false,
@@ -692,203 +699,13 @@
       "blockers": [
         "研究補算，不能作為盤前模擬成交依據",
         "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 32.8 元；券商須再確認有效參考價",
-        "原跌破觸發價低於融借券價格下限，不適用該委託方式",
-        "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
-      ],
-      "budget": {
-        "quantity": 1000,
-        "notional": 32600,
-        "knownStopRisk": 1561.7682,
-        "riskBudget": 750,
-        "positionBudget": 30000,
-        "fitsKnownBudget": false,
-        "borrowCostUnknown": true,
-        "note": "模型預算試算，非帳戶額度；未含未知借券費與跳空超額損失。"
-      }
-    },
-    {
-      "code": "2520",
-      "market": "上市",
-      "name": "冠德",
-      "side": "short",
-      "close": 32.1,
-      "score": 100,
-      "reasons": [
-        "中短期仍在空頭排列",
-        "反彈觸及短均線後再轉弱",
-        "五日弱於大盤",
-        "轉弱日量能確認",
-        "十日斜率向下",
-        "反彈高點下降"
-      ],
-      "strategy": "failed-bounce-short",
-      "atr14": 1.1250000000000007,
-      "stopPct": 4,
-      "targetPct": 6,
-      "triggerPrice": 32,
-      "relative5Pct": -8.153429897680576,
-      "dailyReturnPct": -1.3824884792626557,
-      "executionEligible": false,
-      "verification": null,
-      "shortTradable": false,
-      "action": "研究補算，不模擬成交",
-      "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
-      "predictedChangePct": null,
-      "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 3.548387096774208,
-      "extensionAtr": 0.18666666666666099,
-      "rank": 5,
-      "orderEnabled": false,
-      "publicChecks": {
-        "date": "2026-12-01",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
-        "dayTrade": {
-          "listed": true,
-          "sellFirstSuspended": false
-        }
-      },
-      "stage": "price-conflict",
-      "blockers": [
-        "研究補算，不能作為盤前模擬成交依據",
-        "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 32.1 元；券商須再確認有效參考價",
-        "原跌破觸發價低於融借券價格下限，不適用該委託方式",
-        "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
-      ],
-      "budget": {
-        "quantity": 1000,
-        "notional": 32000,
-        "knownStopRisk": 1533.024,
-        "riskBudget": 750,
-        "positionBudget": 30000,
-        "fitsKnownBudget": false,
-        "borrowCostUnknown": true,
-        "note": "模型預算試算，非帳戶額度；未含未知借券費與跳空超額損失。"
-      }
-    },
-    {
-      "code": "1907",
-      "market": "上市",
-      "name": "永豐餘",
-      "side": "short",
-      "close": 24.95,
-      "score": 90,
-      "reasons": [
-        "中短期仍在空頭排列",
-        "反彈觸及短均線後再轉弱",
-        "五日弱於大盤",
-        "轉弱日量能確認",
-        "十日斜率向下"
-      ],
-      "strategy": "failed-bounce-short",
-      "atr14": 0.8464285714285718,
-      "stopPct": 4,
-      "targetPct": 6,
-      "triggerPrice": 24.9,
-      "relative5Pct": -11.501013781603376,
-      "dailyReturnPct": -2.539062500000011,
-      "executionEligible": false,
-      "verification": null,
-      "shortTradable": false,
-      "action": "研究補算，不模擬成交",
-      "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
-      "predictedChangePct": null,
-      "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 0.20080321285140812,
-      "extensionAtr": 0.5080168776371303,
-      "rank": 6,
-      "orderEnabled": false,
-      "publicChecks": {
-        "date": "2026-12-01",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
-        "dayTrade": {
-          "listed": true,
-          "sellFirstSuspended": false
-        }
-      },
-      "stage": "price-conflict",
-      "blockers": [
-        "研究補算，不能作為盤前模擬成交依據",
-        "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 24.95 元；券商須再確認有效參考價",
-        "原跌破觸發價低於融借券價格下限，不適用該委託方式",
-        "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
-      ],
-      "budget": {
-        "quantity": 1000,
-        "notional": 24900,
-        "knownStopRisk": 1192.8843,
-        "riskBudget": 750,
-        "positionBudget": 30000,
-        "fitsKnownBudget": false,
-        "borrowCostUnknown": true,
-        "note": "模型預算試算，非帳戶額度；未含未知借券費與跳空超額損失。"
-      }
-    },
-    {
-      "code": "2889",
-      "market": "上市",
-      "name": "國票金",
-      "side": "short",
-      "close": 14.55,
-      "score": 90,
-      "reasons": [
-        "中短期仍在空頭排列",
-        "反彈觸及短均線後再轉弱",
-        "五日弱於大盤",
-        "轉弱日量能確認",
-        "十日斜率向下"
-      ],
-      "strategy": "failed-bounce-short",
-      "atr14": 0.4964285714285714,
-      "stopPct": 4,
-      "targetPct": 6,
-      "triggerPrice": 14.5,
-      "relative5Pct": -10.308088771458259,
-      "dailyReturnPct": -1.3559322033898202,
-      "executionEligible": false,
-      "verification": null,
-      "shortTradable": false,
-      "action": "研究補算，不模擬成交",
-      "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
-      "predictedChangePct": null,
-      "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 1.3937282229965264,
-      "extensionAtr": 0.5841726618705019,
-      "rank": 7,
-      "orderEnabled": false,
-      "publicChecks": {
-        "date": "2026-12-01",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
-        "dayTrade": {
-          "listed": true,
-          "sellFirstSuspended": false
-        }
-      },
-      "stage": "price-conflict",
-      "blockers": [
-        "研究補算，不能作為盤前模擬成交依據",
-        "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 14.55 元；券商須再確認有效參考價",
+        "融借券不得低於前收 8.92 元；券商須再確認有效參考價",
         "原跌破觸發價低於融借券價格下限，不適用該委託方式"
       ],
       "budget": {
         "quantity": 1000,
-        "notional": 14500,
-        "knownStopRisk": 694.6514999999999,
+        "notional": 8870,
+        "knownStopRisk": 439.15000000000003,
         "riskBudget": 750,
         "positionBudget": 30000,
         "fitsKnownBudget": true,
@@ -901,22 +718,23 @@
       "market": "上市",
       "name": "遠東新",
       "side": "short",
-      "close": 26.2,
-      "score": 90,
+      "close": 26.15,
+      "score": 100,
       "reasons": [
         "中短期仍在空頭排列",
         "反彈觸及短均線後再轉弱",
         "五日弱於大盤",
         "轉弱日量能確認",
-        "十日斜率向下"
+        "十日斜率向下",
+        "反彈高點下降"
       ],
       "strategy": "failed-bounce-short",
-      "atr14": 0.6964285714285714,
-      "stopPct": 3.987186477644493,
-      "targetPct": 5.98077971646674,
-      "triggerPrice": 26.15,
-      "relative5Pct": -10.151429397555557,
-      "dailyReturnPct": -0.5692599620493399,
+      "atr14": 0.6892857142857144,
+      "stopPct": 3.95383774924884,
+      "targetPct": 5.930756623873259,
+      "triggerPrice": 25.95,
+      "relative5Pct": -7.038952215611616,
+      "dailyReturnPct": -0.1908396946564861,
       "executionEligible": false,
       "verification": null,
       "shortTradable": false,
@@ -924,12 +742,12 @@
       "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
       "predictedChangePct": null,
       "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 1.5503875968992276,
-      "extensionAtr": 0.3015384615384577,
-      "rank": 8,
+      "return5Pct": -3.5055350553505615,
+      "extensionAtr": 0.10155440414507812,
+      "rank": 5,
       "orderEnabled": false,
       "publicChecks": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "short": {
           "marginSuspended": false,
           "lendingSuspended": false,
@@ -944,14 +762,14 @@
       "blockers": [
         "研究補算，不能作為盤前模擬成交依據",
         "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 26.2 元；券商須再確認有效參考價",
+        "融借券不得低於前收 26.15 元；券商須再確認有效參考價",
         "原跌破觸發價低於融借券價格下限，不適用該委託方式",
         "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
       ],
       "budget": {
         "quantity": 1000,
-        "notional": 26150,
-        "knownStopRisk": 1249.4125391050982,
+        "notional": 25950,
+        "knownStopRisk": 1231.1904757067744,
         "riskBudget": 750,
         "positionBudget": 30000,
         "fitsKnownBudget": false,
@@ -960,26 +778,27 @@
       }
     },
     {
-      "code": "2845",
+      "code": "4306",
       "market": "上市",
-      "name": "遠東銀",
+      "name": "炎洲",
       "side": "short",
-      "close": 12.1,
-      "score": 90,
+      "close": 12.35,
+      "score": 100,
       "reasons": [
         "中短期仍在空頭排列",
         "反彈觸及短均線後再轉弱",
         "五日弱於大盤",
         "轉弱日量能確認",
-        "十日斜率向下"
+        "十日斜率向下",
+        "反彈高點下降"
       ],
       "strategy": "failed-bounce-short",
-      "atr14": 0.2892857142857145,
-      "stopPct": 3.586186540731998,
-      "targetPct": 5.379279811097997,
-      "triggerPrice": 12.05,
-      "relative5Pct": -10.021144725547227,
-      "dailyReturnPct": -0.4115226337448652,
+      "atr14": 0.35714285714285704,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 12.2,
+      "relative5Pct": -6.670672062221838,
+      "dailyReturnPct": -0.40322580645162365,
       "executionEligible": false,
       "verification": null,
       "shortTradable": false,
@@ -987,12 +806,12 @@
       "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
       "predictedChangePct": null,
       "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 1.680672268907557,
-      "extensionAtr": 0.17283950617284186,
-      "rank": 9,
+      "return5Pct": -3.1372549019607843,
+      "extensionAtr": 0.16800000000000145,
+      "rank": 6,
       "orderEnabled": false,
       "publicChecks": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "short": {
           "marginSuspended": false,
           "lendingSuspended": false,
@@ -1007,13 +826,13 @@
       "blockers": [
         "研究補算，不能作為盤前模擬成交依據",
         "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 12.1 元；券商須再確認有效參考價",
+        "融借券不得低於前收 12.35 元；券商須再確認有效參考價",
         "原跌破觸發價低於融借券價格下限，不適用該委託方式"
       ],
       "budget": {
         "quantity": 1000,
-        "notional": 12050,
-        "knownStopRisk": 532.3854781582057,
+        "notional": 12200,
+        "knownStopRisk": 589,
         "riskBudget": 750,
         "positionBudget": 30000,
         "fitsKnownBudget": true,
@@ -1022,26 +841,26 @@
       }
     },
     {
-      "code": "2884",
+      "code": "2515",
       "market": "上市",
-      "name": "玉山金",
+      "name": "中工",
       "side": "short",
-      "close": 39.55,
+      "close": 9.59,
       "score": 90,
       "reasons": [
         "中短期仍在空頭排列",
         "反彈觸及短均線後再轉弱",
         "五日弱於大盤",
         "轉弱日量能確認",
-        "十日斜率向下"
+        "反彈高點下降"
       ],
       "strategy": "failed-bounce-short",
-      "atr14": 1.9749999999999999,
+      "atr14": 0.36714285714285694,
       "stopPct": 4,
       "targetPct": 6,
-      "triggerPrice": 39.5,
-      "relative5Pct": -9.505434565514227,
-      "dailyReturnPct": -2.3456790123456805,
+      "triggerPrice": 9.54,
+      "relative5Pct": -7.05454392082443,
+      "dailyReturnPct": -1.2358393408856916,
       "executionEligible": false,
       "verification": null,
       "shortTradable": false,
@@ -1049,12 +868,12 @@
       "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
       "predictedChangePct": null,
       "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": 2.1963824289405576,
-      "extensionAtr": 0.24810126582278583,
-      "rank": 10,
+      "return5Pct": -3.5211267605633756,
+      "extensionAtr": 0.23968871595331015,
+      "rank": 7,
       "orderEnabled": false,
       "publicChecks": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "short": {
           "marginSuspended": false,
           "lendingSuspended": false,
@@ -1069,17 +888,16 @@
       "blockers": [
         "研究補算，不能作為盤前模擬成交依據",
         "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 39.55 元；券商須再確認有效參考價",
-        "原跌破觸發價低於融借券價格下限，不適用該委託方式",
-        "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
+        "融借券不得低於前收 9.59 元；券商須再確認有效參考價",
+        "原跌破觸發價低於融借券價格下限，不適用該委託方式"
       ],
       "budget": {
         "quantity": 1000,
-        "notional": 39500,
-        "knownStopRisk": 1892.3265000000001,
+        "notional": 9540,
+        "knownStopRisk": 469.3,
         "riskBudget": 750,
         "positionBudget": 30000,
-        "fitsKnownBudget": false,
+        "fitsKnownBudget": true,
         "borrowCostUnknown": true,
         "note": "模型預算試算，非帳戶額度；未含未知借券費與跳空超額損失。"
       }
@@ -1088,34 +906,34 @@
   "sources": [
     {
       "type": "restrictions",
-      "url": "https://www.twse.com.tw/exchangeReport/TWT92U?date=20261201&response=json",
-      "date": "2026-12-01",
+      "url": "https://www.twse.com.tw/exchangeReport/TWT92U?date=20261202&response=json",
+      "date": "2026-12-02",
       "status": "verified"
     },
     {
       "type": "dayTrade",
-      "url": "https://www.twse.com.tw/exchangeReport/TWTB4U?date=20261201&selectType=All&response=json",
-      "date": "2026-12-01",
+      "url": "https://www.twse.com.tw/exchangeReport/TWTB4U?date=20261202&selectType=All&response=json",
+      "date": "2026-12-02",
       "status": "verified"
     }
   ],
   "ruleSource": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004361",
   "funnel": {
-    "universe": 615,
-    "excluded": 398,
+    "universe": 616,
+    "excluded": 387,
     "long": 5,
-    "short": 10,
-    "knownBudgetFits": 4,
+    "short": 7,
+    "knownBudgetFits": 3,
     "brokerConfirmed": 0,
     "orderEnabled": 0,
     "exclusionReasons": [
       {
         "reason": "價格、量能或急漲跌門檻",
-        "count": 362
+        "count": 348
       },
       {
         "reason": "Missing trading sessions",
-        "count": 36
+        "count": 39
       }
     ]
   },
@@ -1229,16 +1047,16 @@
     {
       "path": "data/shared/live-prices.json",
       "category": "行情原始資料",
-      "bytes": 2810,
-      "dataDate": "2026-11-30",
-      "updatedAt": "2026-11-30T09:37:52.663Z"
+      "bytes": 257,
+      "dataDate": "2026-12-02",
+      "updatedAt": "2026-12-01T17:10:10.036Z"
     },
     {
       "path": "data/shared/ohlcv-history.json",
       "category": "行情原始資料",
-      "bytes": 10836468,
-      "dataDate": "2026-11-30",
-      "updatedAt": "2026-12-01T10:52:56.185Z"
+      "bytes": 10942392,
+      "dataDate": "2026-12-01",
+      "updatedAt": "2026-12-02T05:55:33.044Z"
     },
     {
       "path": "data/shared/preopen-history.json",
@@ -1264,16 +1082,16 @@
     {
       "path": "data/shared/strategy-v2-health.json",
       "category": "設定與作業狀態",
-      "bytes": 482,
-      "dataDate": "2026-11-30",
+      "bytes": 373,
+      "dataDate": "2026-12-01",
       "updatedAt": null
     },
     {
       "path": "data/shared/strategy-v2-latest.json",
       "category": "設定與作業狀態",
-      "bytes": 2215,
-      "dataDate": "2026-11-30",
-      "updatedAt": "2026-12-01T11:32:41.579Z"
+      "bytes": 2096,
+      "dataDate": "2026-12-01",
+      "updatedAt": "2026-12-02T05:55:35.797Z"
     },
     {
       "path": "data/shared/strategy-v2-notification-state.json",
@@ -1292,9 +1110,9 @@
     {
       "path": "data/shared/strategy-v2-research-latest.json",
       "category": "研究補算",
-      "bytes": 106330,
-      "dataDate": "2026-11-30",
-      "updatedAt": "2026-12-01T11:32:41.580Z"
+      "bytes": 102777,
+      "dataDate": "2026-12-01",
+      "updatedAt": "2026-12-02T05:55:35.799Z"
     },
     {
       "path": "data/shared/strategy-v2-research/2026-11-30/089326fdbc8a9d32dfd8d25dc756eaf8e40c167051b8d908b2d95d3b2c901b19.json",
@@ -1367,10 +1185,17 @@
       "updatedAt": "2026-12-01T10:52:57.548Z"
     },
     {
+      "path": "data/shared/strategy-v2-research/2026-12-02/9b00f1c9ca44b9de1c206dd64691c54c208b83312c6c47a3315a5c34e474c876.json",
+      "category": "研究補算",
+      "bytes": 102777,
+      "dataDate": "2026-12-01",
+      "updatedAt": "2026-12-02T05:55:35.799Z"
+    },
+    {
       "path": "data/shared/strategy-v2-simulation-latest.json",
       "category": "新版模擬績效",
-      "bytes": 316,
-      "dataDate": "2026-11-30",
+      "bytes": 335,
+      "dataDate": "2026-12-02",
       "updatedAt": null
     },
     {
@@ -1469,7 +1294,7 @@
       "category": "新版模擬績效",
       "bytes": 1372,
       "dataDate": null,
-      "updatedAt": "2026-12-01T11:32:41.750Z"
+      "updatedAt": "2026-12-02T05:55:36.045Z"
     },
     {
       "path": "data/shared/strategy-weekly-history.json",
@@ -1488,9 +1313,9 @@
     {
       "path": "data/twse-latest.json",
       "category": "行情原始資料",
-      "bytes": 105499,
-      "dataDate": "2026-11-27",
-      "updatedAt": "2026-11-30T20:26:51.246Z"
+      "bytes": 105311,
+      "dataDate": "2026-12-01",
+      "updatedAt": "2026-12-02T04:50:57.797Z"
     },
     {
       "path": "market-risk-scanner/data/intraday-analysis.json",

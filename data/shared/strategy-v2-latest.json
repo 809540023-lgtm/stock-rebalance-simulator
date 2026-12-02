@@ -1,10 +1,10 @@
 {
   "version": "strategy-v2-20261112",
   "effectiveDate": "2026-11-12",
-  "tradeDate": "2026-12-01",
-  "dataDate": "2026-11-30",
-  "generatedAt": "2026-12-01T11:32:41.579Z",
-  "cutoff": "2026-12-01T07:00:00+08:00",
+  "tradeDate": "2026-12-02",
+  "dataDate": "2026-12-01",
+  "generatedAt": "2026-12-02T05:55:35.797Z",
+  "cutoff": "2026-12-02T07:00:00+08:00",
   "timezone": "Asia/Taipei",
   "preview": false,
   "modelStatus": "strategy-v2",
@@ -55,8 +55,7 @@
     }
   },
   "warnings": [
-    "missed-cutoff",
-    "使用已驗證的 2026-11-30 完整收盤快取；保留原抓取時間，未將快取冒充本次新行情。"
+    "missed-cutoff"
   ],
   "longCandidates": [],
   "shortCandidates": [],
@@ -66,7 +65,7 @@
     "data/shared/ohlcv-history.json"
   ],
   "executionMode": "research-only",
-  "universeSize": 646,
+  "universeSize": 647,
   "selectionRevision": "rebound-confirmation-20261201",
   "revisionPreview": false,
   "selectionEffectiveDate": "2026-12-01",
@@ -74,5 +73,5 @@
     "long": {},
     "short": {}
   },
-  "reportId": "6e8785351bf680ecf83e0bde43a24c5f5868b0dee92735cd70b9f9eab5277170"
+  "reportId": "6908b61ecdf7bfa515477c0ffe09a1f02204e124ced1772772a2e4585a60428e"
 }

@@ -1,14 +1,14 @@
 {
   "version": "strategy-v2-20261112",
-  "checkedAt": "2026-12-01T11:32:41.679Z",
-  "startedAt": "2026-12-01T11:32:39.355Z",
-  "mode": "publish",
-  "tradeDate": "2026-12-01",
-  "dataDate": "2026-11-30",
+  "checkedAt": "2026-12-02T05:55:35.941Z",
+  "startedAt": "2026-12-02T05:53:45.073Z",
+  "mode": "prepare-next",
+  "tradeDate": "2026-12-02",
+  "dataDate": "2026-12-01",
   "status": "missed-cutoff",
   "formalReady": false,
   "researchReady": true,
   "retainedResearchAt": null,
-  "message": "missed-cutoff；使用已驗證的 2026-11-30 完整收盤快取；保留原抓取時間，未將快取冒充本次新行情。",
-  "runId": "46637397969"
+  "message": "missed-cutoff",
+  "runId": "46820453394"
 }
