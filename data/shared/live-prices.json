@@ -1,11 +1,25 @@
 {
-  "fetchedAt": "2026-12-01T17:10:10.036Z",
-  "marketDate": "2026-12-02",
+  "fetchedAt": "2026-12-02T22:32:40.739Z",
+  "marketDate": "2026-12-03",
   "prices": {},
   "quotes": {},
   "warnings": [
     "沒有 90 秒內的當日成交報價；不以昨日收盤冒充即時價。"
   ],
-  "reportId": null,
-  "trackedChannels": []
+  "reportId": "77e9c6ba35d5d10b880e8c333698c5be55b04b882eaebbaf258e150b8b79ace2",
+  "trackedChannels": [
+    "tse_2332.tw",
+    "tse_3047.tw",
+    "tse_3576.tw",
+    "tse_2880.tw",
+    "tse_1909.tw",
+    "tse_1102.tw",
+    "tse_2903.tw",
+    "tse_2887.tw",
+    "tse_2889.tw",
+    "tse_2106.tw",
+    "tse_4306.tw",
+    "tse_2610.tw",
+    "tse_2104.tw"
+  ]
 }
