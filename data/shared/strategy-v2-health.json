@@ -1,14 +1,14 @@
 {
   "version": "strategy-v2-20261112",
-  "checkedAt": "2026-12-04T11:27:03.795Z",
-  "startedAt": "2026-12-04T11:27:03.790Z",
-  "mode": "publish",
-  "tradeDate": "2026-12-04",
-  "dataDate": "2026-12-03",
+  "checkedAt": "2026-12-04T17:05:56.411Z",
+  "startedAt": "2026-12-04T17:05:55.324Z",
+  "mode": "prepare-next",
+  "tradeDate": "2026-12-07",
+  "dataDate": "2026-12-04",
   "status": "ready",
   "formalReady": true,
   "researchReady": false,
   "retainedResearchAt": null,
   "message": "盤前名單已固定；通知排程仍可能延遲。",
-  "runId": "47325313973"
+  "runId": "47383227538"
 }
