@@ -4,17 +4,17 @@
   "reportId": "b2987566f5238298a8f778592cd748c2d72a03d64796a7eecbb16f6fd9bf58a5",
   "reportDataDate": "2026-12-03",
   "marketDate": "2026-12-04",
-  "simulatedAt": "2026-12-04T01:50:13.610Z",
+  "simulatedAt": "2026-12-04T13:38:29.314Z",
   "localDate": "2026-12-04",
-  "localTime": "09:50:13",
-  "status": "observing",
-  "finalized": false,
+  "localTime": "21:38:29",
+  "status": "final",
+  "finalized": true,
   "books": {
     "atr": {
       "closedCount": 0,
       "unresolvedCount": 0,
-      "netPnl": null,
-      "netPct": null,
+      "netPnl": 0,
+      "netPct": 0,
       "initialCapital": 300000,
       "fees": 0,
       "bySide": {
@@ -31,8 +31,8 @@
     "baseline": {
       "closedCount": 0,
       "unresolvedCount": 0,
-      "netPnl": null,
-      "netPct": null,
+      "netPnl": 0,
+      "netPct": 0,
       "initialCapital": 300000,
       "fees": 0,
       "bySide": {
@@ -47,8 +47,8 @@
       }
     }
   },
-  "netPnl": null,
-  "netPct": null,
+  "netPnl": 0,
+  "netPct": 0,
   "positions": [
     {
       "code": "2367",
