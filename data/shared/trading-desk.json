@@ -1,6 +1,6 @@
 {
   "version": "trading-desk-v1",
-  "generatedAt": "2026-12-03T21:59:26.853Z",
+  "generatedAt": "2026-12-04T08:02:40.563Z",
   "tradeDate": "2026-12-04",
   "dataDate": "2026-12-03",
   "reportId": "b2987566f5238298a8f778592cd748c2d72a03d64796a7eecbb16f6fd9bf58a5",
@@ -712,9 +712,9 @@
     {
       "path": "data/paper-trade-latest.json",
       "category": "行情原始資料",
-      "bytes": 453,
-      "dataDate": "2026-12-03",
-      "updatedAt": "2026-12-03T05:30:26.477Z"
+      "bytes": 456,
+      "dataDate": "2026-12-04",
+      "updatedAt": "2026-12-04T06:15:56.184Z"
     },
     {
       "path": "data/paper-trade-positions.json",
@@ -789,9 +789,9 @@
     {
       "path": "data/shared/ohlcv-history.json",
       "category": "行情原始資料",
-      "bytes": 11143397,
-      "dataDate": "2026-12-03",
-      "updatedAt": "2026-12-03T10:23:08.628Z"
+      "bytes": 11244267,
+      "dataDate": "2026-12-04",
+      "updatedAt": "2026-12-04T08:02:38.340Z"
     },
     {
       "path": "data/shared/preopen-history.json",
@@ -817,8 +817,8 @@
     {
       "path": "data/shared/strategy-v2-health.json",
       "category": "設定與作業狀態",
-      "bytes": 401,
-      "dataDate": "2026-12-03",
+      "bytes": 406,
+      "dataDate": "2026-12-04",
       "updatedAt": null
     },
     {
@@ -831,9 +831,9 @@
     {
       "path": "data/shared/strategy-v2-next.json",
       "category": "設定與作業狀態",
-      "bytes": 94844,
-      "dataDate": "2026-12-03",
-      "updatedAt": "2026-12-03T10:23:09.808Z"
+      "bytes": 98916,
+      "dataDate": "2026-12-04",
+      "updatedAt": "2026-12-04T08:02:40.373Z"
     },
     {
       "path": "data/shared/strategy-v2-notification-state.json",
@@ -862,6 +862,13 @@
       "bytes": 94844,
       "dataDate": "2026-12-03",
       "updatedAt": "2026-12-03T10:23:09.808Z"
+    },
+    {
+      "path": "data/shared/strategy-v2-reports/2026-12-07.json",
+      "category": "正式盤前名單",
+      "bytes": 98916,
+      "dataDate": "2026-12-04",
+      "updatedAt": "2026-12-04T08:02:40.373Z"
     },
     {
       "path": "data/shared/strategy-v2-research-latest.json",
@@ -950,8 +957,8 @@
     {
       "path": "data/shared/strategy-v2-simulation-latest.json",
       "category": "新版模擬績效",
-      "bytes": 88268,
-      "dataDate": "2026-12-03",
+      "bytes": 73585,
+      "dataDate": "2026-12-04",
       "updatedAt": null
     },
     {
@@ -1050,7 +1057,7 @@
       "category": "新版模擬績效",
       "bytes": 1372,
       "dataDate": null,
-      "updatedAt": "2026-12-03T21:59:26.806Z"
+      "updatedAt": "2026-12-04T08:02:40.522Z"
     },
     {
       "path": "data/shared/strategy-weekly-history.json",
