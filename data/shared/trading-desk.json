@@ -1,6 +1,6 @@
 {
   "version": "trading-desk-v1",
-  "generatedAt": "2026-12-07T03:25:23.913Z",
+  "generatedAt": "2026-12-07T04:02:08.265Z",
   "tradeDate": "2026-12-07",
   "dataDate": "2026-12-04",
   "reportId": "7a8ad28172c73fda799f1c05a1be1eb0d8aebb505fcc902b5d38a267347e4df5",
@@ -183,11 +183,7 @@
       "orderEnabled": false,
       "publicChecks": {
         "date": "2026-12-07",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
+        "short": null,
         "dayTrade": {
           "listed": true,
           "sellFirstSuspended": false
@@ -243,11 +239,7 @@
       "orderEnabled": false,
       "publicChecks": {
         "date": "2026-12-07",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
+        "short": null,
         "dayTrade": {
           "listed": true,
           "sellFirstSuspended": false
@@ -303,11 +295,7 @@
       "orderEnabled": false,
       "publicChecks": {
         "date": "2026-12-07",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
+        "short": null,
         "dayTrade": {
           "listed": true,
           "sellFirstSuspended": false
@@ -363,11 +351,7 @@
       "orderEnabled": false,
       "publicChecks": {
         "date": "2026-12-07",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
+        "short": null,
         "dayTrade": {
           "listed": true,
           "sellFirstSuspended": false
@@ -422,11 +406,7 @@
       "orderEnabled": false,
       "publicChecks": {
         "date": "2026-12-07",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
+        "short": null,
         "dayTrade": {
           "listed": true,
           "sellFirstSuspended": false
@@ -483,21 +463,16 @@
       "orderEnabled": false,
       "publicChecks": {
         "date": "2026-12-07",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
+        "short": null,
         "dayTrade": {
           "listed": true,
           "sellFirstSuspended": false
         }
       },
-      "stage": "price-conflict",
+      "stage": "broker-review",
       "blockers": [
         "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 24.9 元；券商須再確認有效參考價",
-        "原跌破觸發價低於融借券價格下限，不適用該委託方式",
+        "當日融借券限制未確認",
         "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
       ],
       "budget": {
@@ -546,21 +521,16 @@
       "orderEnabled": false,
       "publicChecks": {
         "date": "2026-12-07",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
+        "short": null,
         "dayTrade": {
           "listed": true,
           "sellFirstSuspended": false
         }
       },
-      "stage": "price-conflict",
+      "stage": "broker-review",
       "blockers": [
         "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 29.65 元；券商須再確認有效參考價",
-        "原跌破觸發價低於融借券價格下限，不適用該委託方式",
+        "當日融借券限制未確認",
         "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
       ],
       "budget": {
@@ -608,21 +578,16 @@
       "orderEnabled": false,
       "publicChecks": {
         "date": "2026-12-07",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
+        "short": null,
         "dayTrade": {
           "listed": true,
           "sellFirstSuspended": false
         }
       },
-      "stage": "price-conflict",
+      "stage": "broker-review",
       "blockers": [
         "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 32.4 元；券商須再確認有效參考價",
-        "原跌破觸發價低於融借券價格下限，不適用該委託方式",
+        "當日融借券限制未確認",
         "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
       ],
       "budget": {
@@ -670,21 +635,16 @@
       "orderEnabled": false,
       "publicChecks": {
         "date": "2026-12-07",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
+        "short": null,
         "dayTrade": {
           "listed": true,
           "sellFirstSuspended": false
         }
       },
-      "stage": "price-conflict",
+      "stage": "broker-review",
       "blockers": [
         "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 21.7 元；券商須再確認有效參考價",
-        "原跌破觸發價低於融借券價格下限，不適用該委託方式",
+        "當日融借券限制未確認",
         "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
       ],
       "budget": {
@@ -788,21 +748,16 @@
       "orderEnabled": false,
       "publicChecks": {
         "date": "2026-12-07",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
+        "short": null,
         "dayTrade": {
           "listed": true,
           "sellFirstSuspended": false
         }
       },
-      "stage": "price-conflict",
+      "stage": "broker-review",
       "blockers": [
         "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 33.3 元；券商須再確認有效參考價",
-        "原跌破觸發價低於融借券價格下限，不適用該委託方式",
+        "當日融借券限制未確認",
         "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
       ],
       "budget": {
@@ -849,21 +804,16 @@
       "orderEnabled": false,
       "publicChecks": {
         "date": "2026-12-07",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
+        "short": null,
         "dayTrade": {
           "listed": true,
           "sellFirstSuspended": false
         }
       },
-      "stage": "price-conflict",
+      "stage": "broker-review",
       "blockers": [
         "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 26.3 元；券商須再確認有效參考價",
-        "原跌破觸發價低於融借券價格下限，不適用該委託方式",
+        "當日融借券限制未確認",
         "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
       ],
       "budget": {
@@ -883,7 +833,7 @@
       "type": "restrictions",
       "url": "https://www.twse.com.tw/exchangeReport/TWT92U?date=20261207&response=json",
       "date": "2026-12-07",
-      "status": "verified"
+      "status": "unavailable"
     },
     {
       "type": "dayTrade",
@@ -1308,7 +1258,7 @@
       "category": "新版模擬績效",
       "bytes": 1658,
       "dataDate": null,
-      "updatedAt": "2026-12-07T03:25:23.862Z"
+      "updatedAt": "2026-12-07T04:02:08.202Z"
     },
     {
       "path": "data/shared/strategy-weekly-history.json",
@@ -1346,5 +1296,7 @@
       "updatedAt": "2026-12-04T17:22:09.424Z"
     }
   ],
-  "warnings": []
+  "warnings": [
+    "restrictions: /exchangeReport/TWT92U: fetch failed"
+  ]
 }
