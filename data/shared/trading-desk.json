@@ -1,6 +1,6 @@
 {
   "version": "trading-desk-v1",
-  "generatedAt": "2026-12-08T20:35:29.262Z",
+  "generatedAt": "2026-12-09T06:43:40.616Z",
   "tradeDate": "2026-12-09",
   "dataDate": "2026-12-08",
   "reportId": "226d7b5b1724a88ef2ac77d0a1ae9f78d5f2763f4ff4f9ae3fe2ab5f2b57b99d",
@@ -254,30 +254,30 @@
     {
       "path": "data/shared/bearish-history.json",
       "category": "舊版研究與模擬",
-      "bytes": 2478711,
+      "bytes": 2507158,
       "dataDate": null,
       "updatedAt": null
     },
     {
       "path": "data/shared/bearish-latest.json",
       "category": "舊版研究與模擬",
-      "bytes": 23142,
-      "dataDate": "2026-12-04",
-      "updatedAt": "2026-12-04T17:22:09.424Z"
+      "bytes": 24331,
+      "dataDate": "2026-12-08",
+      "updatedAt": "2026-12-08T20:48:35.120Z"
     },
     {
       "path": "data/shared/bullish-history.json",
       "category": "舊版研究與模擬",
-      "bytes": 2274601,
+      "bytes": 2302160,
       "dataDate": null,
       "updatedAt": null
     },
     {
       "path": "data/shared/bullish-latest.json",
       "category": "舊版研究與模擬",
-      "bytes": 24753,
-      "dataDate": "2026-12-04",
-      "updatedAt": "2026-12-04T17:22:09.424Z"
+      "bytes": 23607,
+      "dataDate": "2026-12-08",
+      "updatedAt": "2026-12-08T20:48:35.120Z"
     },
     {
       "path": "data/shared/evaluation-summary.json",
@@ -331,7 +331,7 @@
     {
       "path": "data/shared/strategy-v2-health.json",
       "category": "設定與作業狀態",
-      "bytes": 406,
+      "bytes": 401,
       "dataDate": "2026-12-08",
       "updatedAt": null
     },
@@ -606,7 +606,7 @@
       "category": "新版模擬績效",
       "bytes": 2206,
       "dataDate": null,
-      "updatedAt": "2026-12-08T20:35:29.208Z"
+      "updatedAt": "2026-12-09T06:43:40.575Z"
     },
     {
       "path": "data/shared/strategy-weekly-history.json",
@@ -639,9 +639,9 @@
     {
       "path": "market-risk-scanner/data/market-risk.json",
       "category": "設定與作業狀態",
-      "bytes": 1948887,
-      "dataDate": "2026-12-04",
-      "updatedAt": "2026-12-04T17:22:09.424Z"
+      "bytes": 1944933,
+      "dataDate": "2026-12-08",
+      "updatedAt": "2026-12-08T20:48:35.120Z"
     }
   ],
   "warnings": []
