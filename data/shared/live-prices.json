@@ -1,33 +1,11 @@
 {
-  "fetchedAt": "2026-12-08T11:45:10.532Z",
-  "marketDate": "2026-12-08",
+  "fetchedAt": "2026-12-09T12:29:08.882Z",
+  "marketDate": "2026-12-09",
   "prices": {},
-  "quotes": {
-    "2324|上市": {
-      "code": "2324",
-      "market": "上市",
-      "price": 25.55,
-      "marketDate": "2026-12-08",
-      "observedAt": "2026-12-08T13:30:00+08:00",
-      "fresh": false,
-      "source": "TWSE MIS"
-    },
-    "2887|上市": {
-      "code": "2887",
-      "market": "上市",
-      "price": 32,
-      "marketDate": "2026-12-08",
-      "observedAt": "2026-12-08T13:30:00+08:00",
-      "fresh": false,
-      "source": "TWSE MIS"
-    }
-  },
+  "quotes": {},
   "warnings": [
     "沒有 90 秒內的當日成交報價；不以昨日收盤冒充即時價。"
   ],
-  "reportId": "e42cd030a5b6be88d71d51db29f24499318f84bb8e6ff2a467875f935fb957c2",
-  "trackedChannels": [
-    "tse_2324.tw",
-    "tse_2887.tw"
-  ]
+  "reportId": "226d7b5b1724a88ef2ac77d0a1ae9f78d5f2763f4ff4f9ae3fe2ab5f2b57b99d",
+  "trackedChannels": []
 }
