@@ -3,9 +3,9 @@
   "selectionRevision": "rebound-confirmation-20261201",
   "excludedRevisionDays": 13,
   "effectiveDate": "2026-11-12",
-  "generatedAt": "2026-12-10T11:07:06.947Z",
+  "generatedAt": "2026-12-10T15:09:14.250Z",
   "completeDays": 4,
-  "incompleteDays": 0,
+  "incompleteDays": 1,
   "books": {
     "atr": {
       "initialCapital": 300000,
@@ -44,7 +44,7 @@
           "equity": 300000
         }
       ],
-      "incompleteCoverage": false
+      "incompleteCoverage": true
     },
     "baseline": {
       "initialCapital": 300000,
@@ -83,7 +83,7 @@
           "equity": 300000
         }
       ],
-      "incompleteCoverage": false
+      "incompleteCoverage": true
     }
   },
   "promotionApproved": false,
