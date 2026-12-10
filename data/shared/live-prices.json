@@ -1,11 +1,11 @@
 {
-  "fetchedAt": "2026-12-09T12:29:08.882Z",
-  "marketDate": "2026-12-09",
+  "fetchedAt": "2026-12-10T15:10:52.330Z",
+  "marketDate": "2026-12-10",
   "prices": {},
   "quotes": {},
   "warnings": [
     "沒有 90 秒內的當日成交報價；不以昨日收盤冒充即時價。"
   ],
-  "reportId": "226d7b5b1724a88ef2ac77d0a1ae9f78d5f2763f4ff4f9ae3fe2ab5f2b57b99d",
+  "reportId": "91ea5ee3dfab28fa794f564bbd03058b2f65288d8323170509a750d4cfd1c032",
   "trackedChannels": []
 }
