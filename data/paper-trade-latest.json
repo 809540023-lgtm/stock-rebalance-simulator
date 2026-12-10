@@ -1,22 +1,22 @@
 {
   "source": "Taiwan Stock Exchange MIS",
-  "fetchedAt": "2026-12-09T19:20:00.784Z",
-  "marketDate": "2026-12-09",
+  "fetchedAt": "2026-12-10T21:15:17.587Z",
+  "marketDate": "2026-12-10",
   "stocks": {
     "1446": {
       "name": "宏和",
-      "close": 12.35,
-      "high": 12.45,
-      "low": 12.15,
-      "date": "2026-12-09",
+      "close": 12.5,
+      "high": 12.55,
+      "low": 12.4,
+      "date": "2026-12-10",
       "time": "13:30:00"
     },
     "3346": {
       "name": "麗清",
-      "close": 15.45,
-      "high": 16,
-      "low": 15.45,
-      "date": "2026-12-09",
+      "close": 15.85,
+      "high": 15.95,
+      "low": 15.65,
+      "date": "2026-12-10",
       "time": "13:30:00"
     }
   }
