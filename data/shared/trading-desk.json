@@ -1,9 +1,9 @@
 {
   "version": "trading-desk-v1",
-  "generatedAt": "2026-12-10T10:22:35.024Z",
+  "generatedAt": "2026-12-10T11:07:06.997Z",
   "tradeDate": "2026-12-10",
   "dataDate": "2026-12-09",
-  "reportId": "c3bd5a79cf2f92e711bb5ee239ddd6b0cfa0124605273f90b162a1f79693151e",
+  "reportId": "91ea5ee3dfab28fa794f564bbd03058b2f65288d8323170509a750d4cfd1c032",
   "reportKind": "research-only",
   "brokerConnected": false,
   "selectionRevision": "rebound-confirmation-20261201",
@@ -340,7 +340,7 @@
       "category": "設定與作業狀態",
       "bytes": 2215,
       "dataDate": "2026-12-09",
-      "updatedAt": "2026-12-10T10:22:34.737Z"
+      "updatedAt": "2026-12-10T11:07:06.735Z"
     },
     {
       "path": "data/shared/strategy-v2-next.json",
@@ -403,7 +403,7 @@
       "category": "研究補算",
       "bytes": 77535,
       "dataDate": "2026-12-09",
-      "updatedAt": "2026-12-10T10:22:34.739Z"
+      "updatedAt": "2026-12-10T11:07:06.737Z"
     },
     {
       "path": "data/shared/strategy-v2-research/2026-11-30/089326fdbc8a9d32dfd8d25dc756eaf8e40c167051b8d908b2d95d3b2c901b19.json",
@@ -488,6 +488,13 @@
       "bytes": 77416,
       "dataDate": "2026-12-09",
       "updatedAt": "2026-12-09T23:32:01.235Z"
+    },
+    {
+      "path": "data/shared/strategy-v2-research/2026-12-10/91ea5ee3dfab28fa794f564bbd03058b2f65288d8323170509a750d4cfd1c032.json",
+      "category": "研究補算",
+      "bytes": 77535,
+      "dataDate": "2026-12-09",
+      "updatedAt": "2026-12-10T11:07:06.737Z"
     },
     {
       "path": "data/shared/strategy-v2-research/2026-12-10/c3bd5a79cf2f92e711bb5ee239ddd6b0cfa0124605273f90b162a1f79693151e.json",
@@ -627,7 +634,7 @@
       "category": "新版模擬績效",
       "bytes": 2480,
       "dataDate": null,
-      "updatedAt": "2026-12-10T10:22:34.965Z"
+      "updatedAt": "2026-12-10T11:07:06.947Z"
     },
     {
       "path": "data/shared/strategy-weekly-history.json",
