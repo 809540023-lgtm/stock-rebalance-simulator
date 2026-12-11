@@ -3,7 +3,7 @@
   "effectiveDate": "2026-11-12",
   "tradeDate": "2026-12-11",
   "dataDate": "2026-12-10",
-  "generatedAt": "2026-12-11T01:40:42.117Z",
+  "generatedAt": "2026-12-11T11:33:33.032Z",
   "cutoff": "2026-12-11T07:00:00+08:00",
   "timezone": "Asia/Taipei",
   "preview": false,
@@ -55,7 +55,8 @@
     }
   },
   "warnings": [
-    "missed-cutoff"
+    "missed-cutoff",
+    "使用已驗證的 2026-12-10 完整收盤快取；保留原抓取時間，未將快取冒充本次新行情。"
   ],
   "longCandidates": [],
   "shortCandidates": [],
@@ -73,5 +74,5 @@
     "long": {},
     "short": {}
   },
-  "reportId": "233d4c78d80c81a1d2e909e6064bcbc35b56ed45e5ad9b625b8551898e7e799c"
+  "reportId": "cd7521eeb1393f18b99e1de85b377bfb8f6cad9e220bb0fefb89c0a583ea13e1"
 }

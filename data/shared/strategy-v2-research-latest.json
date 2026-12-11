@@ -3,7 +3,7 @@
   "effectiveDate": "2026-11-12",
   "tradeDate": "2026-12-11",
   "dataDate": "2026-12-10",
-  "generatedAt": "2026-12-11T01:40:42.118Z",
+  "generatedAt": "2026-12-11T11:33:33.033Z",
   "cutoff": "2026-12-11T07:00:00+08:00",
   "timezone": "Asia/Taipei",
   "preview": false,
@@ -61,7 +61,8 @@
     "396 檔未通過資料或流動性驗證，已排除。",
     "分數為條件符合度，不是勝率。原始價格未調整的候選只供觀察；資格未確認不模擬成交。",
     "研究股票池非完整上市櫃全市場；停牌、臨時休市與券商限制須另行確認。",
-    "GitHub 排程可能延遲；逾 07:00 不補發可執行名單。"
+    "GitHub 排程可能延遲；逾 07:00 不補發可執行名單。",
+    "使用已驗證的 2026-12-10 完整收盤快取；保留原抓取時間，未將快取冒充本次新行情。"
   ],
   "longCandidates": [],
   "shortCandidates": [
@@ -3307,5 +3308,5 @@
     "historyFetchErrors": 0,
     "indexDate": "2026-12-10"
   },
-  "reportId": "ac37690ecbbb8fca5447c9f41d9559a13b297f13eb1892a977191c5942107abd"
+  "reportId": "d43c1f696457de7f8c2c92eb7afdf978cdea8df03b051e4cf79d496fb0a00dcd"
 }
