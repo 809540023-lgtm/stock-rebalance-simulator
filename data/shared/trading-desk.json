@@ -1,74 +1,26 @@
 {
   "version": "trading-desk-v1",
-  "generatedAt": "2026-12-11T11:56:44.770Z",
-  "tradeDate": "2026-12-11",
-  "dataDate": "2026-12-10",
-  "reportId": "f1f43f7376e74fd84869daf71ddadf50c52a6e1eb78ad43cb6dda1fc1b4864dd",
-  "reportKind": "research-only",
+  "generatedAt": "2026-12-12T01:39:25.036Z",
+  "tradeDate": "2026-12-12",
+  "dataDate": null,
+  "reportId": null,
+  "reportKind": "unavailable",
   "brokerConnected": false,
-  "selectionRevision": "rebound-confirmation-20261201",
-  "selectionEffectiveDate": "2026-12-01",
-  "config": {
-    "version": "strategy-v2-20261112",
-    "effectiveDate": "2026-11-12",
-    "timezone": "Asia/Taipei",
-    "cutoff": "07:00:00",
-    "maxPrice": 50,
-    "minPrice": 5,
-    "minBars": 61,
-    "minAvgVolume20": 500000,
-    "minAvgTurnover20": 10000000,
-    "maxLongCandidates": 5,
-    "maxShortCandidates": 10,
-    "minScore": 70,
-    "initialCapital": 300000,
-    "riskPerTradePct": 0.25,
-    "maxPositionPct": 10,
-    "lotSize": 1000,
-    "stopAtrMultiple": 1.5,
-    "targetRiskMultiple": 1.5,
-    "minStopPct": 1,
-    "maxStopPct": 4,
-    "maxEntryGapPct": 2,
-    "entryStart": "09:05:00",
-    "entryDeadline": "10:00:00",
-    "forceClose": "13:00:00",
-    "forceCloseGraceSeconds": 90,
-    "maxQuoteAgeSeconds": 90,
-    "maxObservationGapSeconds": 360,
-    "commissionRate": 0.001425,
-    "minCommission": 20,
-    "saleTaxRate": 0.003,
-    "slippageBps": 10,
-    "baselineTargetPct": 6,
-    "baselineStopPct": 4,
-    "reboundRules": {
-      "revision": "rebound-confirmation-20261201",
-      "effectiveDate": "2026-12-01",
-      "minScore": 75,
-      "maxExtensionAtr": 1.5,
-      "minSignalVolumeRatio": 0.8,
-      "maxShortFiveDayDropPct": 10,
-      "maxTriggerSlippagePct": 0.5,
-      "maxFromPreviousClosePct": 5
-    }
-  },
+  "selectionRevision": "v2-original",
+  "selectionEffectiveDate": null,
+  "config": null,
   "market": {
     "status": "ready",
-    "date": "2026-12-10",
-    "close": 38880.12,
-    "dayPct": 0.6389049444145201,
-    "fivePct": -7.523162545854722,
-    "twentyPct": -9.773885422006511,
-    "drawdown60Pct": -21.962805998488633,
+    "date": "2026-12-11",
+    "close": 36814.39,
+    "dayPct": -5.313075165405879,
+    "fivePct": -10.128709830663718,
+    "twentyPct": -15.70855443556881,
+    "drawdown60Pct": -26.108980772762536,
     "state": "falling",
     "label": "中短期走弱",
     "note": "研究分數不是勝率；沒有觸發與交易資格時維持觀察。",
     "recentCloses": [
-      {
-        "date": "2026-11-13",
-        "close": 43675.12
-      },
       {
         "date": "2026-11-16",
         "close": 41040.08
@@ -144,111 +96,38 @@
       {
         "date": "2026-12-10",
         "close": 38880.12
+      },
+      {
+        "date": "2026-12-11",
+        "close": 36814.39
       }
     ]
   },
-  "candidates": [
-    {
-      "code": "3717",
-      "market": "上市",
-      "name": "聯嘉投控",
-      "side": "short",
-      "close": 18.8,
-      "score": 90,
-      "reasons": [
-        "中短期仍在空頭排列",
-        "反彈觸及短均線後再轉弱",
-        "五日弱於大盤",
-        "轉弱日量能確認",
-        "十日斜率向下"
-      ],
-      "strategy": "failed-bounce-short",
-      "atr14": 1.1142857142857137,
-      "stopPct": 4,
-      "targetPct": 6,
-      "triggerPrice": 18.75,
-      "relative5Pct": -1.2147015318151873,
-      "dailyReturnPct": -1.0526315789473606,
-      "executionEligible": false,
-      "verification": null,
-      "shortTradable": false,
-      "action": "研究補算，不模擬成交",
-      "caution": "公開資格不等於券商可用券源。現股先賣後買與融券／借券是不同委託方式。",
-      "predictedChangePct": null,
-      "selectionRevision": "rebound-confirmation-20261201",
-      "return5Pct": -8.73786407766991,
-      "extensionAtr": 0.3141025641025624,
-      "rank": 1,
-      "orderEnabled": false,
-      "publicChecks": {
-        "date": "2026-12-11",
-        "short": {
-          "marginSuspended": false,
-          "lendingSuspended": false,
-          "belowCloseBanned": true
-        },
-        "dayTrade": {
-          "listed": true,
-          "sellFirstSuspended": false
-        }
-      },
-      "stage": "price-conflict",
-      "blockers": [
-        "研究補算，不能作為盤前模擬成交依據",
-        "券商資格、券源或還原價格尚未完整驗證",
-        "融借券不得低於前收 18.8 元；券商須再確認有效參考價",
-        "原跌破觸發價低於融借券價格下限，不適用該委託方式",
-        "原模型預算不足一張；不得自動提高風險或改用不適用當沖的零股"
-      ],
-      "budget": {
-        "quantity": 1000,
-        "notional": 18750,
-        "knownStopRisk": 898.25625,
-        "riskBudget": 750,
-        "positionBudget": 30000,
-        "fitsKnownBudget": false,
-        "borrowCostUnknown": true,
-        "note": "模型預算試算，非帳戶額度；未含未知借券費與跳空超額損失。"
-      }
-    }
-  ],
+  "candidates": [],
   "sources": [
     {
       "type": "restrictions",
-      "url": "https://www.twse.com.tw/exchangeReport/TWT92U?date=20261211&response=json",
-      "date": "2026-12-11",
-      "status": "verified"
+      "url": "https://www.twse.com.tw/exchangeReport/TWT92U?date=20261212&response=json",
+      "date": "2026-12-12",
+      "status": "unavailable"
     },
     {
       "type": "dayTrade",
-      "url": "https://www.twse.com.tw/exchangeReport/TWTB4U?date=20261211&selectType=All&response=json",
-      "date": "2026-12-11",
-      "status": "verified"
+      "url": "https://www.twse.com.tw/exchangeReport/TWTB4U?date=20261212&selectType=All&response=json",
+      "date": "2026-12-12",
+      "status": "unavailable"
     }
   ],
   "ruleSource": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004361",
   "funnel": {
-    "universe": 608,
-    "excluded": 396,
+    "universe": 0,
+    "excluded": 0,
     "long": 0,
-    "short": 1,
+    "short": 0,
     "knownBudgetFits": 0,
     "brokerConfirmed": 0,
     "orderEnabled": 0,
-    "exclusionReasons": [
-      {
-        "reason": "價格、量能或急漲跌門檻",
-        "count": 352
-      },
-      {
-        "reason": "Missing trading sessions",
-        "count": 43
-      },
-      {
-        "reason": "交易限制",
-        "count": 1
-      }
-    ]
+    "exclusionReasons": []
   },
   "evidence": {
     "legacyDays": 31,
@@ -290,9 +169,9 @@
     {
       "path": "data/paper-trade-latest.json",
       "category": "行情原始資料",
-      "bytes": 455,
-      "dataDate": "2026-12-10",
-      "updatedAt": "2026-12-10T21:15:17.587Z"
+      "bytes": 452,
+      "dataDate": "2026-12-11",
+      "updatedAt": "2026-12-11T22:18:44.988Z"
     },
     {
       "path": "data/paper-trade-positions.json",
@@ -360,16 +239,16 @@
     {
       "path": "data/shared/live-prices.json",
       "category": "行情原始資料",
-      "bytes": 319,
-      "dataDate": "2026-12-10",
-      "updatedAt": "2026-12-10T15:10:52.330Z"
+      "bytes": 257,
+      "dataDate": "2026-12-12",
+      "updatedAt": "2026-12-11T16:12:45.946Z"
     },
     {
       "path": "data/shared/ohlcv-history.json",
       "category": "行情原始資料",
-      "bytes": 11697935,
-      "dataDate": "2026-12-10",
-      "updatedAt": "2026-12-11T01:40:41.350Z"
+      "bytes": 11860024,
+      "dataDate": "2026-12-11",
+      "updatedAt": "2026-12-12T01:39:22.918Z"
     },
     {
       "path": "data/shared/preopen-history.json",
@@ -395,8 +274,8 @@
     {
       "path": "data/shared/strategy-v2-health.json",
       "category": "設定與作業狀態",
-      "bytes": 482,
-      "dataDate": "2026-12-10",
+      "bytes": 406,
+      "dataDate": "2026-12-11",
       "updatedAt": null
     },
     {
@@ -409,9 +288,9 @@
     {
       "path": "data/shared/strategy-v2-next.json",
       "category": "設定與作業狀態",
-      "bytes": 98916,
-      "dataDate": "2026-12-04",
-      "updatedAt": "2026-12-04T08:02:40.373Z"
+      "bytes": 57226,
+      "dataDate": "2026-12-11",
+      "updatedAt": "2026-12-12T01:39:24.751Z"
     },
     {
       "path": "data/shared/strategy-v2-notification-state.json",
@@ -461,6 +340,13 @@
       "bytes": 76100,
       "dataDate": "2026-12-08",
       "updatedAt": "2026-12-08T20:35:29.007Z"
+    },
+    {
+      "path": "data/shared/strategy-v2-reports/2026-12-14.json",
+      "category": "正式盤前名單",
+      "bytes": 57226,
+      "dataDate": "2026-12-11",
+      "updatedAt": "2026-12-12T01:39:24.751Z"
     },
     {
       "path": "data/shared/strategy-v2-research-latest.json",
@@ -591,8 +477,8 @@
     {
       "path": "data/shared/strategy-v2-simulation-latest.json",
       "category": "新版模擬績效",
-      "bytes": 334,
-      "dataDate": "2026-12-10",
+      "bytes": 335,
+      "dataDate": "2026-12-12",
       "updatedAt": null
     },
     {
@@ -726,7 +612,7 @@
       "category": "新版模擬績效",
       "bytes": 2478,
       "dataDate": null,
-      "updatedAt": "2026-12-11T11:56:44.704Z"
+      "updatedAt": "2026-12-12T01:39:24.968Z"
     },
     {
       "path": "data/shared/strategy-weekly-history.json",
@@ -745,9 +631,9 @@
     {
       "path": "data/twse-latest.json",
       "category": "行情原始資料",
-      "bytes": 105102,
-      "dataDate": "2026-12-10",
-      "updatedAt": "2026-12-11T00:30:39.210Z"
+      "bytes": 106622,
+      "dataDate": "2026-12-11",
+      "updatedAt": "2026-12-12T00:42:57.919Z"
     },
     {
       "path": "market-risk-scanner/data/intraday-analysis.json",
@@ -764,5 +650,8 @@
       "updatedAt": "2026-12-11T01:57:23.255Z"
     }
   ],
-  "warnings": []
+  "warnings": [
+    "restrictions: 融借券限制欄位不符",
+    "dayTrade: 當沖標的欄位不符"
+  ]
 }
