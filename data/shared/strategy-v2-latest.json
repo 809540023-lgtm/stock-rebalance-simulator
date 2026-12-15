@@ -1,14 +1,14 @@
 {
   "version": "strategy-v2-20261112",
   "effectiveDate": "2026-11-12",
-  "tradeDate": "2026-12-15",
-  "dataDate": "2026-12-14",
-  "generatedAt": "2026-12-15T05:21:00.133Z",
-  "cutoff": "2026-12-15T07:00:00+08:00",
+  "tradeDate": "2026-12-16",
+  "dataDate": "2026-12-15",
+  "generatedAt": "2026-12-15T16:02:39.357Z",
+  "cutoff": "2026-12-16T07:00:00+08:00",
   "timezone": "Asia/Taipei",
   "preview": false,
   "modelStatus": "strategy-v2",
-  "status": "missed-cutoff",
+  "status": "ready",
   "config": {
     "version": "strategy-v2-20261112",
     "effectiveDate": "2026-11-12",
@@ -55,23 +55,2140 @@
     }
   },
   "warnings": [
-    "missed-cutoff"
+    "大盤為空頭排列，做多反轉組暫停；跌深實驗池僅觀察，不補入做多清單。",
+    "規則修訂 rebound-confirmation-20261201，2026-12-01 起盤前採用；未證明勝率提升，與舊規則分開統計。",
+    "406 檔未通過資料或流動性驗證，已排除。",
+    "分數為條件符合度，不是勝率。原始價格未調整的候選只供觀察；資格未確認不模擬成交。",
+    "研究股票池非完整上市櫃全市場；停牌、臨時休市與券商限制須另行確認。",
+    "GitHub 排程可能延遲；逾 07:00 不補發可執行名單。"
   ],
   "longCandidates": [],
-  "shortCandidates": [],
-  "contrarianWatchlist": [],
-  "rejected": [],
+  "shortCandidates": [
+    {
+      "code": "6120",
+      "market": "上市",
+      "name": "達運",
+      "side": "short",
+      "close": 8.91,
+      "score": 100,
+      "reasons": [
+        "中短期仍在空頭排列",
+        "反彈觸及短均線後再轉弱",
+        "五日弱於大盤",
+        "轉弱日量能確認",
+        "十日斜率向下",
+        "反彈高點下降"
+      ],
+      "strategy": "failed-bounce-short",
+      "atr14": 0.3642857142857144,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 8.82,
+      "relative5Pct": -1.8912629886079992,
+      "dailyReturnPct": -1.3289036544850363,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "觀察：資格未確認",
+      "caution": "缺少當日資格驗證；adjustmentVerified: 未確認；commonStock: 未確認；dayTradeAllowed: 未確認；disposition: 未排除；suspended: 未排除；alteredTrading: 未排除；sellFirstAllowed: 未確認；brokerInventoryVerified: 未確認；shortPriceRuleVerified: 未確認；未確認可用券數；未確認借券成本；未確認放空價格限制",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": -9.26680244399185,
+      "extensionAtr": 1.0321568627450914,
+      "rank": 1
+    },
+    {
+      "code": "4915",
+      "market": "上市",
+      "name": "致伸",
+      "side": "short",
+      "close": 40.5,
+      "score": 100,
+      "reasons": [
+        "中短期仍在空頭排列",
+        "反彈觸及短均線後再轉弱",
+        "五日弱於大盤",
+        "轉弱日量能確認",
+        "十日斜率向下",
+        "反彈高點下降"
+      ],
+      "strategy": "failed-bounce-short",
+      "atr14": 1.5071428571428573,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 40.45,
+      "relative5Pct": -1.6132245895599704,
+      "dailyReturnPct": -1.8181818181818188,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "觀察：資格未確認",
+      "caution": "缺少當日資格驗證；adjustmentVerified: 未確認；commonStock: 未確認；dayTradeAllowed: 未確認；disposition: 未排除；suspended: 未排除；alteredTrading: 未排除；sellFirstAllowed: 未確認；brokerInventoryVerified: 未確認；shortPriceRuleVerified: 未確認；未確認可用券數；未確認借券成本；未確認放空價格限制",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": -8.98876404494382,
+      "extensionAtr": 1.081516587677722,
+      "rank": 2
+    },
+    {
+      "code": "2887",
+      "market": "上市",
+      "name": "台新新光金",
+      "side": "short",
+      "close": 29.25,
+      "score": 100,
+      "reasons": [
+        "中短期仍在空頭排列",
+        "反彈觸及短均線後再轉弱",
+        "五日弱於大盤",
+        "轉弱日量能確認",
+        "十日斜率向下",
+        "反彈高點下降"
+      ],
+      "strategy": "failed-bounce-short",
+      "atr14": 1.2107142857142852,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 29,
+      "relative5Pct": -1.2182105446161495,
+      "dailyReturnPct": -2.985074626865669,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "觀察：資格未確認",
+      "caution": "缺少當日資格驗證；adjustmentVerified: 未確認；commonStock: 未確認；dayTradeAllowed: 未確認；disposition: 未排除；suspended: 未排除；alteredTrading: 未排除；sellFirstAllowed: 未確認；brokerInventoryVerified: 未確認；shortPriceRuleVerified: 未確認；未確認可用券數；未確認借券成本；未確認放空價格限制",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": -8.59375,
+      "extensionAtr": 1.2967551622418887,
+      "rank": 3
+    },
+    {
+      "code": "2883",
+      "market": "上市",
+      "name": "凱基金",
+      "side": "short",
+      "close": 26.95,
+      "score": 100,
+      "reasons": [
+        "中短期仍在空頭排列",
+        "反彈觸及短均線後再轉弱",
+        "五日弱於大盤",
+        "轉弱日量能確認",
+        "十日斜率向下",
+        "反彈高點下降"
+      ],
+      "strategy": "failed-bounce-short",
+      "atr14": 0.9571428571428573,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 26.75,
+      "relative5Pct": -0.4877084078640186,
+      "dailyReturnPct": -3.4050179211469467,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "觀察：資格未確認",
+      "caution": "缺少當日資格驗證；adjustmentVerified: 未確認；commonStock: 未確認；dayTradeAllowed: 未確認；disposition: 未排除；suspended: 未排除；alteredTrading: 未排除；sellFirstAllowed: 未確認；brokerInventoryVerified: 未確認；shortPriceRuleVerified: 未確認；未確認可用券數；未確認借券成本；未確認放空價格限制",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": -7.863247863247869,
+      "extensionAtr": 1.253731343283581,
+      "rank": 4
+    },
+    {
+      "code": "2014",
+      "market": "上市",
+      "name": "中鴻",
+      "side": "short",
+      "close": 12.7,
+      "score": 100,
+      "reasons": [
+        "中短期仍在空頭排列",
+        "反彈觸及短均線後再轉弱",
+        "五日弱於大盤",
+        "轉弱日量能確認",
+        "十日斜率向下",
+        "反彈高點下降"
+      ],
+      "strategy": "failed-bounce-short",
+      "atr14": 0.3571428571428569,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 12.5,
+      "relative5Pct": -0.26082418097979065,
+      "dailyReturnPct": -1.9305019305019266,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "觀察：資格未確認",
+      "caution": "缺少當日資格驗證；adjustmentVerified: 未確認；commonStock: 未確認；dayTradeAllowed: 未確認；disposition: 未排除；suspended: 未排除；alteredTrading: 未排除；sellFirstAllowed: 未確認；brokerInventoryVerified: 未確認；shortPriceRuleVerified: 未確認；未確認可用券數；未確認借券成本；未確認放空價格限制",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": -7.636363636363641,
+      "extensionAtr": 1.260000000000004,
+      "rank": 5
+    }
+  ],
+  "contrarianWatchlist": [
+    {
+      "code": "3059",
+      "market": "上市",
+      "name": "華晶科",
+      "side": "long",
+      "close": 34.35,
+      "score": 85,
+      "reasons": [
+        "站回五日線且均線轉升",
+        "近兩日未再破前段低點",
+        "五日強於大盤",
+        "收紅且量能達門檻",
+        "二十日相對抗跌"
+      ],
+      "strategy": "contrarian-experiment",
+      "atr14": 1.203571428571428,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 34.75,
+      "relative5Pct": 7.667510258303567,
+      "dailyReturnPct": 2.0802377414561812,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "跌深買進實驗觀察",
+      "caution": "僅在大盤普跌時觀察事前固定名單；不可假設跌停能成交。",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": 0.29197080291971655,
+      "extensionAtr": 0.1163204747774545,
+      "rank": 1
+    },
+    {
+      "code": "6743",
+      "market": "上市",
+      "name": "安普新",
+      "side": "long",
+      "close": 34.8,
+      "score": 70,
+      "reasons": [
+        "站回五日線且均線轉升",
+        "近兩日未再破前段低點",
+        "五日強於大盤",
+        "二十日相對抗跌"
+      ],
+      "strategy": "contrarian-experiment",
+      "atr14": 2.3,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 36.45,
+      "relative5Pct": 25.541923156572288,
+      "dailyReturnPct": -1.8335684062059432,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "跌深買進實驗觀察",
+      "caution": "僅在大盤普跌時觀察事前固定名單；不可假設跌停能成交。",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": 18.166383701188437,
+      "extensionAtr": 0.5434782608695653,
+      "rank": 2
+    },
+    {
+      "code": "3704",
+      "market": "上市",
+      "name": "合勤控",
+      "side": "long",
+      "close": 43.2,
+      "score": 70,
+      "reasons": [
+        "站回五日線且均線轉升",
+        "近兩日未再破前段低點",
+        "五日強於大盤",
+        "二十日相對抗跌"
+      ],
+      "strategy": "contrarian-experiment",
+      "atr14": 2.789285714285714,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 46.5,
+      "relative5Pct": 14.042206122050516,
+      "dailyReturnPct": 0,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "跌深買進實驗觀察",
+      "caution": "僅在大盤普跌時觀察事前固定名單；不可假設跌停能成交。",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": 6.666666666666665,
+      "extensionAtr": 0.5556978233034586,
+      "rank": 3
+    },
+    {
+      "code": "2610",
+      "market": "上市",
+      "name": "華航",
+      "side": "long",
+      "close": 21.5,
+      "score": 70,
+      "reasons": [
+        "站回五日線且均線轉升",
+        "近兩日未再破前段低點",
+        "五日強於大盤",
+        "二十日相對抗跌"
+      ],
+      "strategy": "contrarian-experiment",
+      "atr14": 0.8714285714285707,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 21.95,
+      "relative5Pct": 9.030385791081263,
+      "dailyReturnPct": -3.1531531531531543,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "跌深買進實驗觀察",
+      "caution": "僅在大盤普跌時觀察事前固定名單；不可假設跌停能成交。",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": 1.654846335697413,
+      "extensionAtr": 0.367213114754099,
+      "rank": 4
+    },
+    {
+      "code": "2208",
+      "market": "上市",
+      "name": "台船",
+      "side": "long",
+      "close": 15.55,
+      "score": 65,
+      "reasons": [
+        "近兩日未再破前段低點",
+        "五日強於大盤",
+        "收紅且量能達門檻",
+        "二十日相對抗跌"
+      ],
+      "strategy": "contrarian-experiment",
+      "atr14": 0.4464285714285712,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 15.8,
+      "relative5Pct": 7.698120100545136,
+      "dailyReturnPct": 0.6472491909385258,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "跌深買進實驗觀察",
+      "caution": "僅在大盤普跌時觀察事前固定名單；不可假設跌停能成交。",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": 0.3225806451612856,
+      "extensionAtr": 0.11199999999999767,
+      "rank": 5
+    },
+    {
+      "code": "6901",
+      "market": "上市",
+      "name": "鑽石投資",
+      "side": "long",
+      "close": 13.05,
+      "score": 65,
+      "reasons": [
+        "近兩日未再破前段低點",
+        "五日強於大盤",
+        "收紅且量能達門檻",
+        "二十日相對抗跌"
+      ],
+      "strategy": "contrarian-experiment",
+      "atr14": 0.5428571428571427,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 13.2,
+      "relative5Pct": 6.615083181619596,
+      "dailyReturnPct": 0.7722007722007929,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "跌深買進實驗觀察",
+      "caution": "僅在大盤普跌時觀察事前固定名單；不可假設跌停能成交。",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": -0.760456273764254,
+      "extensionAtr": 0.11052631578947462,
+      "rank": 6
+    },
+    {
+      "code": "5521",
+      "market": "上市",
+      "name": "工信",
+      "side": "long",
+      "close": 11.6,
+      "score": 65,
+      "reasons": [
+        "近兩日未再破前段低點",
+        "五日強於大盤",
+        "收紅且量能達門檻",
+        "二十日相對抗跌"
+      ],
+      "strategy": "contrarian-experiment",
+      "atr14": 0.29642857142857143,
+      "stopPct": 3.833128078817734,
+      "targetPct": 5.749692118226601,
+      "triggerPrice": 11.65,
+      "relative5Pct": 6.098943710702997,
+      "dailyReturnPct": 0,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "跌深買進實驗觀察",
+      "caution": "僅在大盤普跌時觀察事前固定名單；不可假設跌停能成交。",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": -1.276595744680853,
+      "extensionAtr": 0.37108433734939567,
+      "rank": 7
+    },
+    {
+      "code": "2855",
+      "market": "上市",
+      "name": "統一證",
+      "side": "long",
+      "close": 47.35,
+      "score": 65,
+      "reasons": [
+        "近兩日未再破前段低點",
+        "五日強於大盤",
+        "收紅且量能達門檻",
+        "二十日相對抗跌"
+      ],
+      "strategy": "contrarian-experiment",
+      "atr14": 1.9392857142857136,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 47.5,
+      "relative5Pct": 5.612053978205422,
+      "dailyReturnPct": 1.067235859124871,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "跌深買進實驗觀察",
+      "caution": "僅在大盤普跌時觀察事前固定名單；不可假設跌停能成交。",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": -1.763485477178428,
+      "extensionAtr": 0.04125230202577816,
+      "rank": 8
+    },
+    {
+      "code": "2886",
+      "market": "上市",
+      "name": "兆豐金",
+      "side": "long",
+      "close": 47,
+      "score": 60,
+      "reasons": [
+        "站回五日線且均線轉升",
+        "近兩日未再破前段低點",
+        "五日強於大盤"
+      ],
+      "strategy": "contrarian-experiment",
+      "atr14": 1.764285714285714,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 47.9,
+      "relative5Pct": 10.672242752087158,
+      "dailyReturnPct": -0.2123142250530785,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "跌深買進實驗觀察",
+      "caution": "僅在大盤普跌時觀察事前固定名單；不可假設跌停能成交。",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": 3.296703296703307,
+      "extensionAtr": 0.24939271255061007,
+      "rank": 9
+    },
+    {
+      "code": "3040",
+      "market": "上市",
+      "name": "遠見",
+      "side": "long",
+      "close": 21.95,
+      "score": 60,
+      "reasons": [
+        "站回五日線且均線轉升",
+        "近兩日未再破前段低點",
+        "五日強於大盤"
+      ],
+      "strategy": "contrarian-experiment",
+      "atr14": 1.125,
+      "stopPct": 4,
+      "targetPct": 6,
+      "triggerPrice": 22.8,
+      "relative5Pct": 10.427182647872101,
+      "dailyReturnPct": -0.6787330316742168,
+      "executionEligible": false,
+      "verification": null,
+      "shortTradable": false,
+      "action": "跌深買進實驗觀察",
+      "caution": "僅在大盤普跌時觀察事前固定名單；不可假設跌停能成交。",
+      "predictedChangePct": null,
+      "selectionRevision": "rebound-confirmation-20261201",
+      "return5Pct": 3.0516431924882514,
+      "extensionAtr": 0.1955555555555577,
+      "rank": 10
+    }
+  ],
+  "rejected": [
+    {
+      "code": "4746",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3024",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2530",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6550",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "5531",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2102",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1201",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3716",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3712",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1611",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2538",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1305",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2816",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1437",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6272",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1568",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3346",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3591",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "3652",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1617",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8476",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3051",
+      "reason": "交易限制"
+    },
+    {
+      "code": "6189",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6235",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2022",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3257",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6909",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2611",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1789",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6573",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1307",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1522",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2323",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "2025",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1460",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2630",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1455",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1526",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1618",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1517",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1808",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "6405",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8104",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1721",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3021",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1310",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2483",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2497",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1529",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2536",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4306",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "7780",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1219",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2362",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2461",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2613",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3041",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1515",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4934",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2442",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4564",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2390",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1466",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3011",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1467",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6477",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1218",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6243",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6142",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "3694",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "5471",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6695",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2485",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3437",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3229",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2405",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6165",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1447",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2032",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2417",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2444",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2537",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1712",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3003",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2434",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4155",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "1103",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1108",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1109",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1110",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1213",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "1217",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1220",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1225",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1233",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1234",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1235",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1236",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1316",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1321",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1323",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1324",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1325",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1338",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1339",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1410",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1413",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "1414",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1417",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1423",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "1432",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1436",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1438",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1439",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "1441",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "1442",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1443",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "1445",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1446",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1449",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1451",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1452",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1456",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1457",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1459",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1463",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1464",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1465",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1468",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1470",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "1471",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1473",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1474",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1475",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1506",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1512",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1516",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "1521",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1524",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1527",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1530",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1531",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1532",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1533",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1535",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1539",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1540",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1541",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "1583",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "1587",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1598",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1603",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1604",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1614",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1615",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1616",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1626",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1702",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1713",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1725",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "1731",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1732",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1733",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1734",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1735",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1737",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1752",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1760",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1762",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1776",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1783",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1805",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1806",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1817",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1903",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1906",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2007",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2008",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2012",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2013",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2017",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2020",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2024",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "2028",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2029",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2038",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2062",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2107",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2108",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2109",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2115",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2227",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2237",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2239",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2243",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2250",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2258",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2321",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "2380",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2387",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2414",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2415",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2424",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "2429",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2430",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2431",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "2432",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2433",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2438",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2440",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2450",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2460",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2462",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2477",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2482",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2488",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2505",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2506",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2509",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2511",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2514",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2524",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2528",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2534",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2545",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2608",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2616",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2642",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2701",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2702",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2704",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2705",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2706",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2712",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "2722",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2739",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2748",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2849",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2852",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2901",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2904",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2906",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2908",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2910",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "2923",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2929",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2939",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "2945",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3002",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3015",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3018",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "3027",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3038",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3043",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3050",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3052",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3057",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3058",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3092",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3150",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3164",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3168",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "3266",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3296",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3308",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3321",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3419",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3432",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "3447",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3494",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3501",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3530",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3557",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3588",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3593",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "3607",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3622",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3669",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3686",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4106",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4108",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4119",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4133",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4148",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4164",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4178",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4190",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "4195",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4414",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4426",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4440",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4545",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4552",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4555",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4560",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4581",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "4582",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4807",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4930",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4935",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4942",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4952",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "5215",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "5225",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "5244",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "5484",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "5515",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "5519",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "5525",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "5533",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "5538",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "5706",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "5906",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "6115",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6128",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6136",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6164",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6184",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6201",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6216",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6281",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6283",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6431",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "6504",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6541",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6552",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6558",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6582",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6591",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6598",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6606",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6641",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "6645",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6657",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6666",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6671",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "6674",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6698",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6722",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6754",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6771",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6790",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6796",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6807",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "6835",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6838",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6887",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6908",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6916",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6928",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6931",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6936",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6952",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "6958",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6969",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "7705",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "7760",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "7791",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "7803",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "7821",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "7835",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "7855",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "7867",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "8011",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8045",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8072",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8101",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8201",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8222",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8249",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8367",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "8404",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8411",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8442",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8443",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "8463",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8466",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8481",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "8482",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "8488",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "8908",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "8940",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1538",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "1563",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1786",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2364",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2420",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3046",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "3338",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4438",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4557",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "4588",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "5607",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6742",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6776",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6792",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "7732",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "7812",
+      "reason": "Missing trading sessions"
+    },
+    {
+      "code": "8162",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "8438",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "1730",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2496",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6224",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2832",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "2612",
+      "reason": "價格、量能或急漲跌門檻"
+    },
+    {
+      "code": "6854",
+      "reason": "價格、量能或急漲跌門檻"
+    }
+  ],
   "sourceFiles": [
     "data/shared/ohlcv-history.json"
   ],
   "executionMode": "research-only",
-  "universeSize": 661,
+  "universeSize": 663,
   "selectionRevision": "rebound-confirmation-20261201",
   "revisionPreview": false,
   "selectionEffectiveDate": "2026-12-01",
   "ruleExclusions": {
-    "long": {},
-    "short": {}
+    "long": {
+      "大盤尚未確認反彈": 217
+    },
+    "short": {
+      "跌深或乖離過大，暫不追空": 65
+    }
   },
-  "reportId": "79cb6e282cd0a1e23bf88aef303e56ef27a32cded89f68263f213b5152ed4f38"
+  "regime": "bear",
+  "dataHealth": {
+    "universe": 623,
+    "rejected": 406,
+    "historyFetchErrors": 0,
+    "indexDate": "2026-12-15"
+  },
+  "reportId": "a252990055466b115e9d2f5cf27704bcc1044e4eab6e5209f5d0fadaa45d203a"
 }
