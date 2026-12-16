@@ -1,6 +1,6 @@
 {
   "version": "trading-desk-v1",
-  "generatedAt": "2026-12-16T09:49:30.715Z",
+  "generatedAt": "2026-12-16T10:05:51.558Z",
   "tradeDate": "2026-12-16",
   "dataDate": "2026-12-15",
   "reportId": "a252990055466b115e9d2f5cf27704bcc1044e4eab6e5209f5d0fadaa45d203a",
@@ -999,7 +999,7 @@
       "category": "新版模擬績效",
       "bytes": 2752,
       "dataDate": null,
-      "updatedAt": "2026-12-16T09:49:30.676Z"
+      "updatedAt": "2026-12-16T10:05:51.517Z"
     },
     {
       "path": "data/shared/strategy-weekly-history.json",
