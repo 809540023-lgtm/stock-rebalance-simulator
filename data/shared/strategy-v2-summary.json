@@ -3,8 +3,8 @@
   "selectionRevision": "rebound-confirmation-20261201",
   "excludedRevisionDays": 13,
   "effectiveDate": "2026-11-12",
-  "generatedAt": "2026-12-17T03:03:05.337Z",
-  "completeDays": 6,
+  "generatedAt": "2026-12-17T06:56:55.896Z",
+  "completeDays": 7,
   "incompleteDays": 1,
   "books": {
     "atr": {
@@ -17,7 +17,7 @@
       "lossDays": 0,
       "flatDays": 0,
       "winRate": null,
-      "noTradeDays": 6,
+      "noTradeDays": 7,
       "perDay": [
         {
           "marketDate": "2026-12-04",
@@ -51,6 +51,12 @@
         },
         {
           "marketDate": "2026-12-16",
+          "netPnl": 0,
+          "closedCount": 0,
+          "equity": 300000
+        },
+        {
+          "marketDate": "2026-12-17",
           "netPnl": 0,
           "closedCount": 0,
           "equity": 300000
@@ -68,7 +74,7 @@
       "lossDays": 0,
       "flatDays": 0,
       "winRate": null,
-      "noTradeDays": 6,
+      "noTradeDays": 7,
       "perDay": [
         {
           "marketDate": "2026-12-04",
@@ -102,6 +108,12 @@
         },
         {
           "marketDate": "2026-12-16",
+          "netPnl": 0,
+          "closedCount": 0,
+          "equity": 300000
+        },
+        {
+          "marketDate": "2026-12-17",
           "netPnl": 0,
           "closedCount": 0,
           "equity": 300000
