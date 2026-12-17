@@ -1,6 +1,6 @@
 {
   "version": "trading-desk-v1",
-  "generatedAt": "2026-12-16T19:01:17.028Z",
+  "generatedAt": "2026-12-17T02:21:16.587Z",
   "tradeDate": "2026-12-17",
   "dataDate": "2026-12-16",
   "reportId": "4987e2c818e369da8f9ae5ab708ca74606ad1aa0102fe417ceefbac7a00f651a",
@@ -695,9 +695,9 @@
     {
       "path": "data/shared/bearish-latest.json",
       "category": "舊版研究與模擬",
-      "bytes": 24668,
+      "bytes": 24663,
       "dataDate": "2026-12-16",
-      "updatedAt": "2026-12-16T04:02:09.591Z"
+      "updatedAt": "2026-12-16T19:09:25.610Z"
     },
     {
       "path": "data/shared/bullish-history.json",
@@ -709,9 +709,9 @@
     {
       "path": "data/shared/bullish-latest.json",
       "category": "舊版研究與模擬",
-      "bytes": 7739,
+      "bytes": 14263,
       "dataDate": "2026-12-16",
-      "updatedAt": "2026-12-16T04:02:09.591Z"
+      "updatedAt": "2026-12-16T19:09:25.610Z"
     },
     {
       "path": "data/shared/evaluation-summary.json",
@@ -765,7 +765,7 @@
     {
       "path": "data/shared/strategy-v2-health.json",
       "category": "設定與作業狀態",
-      "bytes": 406,
+      "bytes": 401,
       "dataDate": "2026-12-16",
       "updatedAt": null
     },
@@ -1138,7 +1138,7 @@
       "category": "新版模擬績效",
       "bytes": 3026,
       "dataDate": null,
-      "updatedAt": "2026-12-16T19:01:16.979Z"
+      "updatedAt": "2026-12-17T02:21:16.517Z"
     },
     {
       "path": "data/shared/strategy-weekly-history.json",
@@ -1171,9 +1171,9 @@
     {
       "path": "market-risk-scanner/data/market-risk.json",
       "category": "設定與作業狀態",
-      "bytes": 1929430,
+      "bytes": 1929056,
       "dataDate": "2026-12-16",
-      "updatedAt": "2026-12-16T04:02:09.591Z"
+      "updatedAt": "2026-12-16T19:09:25.610Z"
     }
   ],
   "warnings": []
