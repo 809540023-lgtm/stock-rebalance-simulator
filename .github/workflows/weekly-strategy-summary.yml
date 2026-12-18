@@ -1,9 +1,7 @@
 name: Weekly strategy summary
 
 on:
-  schedule:
-    # 01:00 UTC = 09:00 Asia/Taipei, Mondays (after the prior week's data).
-    - cron: "0 1 * * 1"
+  # Automatic runs paused at owner's request; manual runs remain available.
   workflow_dispatch:
 
 permissions:
