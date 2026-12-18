@@ -1,13 +1,7 @@
 name: Pre-open Taiwan stock research report
 
 on:
-  schedule:
-    # Prepare after close at 16:17 and 20:17 Taipei. Wide margin for cron delays.
-    - cron: "17 8,12 * * 1-5"
-    # Morning fallback 06:10; target publication 07:00 Taipei, Monday-Friday.
-    # UTC Sunday-Thursday is the preceding calendar day.
-    - cron: "10 22 * * 0-4"
-    - cron: "0 23 * * 0-4"
+  # Automatic runs paused at owner's request; manual runs remain available.
   workflow_dispatch:
     inputs:
       mode:
