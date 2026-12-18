@@ -1,68 +1,77 @@
 {
-  "fetchedAt": "2026-12-17T06:59:09.792Z",
-  "marketDate": "2026-12-17",
+  "fetchedAt": "2026-12-18T06:22:31.747Z",
+  "marketDate": "2026-12-18",
   "prices": {},
   "quotes": {
-    "2034|上市": {
-      "code": "2034",
-      "market": "上市",
-      "price": 19.35,
-      "marketDate": "2026-12-17",
-      "observedAt": "2026-12-17T13:30:00+08:00",
-      "fresh": false,
-      "source": "TWSE MIS"
-    },
-    "2014|上市": {
-      "code": "2014",
-      "market": "上市",
-      "price": 12.65,
-      "marketDate": "2026-12-17",
-      "observedAt": "2026-12-17T13:30:00+08:00",
-      "fresh": false,
-      "source": "TWSE MIS"
-    },
     "2880|上市": {
       "code": "2880",
       "market": "上市",
-      "price": 38.3,
-      "marketDate": "2026-12-17",
-      "observedAt": "2026-12-17T13:30:00+08:00",
+      "price": 37,
+      "marketDate": "2026-12-18",
+      "observedAt": "2026-12-18T13:30:00+08:00",
       "fresh": false,
       "source": "TWSE MIS"
     },
-    "6177|上市": {
-      "code": "6177",
+    "5880|上市": {
+      "code": "5880",
       "market": "上市",
-      "price": 40.25,
-      "marketDate": "2026-12-17",
-      "observedAt": "2026-12-17T13:30:00+08:00",
+      "price": 24.9,
+      "marketDate": "2026-12-18",
+      "observedAt": "2026-12-18T13:30:00+08:00",
       "fresh": false,
       "source": "TWSE MIS"
     },
-    "2915|上市": {
-      "code": "2915",
+    "2903|上市": {
+      "code": "2903",
       "market": "上市",
-      "price": 47.7,
-      "marketDate": "2026-12-17",
-      "observedAt": "2026-12-17T13:30:00+08:00",
+      "price": 19.3,
+      "marketDate": "2026-12-18",
+      "observedAt": "2026-12-18T13:30:00+08:00",
       "fresh": false,
       "source": "TWSE MIS"
     },
-    "2838|上市": {
-      "code": "2838",
+    "2845|上市": {
+      "code": "2845",
       "market": "上市",
-      "price": 17.3,
-      "marketDate": "2026-12-17",
-      "observedAt": "2026-12-17T13:30:00+08:00",
+      "price": 11.45,
+      "marketDate": "2026-12-18",
+      "observedAt": "2026-12-18T13:30:00+08:00",
       "fresh": false,
       "source": "TWSE MIS"
     },
-    "1440|上市": {
-      "code": "1440",
+    "1308|上市": {
+      "code": "1308",
       "market": "上市",
-      "price": 10.5,
-      "marketDate": "2026-12-17",
-      "observedAt": "2026-12-17T13:30:00+08:00",
+      "price": 10.75,
+      "marketDate": "2026-12-18",
+      "observedAt": "2026-12-18T13:30:00+08:00",
+      "fresh": false,
+      "source": "TWSE MIS"
+    },
+    "2201|上市": {
+      "code": "2201",
+      "market": "上市",
+      "price": 23,
+      "marketDate": "2026-12-18",
+      "observedAt": "2026-12-18T13:30:00+08:00",
+      "fresh": false,
+      "source": "TWSE MIS"
+    },
+    "6116|上市": {
+      "code": "6116",
+      "market": "上市",
+      "price": 11,
+      "marketDate": "2026-12-18",
+      "observedAt": "2026-12-18T13:30:00+08:00",
+      "fresh": false,
+      "source": "TWSE MIS"
+    },
+    "2101|上市": {
+      "code": "2101",
+      "market": "上市",
+      "price": 25.1,
+      "marketDate": "2026-12-18",
+      "observedAt": "2026-12-18T13:30:00+08:00",
       "fresh": false,
       "source": "TWSE MIS"
     }
@@ -70,14 +79,15 @@
   "warnings": [
     "沒有 90 秒內的當日成交報價；不以昨日收盤冒充即時價。"
   ],
-  "reportId": "4987e2c818e369da8f9ae5ab708ca74606ad1aa0102fe417ceefbac7a00f651a",
+  "reportId": "cd4ed38f77925c92df02f79c72dec6a06f2e11b6511ae1589d5bc1a16b425b8b",
   "trackedChannels": [
-    "tse_2034.tw",
-    "tse_2014.tw",
     "tse_2880.tw",
-    "tse_6177.tw",
-    "tse_2915.tw",
-    "tse_2838.tw",
-    "tse_1440.tw"
+    "tse_5880.tw",
+    "tse_2903.tw",
+    "tse_2845.tw",
+    "tse_1308.tw",
+    "tse_2201.tw",
+    "tse_6116.tw",
+    "tse_2101.tw"
   ]
 }
