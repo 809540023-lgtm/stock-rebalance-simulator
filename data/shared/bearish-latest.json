@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-18T15:25:00.293Z",
-  "dataDate": "2026-12-18",
+  "generatedAt": "2026-12-21T18:13:41.814Z",
+  "dataDate": "2026-12-21",
   "stale": false,
   "staleWarning": null,
-  "count": 50,
+  "count": 36,
   "candidates": [
     {
       "market": "上市",
       "code": "3040",
       "name": "遠見",
-      "endPrice": 15.75,
+      "endPrice": 15.7,
       "score": 100,
       "reasons": [
         "跌破短均線",
@@ -18,18 +18,19 @@
         "反彈失敗",
         "下跌量能放大",
         "流動性充足",
-        "跌破 15.59 觸發",
+        "跌破 15.54 觸發",
+        "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 18.47,
-      "predictedChangePct": 17.27
+      "predictedPrice": 16.62,
+      "predictedChangePct": 5.86
     },
     {
       "market": "上市",
       "code": "2880",
       "name": "華南金",
-      "endPrice": 37,
+      "endPrice": 36,
       "score": 100,
       "reasons": [
         "跌破短均線",
@@ -38,38 +39,19 @@
         "反彈失敗",
         "下跌量能放大",
         "流動性充足",
-        "跌破 36.63 觸發",
+        "跌破 35.64 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 37.72,
-      "predictedChangePct": 1.95
-    },
-    {
-      "market": "上市",
-      "code": "6141",
-      "name": "柏承",
-      "endPrice": 26.75,
-      "score": 100,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "反彈失敗",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 26.48 觸發"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 27.69,
-      "predictedChangePct": 3.51
+      "predictedPrice": 36.08,
+      "predictedChangePct": 0.22
     },
     {
       "market": "上市",
       "code": "2886",
       "name": "兆豐金",
-      "endPrice": 44.75,
+      "endPrice": 44.35,
       "score": 100,
       "reasons": [
         "跌破短均線",
@@ -78,19 +60,19 @@
         "反彈失敗",
         "下跌量能放大",
         "流動性充足",
-        "跌破 44.30 觸發",
+        "跌破 43.91 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 46.24,
-      "predictedChangePct": 3.33
+      "predictedPrice": 45.51,
+      "predictedChangePct": 2.62
     },
     {
       "market": "上市",
       "code": "2890",
       "name": "永豐金",
-      "endPrice": 34.5,
+      "endPrice": 34.05,
       "score": 100,
       "reasons": [
         "跌破短均線",
@@ -99,19 +81,19 @@
         "反彈失敗",
         "下跌量能放大",
         "流動性充足",
-        "跌破 34.16 觸發",
+        "跌破 33.71 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 34.25,
-      "predictedChangePct": -0.72
+      "predictedPrice": 34.1,
+      "predictedChangePct": 0.15
     },
     {
       "market": "上市",
       "code": "5907",
       "name": "大洋-KY",
-      "endPrice": 3.25,
+      "endPrice": 3.4,
       "score": 100,
       "reasons": [
         "跌破短均線",
@@ -120,82 +102,18 @@
         "反彈失敗",
         "下跌量能放大",
         "流動性充足",
-        "跌破 3.22 觸發",
-        "RSI 轉弱",
+        "跌破 3.37 觸發",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 3.37,
-      "predictedChangePct": 3.69
-    },
-    {
-      "market": "上市",
-      "code": "2801",
-      "name": "彰銀",
-      "endPrice": 23.7,
-      "score": 100,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "反彈失敗",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 23.46 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 23.4,
-      "predictedChangePct": -1.27
-    },
-    {
-      "market": "上市",
-      "code": "8070",
-      "name": "長華*",
-      "endPrice": 40.4,
-      "score": 100,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "反彈失敗",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 40.00 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 40.27,
-      "predictedChangePct": -0.32
-    },
-    {
-      "market": "上市",
-      "code": "2605",
-      "name": "新興",
-      "endPrice": 29.8,
-      "score": 100,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "反彈失敗",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 29.50 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 29.61,
-      "predictedChangePct": -0.64
+      "predictedPrice": 3.32,
+      "predictedChangePct": -2.35
     },
     {
       "market": "上市",
       "code": "1444",
       "name": "力麗",
-      "endPrice": 5.98,
+      "endPrice": 6,
       "score": 100,
       "reasons": [
         "跌破短均線",
@@ -204,60 +122,17 @@
         "反彈失敗",
         "下跌量能放大",
         "流動性充足",
-        "跌破 5.92 觸發",
-        "RSI 轉弱",
+        "跌破 5.94 觸發",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 5.98,
-      "predictedChangePct": 0
+      "predictedPrice": 5.96,
+      "predictedChangePct": -0.67
     },
     {
       "market": "上市",
-      "code": "9904",
-      "name": "寶成",
-      "endPrice": 24.05,
-      "score": 100,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "反彈失敗",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 23.81 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 23.91,
-      "predictedChangePct": -0.58
-    },
-    {
-      "market": "上市",
-      "code": "2897",
-      "name": "王道銀行",
-      "endPrice": 9.57,
-      "score": 100,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "反彈失敗",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 9.47 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 9.39,
-      "predictedChangePct": -1.88
-    },
-    {
-      "market": "上市",
-      "code": "2845",
-      "name": "遠東銀",
+      "code": "5521",
+      "name": "工信",
       "endPrice": 11.45,
       "score": 100,
       "reasons": [
@@ -268,101 +143,37 @@
         "下跌量能放大",
         "流動性充足",
         "跌破 11.34 觸發",
-        "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 11.33,
-      "predictedChangePct": -1.05
-    },
-    {
-      "market": "上市",
-      "code": "2105",
-      "name": "正新",
-      "endPrice": 28.2,
-      "score": 100,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "反彈失敗",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 27.92 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 28.36,
-      "predictedChangePct": 0.57
-    },
-    {
-      "market": "上市",
-      "code": "1217",
-      "name": "愛之味",
-      "endPrice": 8.83,
-      "score": 100,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "反彈失敗",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 8.74 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 8.93,
-      "predictedChangePct": 1.13
-    },
-    {
-      "market": "上市",
-      "code": "1464",
-      "name": "得力",
-      "endPrice": 9.48,
-      "score": 100,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "反彈失敗",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 9.39 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 9.46,
-      "predictedChangePct": -0.21
+      "predictedPrice": 11.73,
+      "predictedChangePct": 2.45
     },
     {
       "market": "上市",
       "code": "4989",
       "name": "榮科",
-      "endPrice": 37.75,
+      "endPrice": 37.95,
       "score": 95,
       "reasons": [
         "跌破短均線",
         "低點下移",
         "近期走弱",
-        "下跌量能放大",
+        "反彈失敗",
         "流動性充足",
-        "跌破 37.37 觸發",
+        "跌破 37.57 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 36.42,
-      "predictedChangePct": -3.52
+      "predictedPrice": 35.86,
+      "predictedChangePct": -5.51
     },
     {
       "market": "上市",
-      "code": "2425",
-      "name": "承啟",
-      "endPrice": 20.1,
+      "code": "4564",
+      "name": "元翎",
+      "endPrice": 10.15,
       "score": 95,
       "reasons": [
         "跌破短均線",
@@ -370,53 +181,13 @@
         "近期走弱",
         "下跌量能放大",
         "流動性充足",
-        "跌破 19.90 觸發",
+        "跌破 10.05 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 19.16,
-      "predictedChangePct": -4.68
-    },
-    {
-      "market": "上市",
-      "code": "6873",
-      "name": "泓德能源",
-      "endPrice": 37,
-      "score": 95,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 36.63 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 36.46,
-      "predictedChangePct": -1.46
-    },
-    {
-      "market": "上市",
-      "code": "2329",
-      "name": "華泰",
-      "endPrice": 27.8,
-      "score": 95,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 27.52 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 26.72,
-      "predictedChangePct": -3.88
+      "predictedPrice": 9.95,
+      "predictedChangePct": -1.97
     },
     {
       "market": "上市",
@@ -435,14 +206,14 @@
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 13.67,
-      "predictedChangePct": -5.72
+      "predictedPrice": 13.71,
+      "predictedChangePct": -5.45
     },
     {
       "market": "上市",
-      "code": "2491",
-      "name": "吉祥全",
-      "endPrice": 24.65,
+      "code": "2801",
+      "name": "彰銀",
+      "endPrice": 23.55,
       "score": 95,
       "reasons": [
         "跌破短均線",
@@ -450,19 +221,19 @@
         "近期走弱",
         "下跌量能放大",
         "流動性充足",
-        "跌破 24.40 觸發",
+        "跌破 23.31 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 23.8,
-      "predictedChangePct": -3.45
+      "predictedPrice": 23.14,
+      "predictedChangePct": -1.74
     },
     {
       "market": "上市",
-      "code": "1308",
-      "name": "亞聚",
-      "endPrice": 10.75,
+      "code": "8070",
+      "name": "長華*",
+      "endPrice": 40.5,
       "score": 95,
       "reasons": [
         "跌破短均線",
@@ -470,119 +241,19 @@
         "近期走弱",
         "下跌量能放大",
         "流動性充足",
-        "跌破 10.64 觸發",
+        "跌破 40.09 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 10.72,
-      "predictedChangePct": -0.28
+      "predictedPrice": 39.07,
+      "predictedChangePct": -3.53
     },
     {
       "market": "上市",
-      "code": "2034",
-      "name": "允強",
-      "endPrice": 19.3,
-      "score": 95,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 19.11 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 18.57,
-      "predictedChangePct": -3.78
-    },
-    {
-      "market": "上市",
-      "code": "1305",
-      "name": "華夏",
-      "endPrice": 9.29,
-      "score": 95,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 9.20 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 9.13,
-      "predictedChangePct": -1.72
-    },
-    {
-      "market": "上市",
-      "code": "2892",
-      "name": "第一金",
-      "endPrice": 34.3,
-      "score": 95,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "反彈失敗",
-        "流動性充足",
-        "跌破 33.96 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 33.86,
-      "predictedChangePct": -1.28
-    },
-    {
-      "market": "上市",
-      "code": "1313",
-      "name": "聯成",
-      "endPrice": 10,
-      "score": 95,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 9.90 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 9.91,
-      "predictedChangePct": -0.9
-    },
-    {
-      "market": "上市",
-      "code": "2485",
-      "name": "兆赫",
-      "endPrice": 30.95,
-      "score": 95,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 30.64 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 29.15,
-      "predictedChangePct": -5.82
-    },
-    {
-      "market": "上市",
-      "code": "2851",
-      "name": "中再保",
-      "endPrice": 42.15,
+      "code": "2633",
+      "name": "台灣高鐵",
+      "endPrice": 25.05,
       "score": 95,
       "reasons": [
         "跌破短均線",
@@ -590,178 +261,57 @@
         "反彈失敗",
         "下跌量能放大",
         "流動性充足",
-        "跌破 41.73 觸發",
+        "跌破 24.80 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 43.22,
-      "predictedChangePct": 2.54
-    },
-    {
-      "market": "上市",
-      "code": "2201",
-      "name": "裕隆",
-      "endPrice": 23,
-      "score": 95,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 22.77 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 22.51,
-      "predictedChangePct": -2.13
-    },
-    {
-      "market": "上市",
-      "code": "1434",
-      "name": "福懋",
-      "endPrice": 15.1,
-      "score": 95,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 14.95 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 14.9,
-      "predictedChangePct": -1.32
+      "predictedPrice": 25.26,
+      "predictedChangePct": 0.84
     },
     {
       "market": "上市",
       "code": "2516",
       "name": "新建",
-      "endPrice": 15.25,
-      "score": 95,
+      "endPrice": 15.2,
+      "score": 90,
       "reasons": [
         "跌破短均線",
         "低點下移",
         "近期走弱",
         "下跌量能放大",
         "流動性充足",
-        "跌破 15.10 觸發",
-        "RSI 轉弱",
+        "跌破 15.05 觸發",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 15.08,
-      "predictedChangePct": -1.11
+      "predictedPrice": 14.87,
+      "predictedChangePct": -2.17
     },
     {
       "market": "上市",
-      "code": "8105",
-      "name": "凌巨",
-      "endPrice": 11.05,
-      "score": 95,
+      "code": "2105",
+      "name": "正新",
+      "endPrice": 28.1,
+      "score": 90,
       "reasons": [
         "跌破短均線",
         "低點下移",
         "近期走弱",
-        "反彈失敗",
+        "下跌量能放大",
         "流動性充足",
-        "跌破 10.94 觸發",
-        "RSI 轉弱",
+        "跌破 27.82 觸發",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 11.03,
+      "predictedPrice": 28.05,
       "predictedChangePct": -0.18
     },
     {
       "market": "上市",
-      "code": "1201",
-      "name": "味全",
-      "endPrice": 10.5,
-      "score": 95,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 10.39 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 10.33,
-      "predictedChangePct": -1.62
-    },
-    {
-      "market": "上市",
-      "code": "2204",
-      "name": "中華",
-      "endPrice": 46.65,
-      "score": 95,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 46.18 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 45.99,
-      "predictedChangePct": -1.41
-    },
-    {
-      "market": "上市",
-      "code": "2836",
-      "name": "高雄銀",
-      "endPrice": 11,
-      "score": 95,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 10.89 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 10.94,
-      "predictedChangePct": -0.55
-    },
-    {
-      "market": "上市",
-      "code": "2104",
-      "name": "國際中橡",
-      "endPrice": 7.98,
-      "score": 90,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 7.90 觸發",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 7.82,
-      "predictedChangePct": -2.01
-    },
-    {
-      "market": "上市",
-      "code": "2023",
-      "name": "燁輝",
-      "endPrice": 13.75,
+      "code": "2851",
+      "name": "中再保",
+      "endPrice": 42.3,
       "score": 90,
       "reasons": [
         "跌破短均線",
@@ -769,94 +319,57 @@
         "反彈失敗",
         "下跌量能放大",
         "流動性充足",
-        "跌破 13.61 觸發",
-        "RSI 轉弱"
+        "跌破 41.88 觸發",
+        "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 13.81,
-      "predictedChangePct": 0.44
+      "predictedPrice": 42.71,
+      "predictedChangePct": 0.97
     },
     {
       "market": "上市",
-      "code": "4564",
-      "name": "元翎",
-      "endPrice": 10.6,
+      "code": "4927",
+      "name": "泰鼎-KY",
+      "endPrice": 33.35,
       "score": 80,
       "reasons": [
         "跌破短均線",
         "低點下移",
         "近期走弱",
         "流動性充足",
-        "跌破 10.49 觸發",
+        "跌破 33.02 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 10.23,
-      "predictedChangePct": -3.49
+      "predictedPrice": 29.77,
+      "predictedChangePct": -10.73
     },
     {
       "market": "上市",
-      "code": "6152",
-      "name": "百一",
-      "endPrice": 16.45,
-      "score": 80,
-      "reasons": [
-        "跌破短均線",
-        "低點下移",
-        "近期走弱",
-        "流動性充足",
-        "跌破 16.29 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 16.01,
-      "predictedChangePct": -2.67
-    },
-    {
-      "market": "上市",
-      "code": "2101",
-      "name": "南港",
+      "code": "5880",
+      "name": "合庫金",
       "endPrice": 25.1,
-      "score": 80,
+      "score": 75,
       "reasons": [
-        "跌破短均線",
+        "未跌破短均線",
         "低點下移",
         "近期走弱",
+        "下跌量能放大",
         "流動性充足",
         "跌破 24.85 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 24.74,
-      "predictedChangePct": -1.43
+      "predictedPrice": 24.41,
+      "predictedChangePct": -2.75
     },
     {
       "market": "上市",
-      "code": "2646",
-      "name": "星宇航空",
-      "endPrice": 17.5,
-      "score": 80,
-      "reasons": [
-        "跌破短均線",
-        "反彈失敗",
-        "下跌量能放大",
-        "流動性充足",
-        "跌破 17.32 觸發",
-        "RSI 轉弱",
-        "跌破布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 17.5,
-      "predictedChangePct": 0
-    },
-    {
-      "market": "上市",
-      "code": "3535",
-      "name": "晶彩科",
-      "endPrice": 47.55,
+      "code": "2034",
+      "name": "允強",
+      "endPrice": 19.75,
       "score": 75,
       "reasons": [
         "未跌破短均線",
@@ -864,19 +377,19 @@
         "近期走弱",
         "下跌量能放大",
         "流動性充足",
-        "跌破 47.07 觸發",
+        "跌破 19.55 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 43.72,
-      "predictedChangePct": -8.05
+      "predictedPrice": 18.72,
+      "predictedChangePct": -5.22
     },
     {
       "market": "上市",
-      "code": "1714",
-      "name": "和桐",
-      "endPrice": 12.2,
+      "code": "1308",
+      "name": "亞聚",
+      "endPrice": 10.95,
       "score": 75,
       "reasons": [
         "未跌破短均線",
@@ -884,133 +397,316 @@
         "近期走弱",
         "下跌量能放大",
         "流動性充足",
-        "跌破 12.08 觸發",
+        "跌破 10.84 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 11.85,
-      "predictedChangePct": -2.87
+      "predictedPrice": 10.59,
+      "predictedChangePct": -3.29
     },
     {
       "market": "上市",
-      "code": "2883",
-      "name": "凱基金",
-      "endPrice": 28.05,
-      "score": 75,
+      "code": "1217",
+      "name": "愛之味",
+      "endPrice": 9,
+      "score": 70,
       "reasons": [
         "未跌破短均線",
         "低點下移",
         "近期走弱",
         "下跌量能放大",
         "流動性充足",
-        "跌破 27.77 觸發",
+        "跌破 8.91 觸發",
+        "跌破布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 8.92,
+      "predictedChangePct": -0.89
+    },
+    {
+      "market": "上市",
+      "code": "6141",
+      "name": "柏承",
+      "endPrice": 30.4,
+      "score": 65,
+      "reasons": [
+        "未跌破短均線",
+        "低點下移",
+        "近期走弱",
+        "下跌量能放大",
+        "流動性充足",
+        "跌破 30.10 觸發"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 27.89,
+      "predictedChangePct": -8.26
+    },
+    {
+      "market": "上市",
+      "code": "6994",
+      "name": "富威電力",
+      "endPrice": 13.35,
+      "score": 60,
+      "reasons": [
+        "未跌破短均線",
+        "低點下移",
+        "近期走弱",
+        "流動性充足",
+        "跌破 13.22 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 26.84,
-      "predictedChangePct": -4.31
+      "predictedPrice": 12.33,
+      "predictedChangePct": -7.64
+    },
+    {
+      "market": "上市",
+      "code": "6873",
+      "name": "泓德能源",
+      "endPrice": 37.8,
+      "score": 60,
+      "reasons": [
+        "未跌破短均線",
+        "低點下移",
+        "近期走弱",
+        "流動性充足",
+        "跌破 37.42 觸發",
+        "RSI 轉弱",
+        "跌破布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 36.3,
+      "predictedChangePct": -3.97
+    },
+    {
+      "market": "上市",
+      "code": "2104",
+      "name": "國際中橡",
+      "endPrice": 8.07,
+      "score": 60,
+      "reasons": [
+        "未跌破短均線",
+        "低點下移",
+        "近期走弱",
+        "流動性充足",
+        "跌破 7.99 觸發",
+        "RSI 轉弱",
+        "跌破布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 7.76,
+      "predictedChangePct": -3.84
+    },
+    {
+      "market": "上市",
+      "code": "2892",
+      "name": "第一金",
+      "endPrice": 34.5,
+      "score": 60,
+      "reasons": [
+        "未跌破短均線",
+        "低點下移",
+        "近期走弱",
+        "流動性充足",
+        "跌破 34.16 觸發",
+        "RSI 轉弱",
+        "跌破布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 33.88,
+      "predictedChangePct": -1.8
     },
     {
       "market": "上市",
       "code": "4532",
       "name": "瑞智",
-      "endPrice": 19.5,
-      "score": 75,
+      "endPrice": 19.7,
+      "score": 60,
       "reasons": [
         "未跌破短均線",
         "低點下移",
-        "近期走弱",
         "下跌量能放大",
         "流動性充足",
-        "跌破 19.30 觸發",
+        "跌破 19.50 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 19.27,
-      "predictedChangePct": -1.18
+      "predictedPrice": 19.26,
+      "predictedChangePct": -2.23
     },
     {
       "market": "上市",
-      "code": "2103",
-      "name": "台橡",
-      "endPrice": 19.5,
-      "score": 75,
+      "code": "2884",
+      "name": "玉山金",
+      "endPrice": 38.2,
+      "score": 60,
       "reasons": [
         "未跌破短均線",
         "低點下移",
         "近期走弱",
-        "下跌量能放大",
         "流動性充足",
-        "跌破 19.30 觸發",
+        "跌破 37.82 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 19.19,
-      "predictedChangePct": -1.59
+      "predictedPrice": 37.56,
+      "predictedChangePct": -1.68
     },
     {
       "market": "上市",
-      "code": "2014",
-      "name": "中鴻",
-      "endPrice": 12.9,
-      "score": 75,
+      "code": "4306",
+      "name": "炎洲",
+      "endPrice": 11.75,
+      "score": 60,
       "reasons": [
         "未跌破短均線",
         "低點下移",
-        "近期走弱",
         "下跌量能放大",
         "流動性充足",
-        "跌破 12.77 觸發",
+        "跌破 11.63 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 12.49,
-      "predictedChangePct": -3.18
+      "predictedPrice": 11.48,
+      "predictedChangePct": -2.3
     },
     {
       "market": "上市",
-      "code": "9934",
-      "name": "成霖",
-      "endPrice": 8.3,
-      "score": 75,
+      "code": "1434",
+      "name": "福懋",
+      "endPrice": 15.4,
+      "score": 60,
       "reasons": [
         "未跌破短均線",
         "低點下移",
-        "近期走弱",
         "下跌量能放大",
         "流動性充足",
-        "跌破 8.22 觸發",
+        "跌破 15.25 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 8.03,
-      "predictedChangePct": -3.25
+      "predictedPrice": 14.97,
+      "predictedChangePct": -2.79
     },
     {
       "market": "上市",
-      "code": "7780",
-      "name": "大研生醫*",
-      "endPrice": 13.25,
-      "score": 75,
+      "code": "2897",
+      "name": "王道銀行",
+      "endPrice": 9.62,
+      "score": 60,
       "reasons": [
         "未跌破短均線",
         "低點下移",
         "近期走弱",
-        "下跌量能放大",
         "流動性充足",
-        "跌破 13.12 觸發",
+        "跌破 9.52 觸發",
         "RSI 轉弱",
         "跌破布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 13.02,
+      "predictedPrice": 9.35,
+      "predictedChangePct": -2.81
+    },
+    {
+      "market": "上市",
+      "code": "2903",
+      "name": "遠百",
+      "endPrice": 19.25,
+      "score": 60,
+      "reasons": [
+        "未跌破短均線",
+        "低點下移",
+        "下跌量能放大",
+        "流動性充足",
+        "跌破 19.06 觸發",
+        "RSI 轉弱",
+        "跌破布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 18.94,
+      "predictedChangePct": -1.61
+    },
+    {
+      "market": "上市",
+      "code": "2845",
+      "name": "遠東銀",
+      "endPrice": 11.5,
+      "score": 60,
+      "reasons": [
+        "未跌破短均線",
+        "低點下移",
+        "近期走弱",
+        "流動性充足",
+        "跌破 11.38 觸發",
+        "RSI 轉弱",
+        "跌破布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 11.3,
       "predictedChangePct": -1.74
+    },
+    {
+      "market": "上市",
+      "code": "1201",
+      "name": "味全",
+      "endPrice": 10.55,
+      "score": 60,
+      "reasons": [
+        "未跌破短均線",
+        "低點下移",
+        "近期走弱",
+        "流動性充足",
+        "跌破 10.44 觸發",
+        "RSI 轉弱",
+        "跌破布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 10.33,
+      "predictedChangePct": -2.09
+    },
+    {
+      "market": "上市",
+      "code": "9904",
+      "name": "寶成",
+      "endPrice": 24.15,
+      "score": 60,
+      "reasons": [
+        "未跌破短均線",
+        "低點下移",
+        "近期走弱",
+        "流動性充足",
+        "跌破 23.91 觸發",
+        "RSI 轉弱",
+        "跌破布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 23.84,
+      "predictedChangePct": -1.28
+    },
+    {
+      "market": "上市",
+      "code": "2836",
+      "name": "高雄銀",
+      "endPrice": 11.1,
+      "score": 60,
+      "reasons": [
+        "未跌破短均線",
+        "低點下移",
+        "近期走弱",
+        "流動性充足",
+        "跌破 10.99 觸發",
+        "RSI 轉弱",
+        "跌破布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 10.95,
+      "predictedChangePct": -1.35
     }
   ]
 }
