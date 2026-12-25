@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T15:58:22.517Z",
-  "dataDate": "2026-12-24",
+  "generatedAt": "2026-12-25T16:00:46.094Z",
+  "dataDate": "2026-12-25",
   "stale": false,
   "staleWarning": null,
   "count": 50,
@@ -49,9 +49,9 @@
     },
     {
       "market": "上市",
-      "code": "2324",
-      "name": "仁寶",
-      "endPrice": 26,
+      "code": "4763",
+      "name": "材料*-KY",
+      "endPrice": 35,
       "score": 100,
       "reasons": [
         "近期未創新低",
@@ -65,50 +65,8 @@
         "站上布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 26.51,
-      "predictedChangePct": 1.96
-    },
-    {
-      "market": "上市",
-      "code": "2887",
-      "name": "台新新光金",
-      "endPrice": 32.1,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 31.94,
-      "predictedChangePct": -0.5
-    },
-    {
-      "market": "上市",
-      "code": "2365",
-      "name": "昆盈",
-      "endPrice": 25.7,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 26.32,
-      "predictedChangePct": 2.41
+      "predictedPrice": 34.6,
+      "predictedChangePct": -1.14
     },
     {
       "market": "上市",
@@ -133,31 +91,9 @@
     },
     {
       "market": "上市",
-      "code": "4763",
-      "name": "材料*-KY",
-      "endPrice": 35,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "相對大盤強勢",
-        "基本面可接受",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 34.6,
-      "predictedChangePct": -1.14
-    },
-    {
-      "market": "上市",
-      "code": "3033",
-      "name": "威健",
-      "endPrice": 35.1,
+      "code": "2365",
+      "name": "昆盈",
+      "endPrice": 25.7,
       "score": 100,
       "reasons": [
         "近期未創新低",
@@ -171,8 +107,8 @@
         "站上布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 35.54,
-      "predictedChangePct": 1.25
+      "predictedPrice": 26.32,
+      "predictedChangePct": 2.41
     },
     {
       "market": "上市",
@@ -187,7 +123,6 @@
         "短均線上揚",
         "站上短均線",
         "上漲量能改善",
-        "相對大盤強勢",
         "基本面可接受",
         "RSI 走強",
         "站上布林中軌"
@@ -195,48 +130,6 @@
       "tradingEligible": true,
       "predictedPrice": 51.07,
       "predictedChangePct": 3.17
-    },
-    {
-      "market": "上市",
-      "code": "4906",
-      "name": "正文",
-      "endPrice": 36.15,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 38.32,
-      "predictedChangePct": 6
-    },
-    {
-      "market": "上市",
-      "code": "2323",
-      "name": "中環",
-      "endPrice": 10.85,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 10.89,
-      "predictedChangePct": 0.37
     },
     {
       "market": "上市",
@@ -261,6 +154,48 @@
     },
     {
       "market": "上市",
+      "code": "4906",
+      "name": "正文",
+      "endPrice": 36.15,
+      "score": 100,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受",
+        "RSI 走強",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 38.32,
+      "predictedChangePct": 6
+    },
+    {
+      "market": "上市",
+      "code": "2103",
+      "name": "台橡",
+      "endPrice": 20.4,
+      "score": 100,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受",
+        "RSI 走強",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 20.35,
+      "predictedChangePct": -0.25
+    },
+    {
+      "market": "上市",
       "code": "2855",
       "name": "統一證",
       "endPrice": 48.55,
@@ -279,27 +214,6 @@
       "tradingEligible": true,
       "predictedPrice": 48.67,
       "predictedChangePct": 0.25
-    },
-    {
-      "market": "上市",
-      "code": "1609",
-      "name": "大亞",
-      "endPrice": 27.45,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 28.15,
-      "predictedChangePct": 2.55
     },
     {
       "market": "上市",
@@ -345,27 +259,6 @@
     },
     {
       "market": "上市",
-      "code": "2103",
-      "name": "台橡",
-      "endPrice": 20.4,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 20.35,
-      "predictedChangePct": -0.25
-    },
-    {
-      "market": "上市",
       "code": "3694",
       "name": "海華",
       "endPrice": 42,
@@ -377,7 +270,6 @@
         "短均線上揚",
         "站上短均線",
         "上漲量能改善",
-        "相對大盤強勢",
         "基本面可接受",
         "RSI 走強",
         "站上布林中軌"
@@ -385,27 +277,6 @@
       "tradingEligible": true,
       "predictedPrice": 45.09,
       "predictedChangePct": 7.36
-    },
-    {
-      "market": "上市",
-      "code": "1313",
-      "name": "聯成",
-      "endPrice": 10.3,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 10.31,
-      "predictedChangePct": 0.1
     },
     {
       "market": "上市",
@@ -472,27 +343,6 @@
     },
     {
       "market": "上市",
-      "code": "1101",
-      "name": "台泥",
-      "endPrice": 24.25,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 23.94,
-      "predictedChangePct": -1.28
-    },
-    {
-      "market": "上市",
       "code": "2605",
       "name": "新興",
       "endPrice": 32.6,
@@ -535,27 +385,6 @@
     },
     {
       "market": "上市",
-      "code": "4915",
-      "name": "致伸",
-      "endPrice": 45.4,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 46.65,
-      "predictedChangePct": 2.75
-    },
-    {
-      "market": "上市",
       "code": "9945",
       "name": "潤泰新",
       "endPrice": 26.25,
@@ -577,9 +406,9 @@
     },
     {
       "market": "上市",
-      "code": "9103",
-      "name": "美德醫療-DR",
-      "endPrice": 5.29,
+      "code": "4915",
+      "name": "致伸",
+      "endPrice": 45.4,
       "score": 100,
       "reasons": [
         "近期未創新低",
@@ -588,36 +417,13 @@
         "短均線上揚",
         "站上短均線",
         "上漲量能改善",
-        "相對大盤強勢",
-        "基本面偏弱",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 5.02,
-      "predictedChangePct": -5.1
-    },
-    {
-      "market": "上市",
-      "code": "3050",
-      "name": "鈺德",
-      "endPrice": 10,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "相對大盤強勢",
         "基本面可接受",
         "RSI 走強",
         "站上布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 9.8,
-      "predictedChangePct": -2
+      "predictedPrice": 46.65,
+      "predictedChangePct": 2.75
     },
     {
       "market": "上市",
@@ -642,9 +448,9 @@
     },
     {
       "market": "上市",
-      "code": "3703",
-      "name": "欣陸",
-      "endPrice": 22.75,
+      "code": "3050",
+      "name": "鈺德",
+      "endPrice": 10,
       "score": 100,
       "reasons": [
         "近期未創新低",
@@ -658,50 +464,8 @@
         "站上布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 22.97,
-      "predictedChangePct": 0.97
-    },
-    {
-      "market": "上市",
-      "code": "2501",
-      "name": "國建",
-      "endPrice": 22.55,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 22.56,
-      "predictedChangePct": 0.04
-    },
-    {
-      "market": "上市",
-      "code": "3056",
-      "name": "富華新",
-      "endPrice": 13.35,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 13.52,
-      "predictedChangePct": 1.27
+      "predictedPrice": 9.8,
+      "predictedChangePct": -2
     },
     {
       "market": "上市",
@@ -726,9 +490,9 @@
     },
     {
       "market": "上市",
-      "code": "2511",
-      "name": "太子",
-      "endPrice": 7.63,
+      "code": "3703",
+      "name": "欣陸",
+      "endPrice": 22.75,
       "score": 100,
       "reasons": [
         "近期未創新低",
@@ -742,8 +506,50 @@
         "站上布林中軌"
       ],
       "tradingEligible": true,
-      "predictedPrice": 7.61,
-      "predictedChangePct": -0.26
+      "predictedPrice": 22.97,
+      "predictedChangePct": 0.97
+    },
+    {
+      "market": "上市",
+      "code": "3056",
+      "name": "富華新",
+      "endPrice": 13.35,
+      "score": 100,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受",
+        "RSI 走強",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 13.52,
+      "predictedChangePct": 1.27
+    },
+    {
+      "market": "上市",
+      "code": "2501",
+      "name": "國建",
+      "endPrice": 22.55,
+      "score": 100,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受",
+        "RSI 走強",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 22.56,
+      "predictedChangePct": 0.04
     },
     {
       "market": "上市",
@@ -768,27 +574,6 @@
     },
     {
       "market": "上市",
-      "code": "2504",
-      "name": "國產",
-      "endPrice": 33.5,
-      "score": 100,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強",
-        "站上布林中軌"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 33.48,
-      "predictedChangePct": -0.06
-    },
-    {
-      "market": "上市",
       "code": "2010",
       "name": "春源",
       "endPrice": 21.9,
@@ -807,6 +592,27 @@
       "tradingEligible": true,
       "predictedPrice": 21.91,
       "predictedChangePct": 0.05
+    },
+    {
+      "market": "上市",
+      "code": "2504",
+      "name": "國產",
+      "endPrice": 33.5,
+      "score": 100,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受",
+        "RSI 走強",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 33.48,
+      "predictedChangePct": -0.06
     },
     {
       "market": "上市",
@@ -852,10 +658,10 @@
     },
     {
       "market": "上市",
-      "code": "2820",
-      "name": "華票",
-      "endPrice": 15.8,
-      "score": 100,
+      "code": "2324",
+      "name": "仁寶",
+      "endPrice": 26,
+      "score": 95,
       "reasons": [
         "近期未創新低",
         "低點墊高",
@@ -864,92 +670,171 @@
         "站上短均線",
         "上漲量能改善",
         "基本面可接受",
-        "RSI 走強",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 26.51,
+      "predictedChangePct": 1.96
+    },
+    {
+      "market": "上市",
+      "code": "2887",
+      "name": "台新新光金",
+      "endPrice": 32.1,
+      "score": 95,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 31.94,
+      "predictedChangePct": -0.5
+    },
+    {
+      "market": "上市",
+      "code": "2323",
+      "name": "中環",
+      "endPrice": 10.85,
+      "score": 95,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 10.89,
+      "predictedChangePct": 0.37
+    },
+    {
+      "market": "上市",
+      "code": "3033",
+      "name": "威健",
+      "endPrice": 35.1,
+      "score": 95,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 35.54,
+      "predictedChangePct": 1.25
+    },
+    {
+      "market": "上市",
+      "code": "1609",
+      "name": "大亞",
+      "endPrice": 27.45,
+      "score": 95,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 28.15,
+      "predictedChangePct": 2.55
+    },
+    {
+      "market": "上市",
+      "code": "1313",
+      "name": "聯成",
+      "endPrice": 10.3,
+      "score": 95,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 10.31,
+      "predictedChangePct": 0.1
+    },
+    {
+      "market": "上市",
+      "code": "1101",
+      "name": "台泥",
+      "endPrice": 24.25,
+      "score": 95,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 23.94,
+      "predictedChangePct": -1.28
+    },
+    {
+      "market": "上市",
+      "code": "2511",
+      "name": "太子",
+      "endPrice": 7.63,
+      "score": 95,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 7.61,
+      "predictedChangePct": -0.26
+    },
+    {
+      "market": "上市",
+      "code": "2820",
+      "name": "華票",
+      "endPrice": 15.8,
+      "score": 95,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受",
         "站上布林中軌"
       ],
       "tradingEligible": true,
       "predictedPrice": 15.82,
       "predictedChangePct": 0.13
-    },
-    {
-      "market": "上市",
-      "code": "3311",
-      "name": "閎暉",
-      "endPrice": 34.75,
-      "score": 95,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 34.95,
-      "predictedChangePct": 0.58
-    },
-    {
-      "market": "上市",
-      "code": "7780",
-      "name": "大研生醫*",
-      "endPrice": 13.55,
-      "score": 95,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 13.49,
-      "predictedChangePct": -0.44
-    },
-    {
-      "market": "上市",
-      "code": "2201",
-      "name": "裕隆",
-      "endPrice": 23.85,
-      "score": 95,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 23.93,
-      "predictedChangePct": 0.34
-    },
-    {
-      "market": "上市",
-      "code": "2106",
-      "name": "建大",
-      "endPrice": 13.4,
-      "score": 95,
-      "reasons": [
-        "近期未創新低",
-        "低點墊高",
-        "短均線轉多",
-        "短均線上揚",
-        "站上短均線",
-        "上漲量能改善",
-        "基本面可接受",
-        "RSI 走強"
-      ],
-      "tradingEligible": true,
-      "predictedPrice": 13.32,
-      "predictedChangePct": -0.6
     },
     {
       "market": "上市",
@@ -1012,6 +897,44 @@
     },
     {
       "market": "上市",
+      "code": "2883",
+      "name": "凱基金",
+      "endPrice": 28.65,
+      "score": 90,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 28.56,
+      "predictedChangePct": -0.31
+    },
+    {
+      "market": "上市",
+      "code": "3311",
+      "name": "閎暉",
+      "endPrice": 34.75,
+      "score": 90,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 34.95,
+      "predictedChangePct": 0.58
+    },
+    {
+      "market": "上市",
       "code": "2419",
       "name": "仲琦",
       "endPrice": 24.65,
@@ -1050,6 +973,67 @@
       "tradingEligible": true,
       "predictedPrice": 45.4,
       "predictedChangePct": 6.95
+    },
+    {
+      "market": "上市",
+      "code": "1608",
+      "name": "華榮",
+      "endPrice": 25.55,
+      "score": 90,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面可接受"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 25.63,
+      "predictedChangePct": 0.31
+    },
+    {
+      "market": "上市",
+      "code": "2485",
+      "name": "兆赫",
+      "endPrice": 35.05,
+      "score": 90,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面偏弱",
+        "RSI 走強",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 36.69,
+      "predictedChangePct": 4.68
+    },
+    {
+      "market": "上市",
+      "code": "4976",
+      "name": "佳凌",
+      "endPrice": 27.6,
+      "score": 90,
+      "reasons": [
+        "近期未創新低",
+        "低點墊高",
+        "短均線轉多",
+        "短均線上揚",
+        "站上短均線",
+        "上漲量能改善",
+        "基本面偏弱",
+        "RSI 走強",
+        "站上布林中軌"
+      ],
+      "tradingEligible": true,
+      "predictedPrice": 28.4,
+      "predictedChangePct": 2.9
     }
   ]
 }
